@@ -1,0 +1,710 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>מציאה חכמה — מאתרים, משווים, קונים חכם</title>
+<meta name="description" content="מאתרים מוצרים מבוקשים בישראל, משווים מחיר נמוך מול גבוה, ומלווים את הרכישה: בדיקת מוכר, אחריות ומחיר סופי לפני תשלום.">
+<style>
+:root{
+  --bg:#0b1220; --bg2:#101a2e; --card:#141f36; --card2:#182642;
+  --ink:#f4f7ff; --muted:#a9b6d3; --lime:#b6f09c; --lime2:#8ee63a;
+  --turq:#2dd4bf; --turq2:#14b8a6; --amber:#fbbf24; --rose:#fb7185;
+  --line:rgba(255,255,255,.10); --radius:20px;
+  --shadow:0 18px 44px rgba(0,0,0,.38);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  background:
+    radial-gradient(900px 500px at 85% -10%, rgba(45,212,191,.20), transparent 60%),
+    radial-gradient(800px 480px at 0% 10%, rgba(142,230,58,.14), transparent 55%),
+    linear-gradient(180deg,var(--bg),var(--bg2) 60%,var(--bg));
+  color:var(--ink); line-height:1.55; min-height:100vh;
+}
+a{color:var(--turq)}
+.wrap{max-width:1180px;margin:0 auto;padding:0 18px}
+
+/* ---------- header ---------- */
+header{position:sticky;top:0;z-index:50;backdrop-filter:blur(14px);
+  background:rgba(11,18,32,.82);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;gap:14px;padding:12px 0;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:10px;font-weight:900;font-size:1.35rem;letter-spacing:-.02em}
+.logo .mark{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;
+  background:linear-gradient(135deg,var(--lime2),var(--turq));color:#0b1220;font-size:1.25rem;font-weight:900}
+.logo small{display:block;font-size:.68rem;font-weight:600;color:var(--muted);letter-spacing:.02em}
+.nav nav{display:flex;gap:4px;margin-inline-start:auto;flex-wrap:wrap}
+.nav nav a{color:var(--ink);text-decoration:none;font-weight:600;font-size:.95rem;
+  padding:8px 13px;border-radius:999px}
+.nav nav a:hover{background:rgba(255,255,255,.08)}
+.cartbtn{position:relative;border:1px solid var(--line);background:var(--card);color:var(--ink);
+  border-radius:999px;padding:9px 16px;font-weight:800;cursor:pointer;font-size:.95rem}
+.cartbtn:hover{border-color:var(--turq)}
+.cartbtn .badge{position:absolute;top:-7px;inset-inline-start:-7px;background:var(--lime2);color:#0b1220;
+  font-size:.72rem;font-weight:900;min-width:21px;height:21px;border-radius:999px;display:grid;place-items:center;padding:0 5px}
+
+/* ---------- hero ---------- */
+.hero{padding:56px 0 30px;text-align:center}
+.eyebrow{display:inline-block;background:rgba(182,240,156,.14);color:var(--lime);
+  border:1px solid rgba(182,240,156,.35);border-radius:999px;padding:5px 16px;
+  font-weight:700;font-size:.85rem;margin-bottom:18px}
+h1{font-size:clamp(2.4rem,6.5vw,4.4rem);font-weight:900;line-height:1.08;letter-spacing:-.03em}
+h1 .grad{background:linear-gradient(90deg,var(--lime2),var(--turq));
+  -webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p.lead{max-width:680px;margin:18px auto 0;color:var(--muted);font-size:clamp(1.02rem,2.4vw,1.22rem)}
+.hero .simple{margin-top:16px;font-weight:800;font-size:1.05rem;color:var(--lime)}
+.stats{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:30px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:16px;
+  padding:14px 22px;min-width:150px}
+.stat b{display:block;font-size:1.55rem;font-weight:900;color:var(--lime)}
+.stat span{color:var(--muted);font-size:.85rem;font-weight:600}
+
+/* ---------- sections ---------- */
+section{padding:38px 0}
+h2{font-size:clamp(1.7rem,4vw,2.5rem);font-weight:900;letter-spacing:-.02em;line-height:1.15}
+.sub{color:var(--muted);margin-top:8px;max-width:720px}
+.simple-line{margin-top:22px;text-align:center;font-weight:800;color:var(--lime);font-size:1.02rem}
+
+/* how it works */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:26px}
+.step{background:linear-gradient(160deg,var(--card2),var(--card));border:1px solid var(--line);
+  border-radius:var(--radius);padding:24px;box-shadow:var(--shadow)}
+.step .num{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;font-weight:900;
+  font-size:1.2rem;background:linear-gradient(135deg,var(--lime2),var(--turq));color:#0b1220;margin-bottom:14px}
+.step h3{font-size:1.2rem;font-weight:800;margin-bottom:6px}
+.step p{color:var(--muted);font-size:.97rem}
+
+/* pricing */
+.price-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin-top:26px}
+.price-card{background:linear-gradient(160deg,var(--card2),var(--card));border:1px solid var(--line);
+  border-radius:var(--radius);padding:26px;box-shadow:var(--shadow)}
+.price-card.hot{border-color:rgba(142,230,58,.55)}
+.price-card .fee{font-size:2.6rem;font-weight:900;color:var(--lime);line-height:1}
+.price-card .fee small{font-size:1rem;color:var(--muted);font-weight:700}
+.price-card h3{font-size:1.15rem;font-weight:800;margin:10px 0 6px}
+.price-card p{color:var(--muted);font-size:.97rem}
+.why{margin-top:18px;background:rgba(45,212,191,.08);border:1px solid rgba(45,212,191,.30);
+  border-radius:var(--radius);padding:22px 24px}
+.why h3{font-weight:800;margin-bottom:8px}
+.why ul{list-style:none;display:grid;gap:8px;color:var(--muted)}
+.why li::before{content:"✓ ";color:var(--lime2);font-weight:900}
+
+/* ---------- toolbar ---------- */
+.toolbar{position:sticky;top:65px;z-index:40;background:rgba(16,26,46,.92);
+  backdrop-filter:blur(12px);border:1px solid var(--line);border-radius:18px;
+  padding:14px;margin-top:26px;display:grid;gap:12px}
+.toolbar .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.search{flex:1 1 220px;display:flex;align-items:center;gap:8px;background:var(--bg);
+  border:1px solid var(--line);border-radius:999px;padding:0 16px}
+.search input{flex:1;background:none;border:none;outline:none;color:var(--ink);
+  font:inherit;padding:12px 0;min-width:0}
+.search input::placeholder{color:var(--muted)}
+select,input[type=number]{background:var(--bg);border:1px solid var(--line);color:var(--ink);
+  border-radius:999px;padding:11px 16px;font:inherit;font-weight:600;outline:none}
+select:focus,input:focus{border-color:var(--turq)}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;
+  padding:8px 18px;font:inherit;font-weight:700;cursor:pointer;font-size:.93rem}
+.chip:hover{border-color:var(--turq)}
+.chip.active{background:linear-gradient(135deg,var(--lime2),var(--turq));color:#0b1220;border-color:transparent}
+.budget{display:flex;align-items:center;gap:10px;color:var(--muted);font-weight:600;font-size:.93rem;flex-wrap:wrap}
+.budget input[type=range]{accent-color:var(--lime2);width:170px}
+.budget output{color:var(--lime);font-weight:900;min-width:74px}
+.watch-toggle{display:flex;align-items:center;gap:7px;font-weight:700;cursor:pointer;font-size:.93rem}
+.watch-toggle input{accent-color:var(--rose);width:18px;height:18px}
+.count-line{color:var(--muted);font-weight:600;font-size:.92rem}
+
+/* ---------- product cards ---------- */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(262px,1fr));gap:18px;margin-top:22px}
+.card{background:linear-gradient(165deg,var(--card2),var(--card));border:1px solid var(--line);
+  border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);
+  display:flex;flex-direction:column;transition:transform .18s ease,border-color .18s ease}
+.card:hover{transform:translateY(-4px);border-color:rgba(45,212,191,.5)}
+.art{position:relative;height:158px;display:grid;place-items:center;overflow:hidden}
+.art svg{width:118px;height:118px;filter:drop-shadow(0 10px 18px rgba(0,0,0,.35))}
+.art .cat{position:absolute;top:12px;inset-inline-start:12px;background:rgba(11,18,32,.72);
+  color:var(--lime);font-size:.75rem;font-weight:800;border-radius:999px;padding:4px 12px}
+.score{position:absolute;top:12px;inset-inline-end:12px;width:56px;height:56px;border-radius:50%;
+  display:grid;place-items:center;text-align:center;background:rgba(11,18,32,.82);
+  border:2px solid var(--lime2);line-height:1.05}
+.score b{font-size:1.15rem;font-weight:900;color:var(--lime)}
+.score span{font-size:.58rem;color:var(--muted);font-weight:700}
+.heart{position:absolute;bottom:10px;inset-inline-end:12px;width:40px;height:40px;border-radius:50%;
+  border:1px solid var(--line);background:rgba(11,18,32,.78);color:#fff;font-size:1.15rem;
+  cursor:pointer;display:grid;place-items:center;line-height:1}
+.heart.on{color:var(--rose);border-color:var(--rose)}
+.card .body{padding:18px;display:flex;flex-direction:column;gap:10px;flex:1}
+.card h3{font-size:1.13rem;font-weight:800;line-height:1.3}
+.whyline{color:var(--muted);font-size:.95rem}
+.prices{background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.prices .range{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.low{font-size:1.5rem;font-weight:900;color:var(--lime)}
+.high{color:var(--muted);text-decoration:line-through;font-weight:700}
+.save{margin-inline-start:auto;background:rgba(142,230,58,.16);color:var(--lime);
+  font-weight:800;font-size:.82rem;border-radius:999px;padding:3px 11px}
+.prices .note{color:var(--muted);font-size:.82rem;margin-top:4px}
+.calc{display:grid;gap:3px;font-size:.9rem;color:var(--muted)}
+.calc .row{display:flex;justify-content:space-between}
+.calc .total{border-top:1px dashed var(--line);padding-top:6px;margin-top:3px;
+  color:var(--ink);font-weight:900;font-size:1rem}
+.src{font-size:.8rem;color:var(--muted)}
+.src a{font-weight:700;text-decoration:none}
+.src a:hover{text-decoration:underline}
+.card .actions{margin-top:auto;display:flex;gap:9px}
+.btn{border:none;border-radius:999px;padding:12px 20px;font:inherit;font-weight:800;cursor:pointer;
+  font-size:.97rem;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.btn-primary{flex:1;background:linear-gradient(135deg,var(--lime2),var(--turq));color:#0b1220}
+.btn-primary:hover{filter:brightness(1.08)}
+.btn-primary.added{background:var(--card);color:var(--lime);border:1px solid var(--lime2)}
+.empty{grid-column:1/-1;text-align:center;padding:52px 20px;color:var(--muted);
+  border:1.5px dashed var(--line);border-radius:var(--radius);font-size:1.05rem}
+.formula-note{margin-top:18px;color:var(--muted);font-size:.86rem;text-align:center}
+
+/* ---------- order / cart ---------- */
+.order-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:18px;margin-top:26px;align-items:start}
+.panel{background:linear-gradient(165deg,var(--card2),var(--card));border:1px solid var(--line);
+  border-radius:var(--radius);padding:24px;box-shadow:var(--shadow)}
+.panel h3{font-size:1.3rem;font-weight:900;margin-bottom:14px}
+.cart-item{display:flex;align-items:center;gap:10px;padding:11px 0;border-bottom:1px solid var(--line)}
+.cart-item:last-of-type{border-bottom:none}
+.cart-item .nm{font-weight:700;flex:1;font-size:.97rem}
+.cart-item .pr{color:var(--lime);font-weight:800;white-space:nowrap}
+.remove{background:none;border:1px solid var(--line);color:var(--muted);width:30px;height:30px;
+  border-radius:50%;cursor:pointer;font-size:.95rem;line-height:1;flex:none}
+.remove:hover{color:var(--rose);border-color:var(--rose)}
+.cart-empty{color:var(--muted);padding:14px 0}
+.cart-total{margin-top:14px;border-top:1px dashed var(--line);padding-top:12px;display:grid;gap:4px}
+.cart-total .row{display:flex;justify-content:space-between;color:var(--muted);font-size:.95rem}
+.cart-total .grand{color:var(--ink);font-weight:900;font-size:1.12rem}
+.field{margin-bottom:13px}
+.field label{display:block;font-weight:700;font-size:.92rem;margin-bottom:5px}
+.field input,.field textarea{width:100%;background:var(--bg);border:1px solid var(--line);
+  color:var(--ink);border-radius:14px;padding:12px 15px;font:inherit;outline:none;resize:vertical}
+.field input:focus,.field textarea:focus{border-color:var(--turq)}
+.send-row{display:flex;align-items:center;gap:14px;margin-top:18px;flex-wrap:wrap}
+.send-row .lbl{font-weight:800}
+.round{width:58px;height:58px;border-radius:50%;display:grid;place-items:center;flex:none;
+  text-decoration:none;transition:transform .15s ease;box-shadow:0 10px 22px rgba(0,0,0,.35)}
+.round:hover{transform:scale(1.08)}
+.round.wa{background:#25d366}
+.round.mail{background:linear-gradient(135deg,#38bdf8,#2563eb)}
+.round svg{width:30px;height:30px;fill:#fff}
+.copybtn{background:var(--card);border:1px solid var(--line);color:var(--ink)}
+.copybtn:hover{border-color:var(--turq)}
+.msg-preview{margin-top:16px;background:var(--bg);border:1px solid var(--line);border-radius:14px;
+  padding:14px 16px;white-space:pre-wrap;font-size:.9rem;color:var(--muted);
+  max-height:220px;overflow:auto;display:none}
+.msg-preview.show{display:block}
+.toast{position:fixed;bottom:22px;inset-inline-start:50%;transform:translate(50%,80px);
+  background:var(--lime2);color:#0b1220;font-weight:800;border-radius:999px;
+  padding:12px 26px;z-index:100;transition:transform .3s ease;box-shadow:var(--shadow);
+  max-width:92vw;text-align:center}
+.toast.show{transform:translate(50%,0)}
+
+/* ---------- warning + footer ---------- */
+.warning{margin:10px 0 6px;background:rgba(251,191,36,.10);border:1px solid rgba(251,191,36,.45);
+  color:#fde68a;border-radius:16px;padding:16px 20px;font-weight:600;font-size:.96rem;text-align:center}
+footer{border-top:1px solid var(--line);padding:34px 0 44px;color:var(--muted);text-align:center;font-size:.92rem}
+footer .flogo{font-weight:900;color:var(--ink);font-size:1.15rem;margin-bottom:6px}
+
+@media (max-width:900px){
+  .steps{grid-template-columns:1fr}
+  .price-grid{grid-template-columns:1fr}
+  .order-grid{grid-template-columns:1fr}
+  .toolbar{top:60px}
+}
+@media (max-width:560px){
+  .hero{padding:38px 0 20px}
+  .grid{grid-template-columns:1fr}
+  .nav nav{display:none}
+  .budget input[type=range]{width:130px}
+  .stat{min-width:calc(50% - 6px);flex:1}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <div class="logo">
+      <span class="mark">מ</span>
+      <span>מציאה חכמה<small>מאתרים · משווים · קונים חכם</small></span>
+    </div>
+    <nav>
+      <a href="#products">מוצרים</a>
+      <a href="#how">איך זה עובד</a>
+      <a href="#pricing">כמה זה עולה</a>
+      <a href="#order">הזמנה</a>
+    </nav>
+    <button class="cartbtn" id="cartBtn" type="button">🛒 בקשות <span class="badge" id="cartBadge">0</span></button>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- HERO -->
+  <div class="hero">
+    <span class="eyebrow">מחירים נבדקו ב־23.12.2026 · מקורות ציבוריים</span>
+    <h1>אותו מוצר.<br><span class="grad">מחיר אחר לגמרי.</span></h1>
+    <p class="lead">אנחנו מאתרים מוצרים מבוקשים בישראל, משווים את המחיר הנמוך מול הגבוה,
+      ומלווים אתכם ברכישה: בדיקת מוכר, אחריות ומחיר סופי — לפני שמשלמים שקל.</p>
+    <p class="simple">בקיצור: אתם לא משלמים מחיר מלא על מה שאפשר לקנות בפחות.</p>
+    <div class="stats" id="heroStats"></div>
+  </div>
+
+  <!-- HOW -->
+  <section id="how">
+    <h2>איך זה עובד?</h2>
+    <p class="sub">שלושה צעדים פשוטים. בלי תשלום באתר, בלי הפתעות.</p>
+    <div class="steps">
+      <div class="step">
+        <div class="num">1</div>
+        <h3>בוחרים מוצר</h3>
+        <p>רואים את טווח המחירים האמיתי בשוק: הכי נמוך שמצאנו מול הכי גבוה, עם מקור ותאריך בדיקה בכל כרטיס.</p>
+      </div>
+      <div class="step">
+        <div class="num">2</div>
+        <h3>שולחים בקשה</h3>
+        <p>מוסיפים לעגלת הבקשות, ממלאים שם וטלפון, ושולחים הודעה מוכנה בוואטסאפ או במייל. זה הכול.</p>
+      </div>
+      <div class="step">
+        <div class="num">3</div>
+        <h3>בודקים ורק אז משלמים</h3>
+        <p>אנחנו בודקים מול המוכר: מחיר סופי, אחריות רשמית או יבוא מקביל, וזמן אספקה. עמלת הליווי נגבית רק אחרי שאישרתם את המחיר הסופי.</p>
+      </div>
+    </div>
+    <p class="simple-line">משלמים רק כשאתם יודעים בדיוק מה אתם מקבלים.</p>
+  </section>
+
+  <!-- PRODUCTS -->
+  <section id="products">
+    <h2>המציאות של עכשיו</h2>
+    <p class="sub">כל מחיר נבדק ב־23.12.2026 ממקור ציבורי ומצוין בכרטיס. מחירים משתנים — לכן בודקים שוב לפני כל רכישה.</p>
+
+    <div class="toolbar" role="search">
+      <div class="row">
+        <label class="search">🔎
+          <input id="searchInput" type="search" placeholder="חיפוש מוצר… למשל: Sony, שואב, קפה" aria-label="חיפוש מוצר">
+        </label>
+        <select id="sortSelect" aria-label="מיון">
+          <option value="score">מיון: ציון הזדמנות</option>
+          <option value="priceAsc">מיון: מחיר נמוך ← גבוה</option>
+          <option value="priceDesc">מיון: מחיר גבוה ← נמוך</option>
+          <option value="saving">מיון: חיסכון משוער</option>
+        </select>
+      </div>
+      <div class="row">
+        <div class="chips" id="catChips"></div>
+      </div>
+      <div class="row">
+        <label class="budget">תקציב מקסימום:
+          <input type="range" id="budgetRange" min="500" max="5000" step="50" value="5000" aria-label="תקציב מקסימום">
+          <output id="budgetOut">עד ₪5,000</output>
+        </label>
+        <label class="watch-toggle"><input type="checkbox" id="watchOnly"> רק רשימת המעקב שלי ♥</label>
+        <span class="count-line" id="countLine"></span>
+      </div>
+    </div>
+
+    <div class="grid" id="grid"></div>
+    <p class="formula-note">ציון הזדמנות (1–100) = 35 + (פער המחיר באחוזים מהמחיר הגבוה × 1.1), עד 95. ככל שהפער בין המחיר הנמוך לגבוה גדול יותר — הציון גבוה יותר. במוצר עם מקור מחיר יחיד אין פער ידוע, ולכן הציון בסיסי.</p>
+    <p class="simple-line">ציון גבוה = פער מחירים גדול = שווה לבדוק לפני שקונים.</p>
+  </section>
+
+  <!-- PRICING -->
+  <section id="pricing">
+    <h2>כמה עולה הליווי?</h2>
+    <p class="sub">מחיר קבוע וידוע מראש. משלם הקונה — ורק אחרי אישור המחיר הסופי של המוצר.</p>
+    <div class="price-grid">
+      <div class="price-card">
+        <div class="fee">₪49 <small>למוצר</small></div>
+        <h3>מוצרים עד ₪1,000</h3>
+        <p>איתור המחיר הנמוך, בדיקת מוכר ואחריות, ואישור מחיר סופי לפני התשלום למוכר.</p>
+      </div>
+      <div class="price-card hot">
+        <div class="fee">₪79 <small>למוצר</small></div>
+        <h3>מוצרים מעל ₪1,000</h3>
+        <p>אותו ליווי מלא, כולל השוואת יבוא רשמי מול מקביל ובדיקת תנאי האחריות בישראל.</p>
+      </div>
+    </div>
+    <div class="why">
+      <h3>למה לא פשוט לקנות לבד?</h3>
+      <ul>
+        <li>פערי המחיר עצומים: אותו מוצר בדיוק נמכר בישראל לפעמים בכמעט פי שניים בין חנות לחנות.</li>
+        <li>יבוא מקביל מול יבוא רשמי: המחיר הנמוך לפעמים מגיע עם אחריות של היבואן המקביל בלבד — חשוב לדעת מראש.</li>
+        <li>אחריות ושירות: אנחנו בודקים מי נותן אחריות, לכמה זמן, ואיפה מתקנים — לפני שאתם משלמים.</li>
+        <li>מחיר סופי אמיתי: משלוח, תוספות ותנאים קטנים יכולים למחוק את כל החיסכון. אנחנו מוודאים את הסכום הסופי.</li>
+      </ul>
+    </div>
+    <p class="simple-line">העמלה קטנה. הטעות בקנייה לבד יכולה להיות גדולה.</p>
+  </section>
+
+  <!-- ORDER -->
+  <section id="order">
+    <h2>שליחת בקשה</h2>
+    <p class="sub">זו לא קופה ולא נגבה כאן תשלום. ממלאים פרטים, וההודעה נבנית מהערכים שכתבתם — שולחים בוואטסאפ, במייל, או מעתיקים.</p>
+
+    <div class="order-grid">
+      <div class="panel">
+        <h3>🛒 עגלת הבקשות שלי</h3>
+        <div id="cartList"></div>
+        <div class="cart-total" id="cartTotal"></div>
+      </div>
+
+      <form class="panel" id="orderForm" autocomplete="on">
+        <h3>פרטי הבקשה</h3>
+        <div class="field">
+          <label for="fName">שם מלא</label>
+          <input id="fName" type="text" placeholder="למשל: ישראל ישראלי">
+        </div>
+        <div class="field">
+          <label for="fPhone">טלפון</label>
+          <input id="fPhone" type="tel" inputmode="tel" placeholder="050-0000000">
+        </div>
+        <div class="field">
+          <label for="fCity">עיר</label>
+          <input id="fCity" type="text" placeholder="למשל: חיפה">
+        </div>
+        <div class="field">
+          <label for="fNote">הערה (לא חובה)</label>
+          <textarea id="fNote" rows="2" placeholder="למשל: חשובה לי אחריות רשמית בלבד"></textarea>
+        </div>
+
+        <div class="send-row">
+          <span class="lbl">שליחת ההודעה:</span>
+          <a class="round wa" id="waBtn" href="#" target="_blank" rel="noopener" aria-label="שליחה בוואטסאפ" title="שליחה בוואטסאפ">
+            <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3C9.4 3 4 8.3 4 14.9c0 2.6.8 5 2.3 7L4.6 28l6.3-1.6c1.6.9 3.3 1.3 5.1 1.3 6.6 0 12-5.3 12-11.9C28 8.3 22.6 3 16 3zm0 21.6c-1.6 0-3.2-.4-4.6-1.3l-.3-.2-3.4.9.9-3.3-.2-.3c-1-1.5-1.5-3.2-1.5-5C6.9 10.2 11 6.1 16 6.1s9.1 4.1 9.1 9.1-4.1 9.4-9.1 9.4zm5-6.8c-.3-.1-1.6-.8-1.9-.9-.3-.1-.5-.1-.7.1-.2.3-.8.9-.9 1.1-.2.2-.3.2-.6.1-.3-.1-1.2-.4-2.2-1.4-.8-.7-1.4-1.6-1.5-1.9-.2-.3 0-.4.1-.6l.4-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.1c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.3 5.2 4.6.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.3-.7.3-1.3.2-1.4-.1-.1-.3-.2-.6-.3z"/></svg>
+          </a>
+          <a class="round mail" id="mailBtn" href="#" aria-label="שליחה במייל" title="שליחה במייל">
+            <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 7h24c1.1 0 2 .9 2 2v14c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V9c0-1.1.9-2 2-2zm12 9.4L5.2 9.6h21.6L16 16.4zM5 11.9V23h22V11.9l-11 7-11-7z"/></svg>
+          </a>
+          <button class="btn copybtn" id="copyBtn" type="button">📋 העתקת ההודעה</button>
+        </div>
+        <div class="msg-preview" id="msgPreview" aria-live="polite"></div>
+      </form>
+    </div>
+    <p class="simple-line">שולחים בקשה — מקבלים מחיר סופי בדוק. רק אז מחליטים.</p>
+  </section>
+
+  <div class="warning">⚠️ המחירים נבדקו ב־23.12.2026 ממקורות ציבוריים ומשתנים כל הזמן. המחיר הקובע הוא המחיר הסופי שייאשר מול המוכר לפני התשלום. באתר זה לא נגבה תשלום.</div>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="flogo">מציאה חכמה</div>
+    <p>מאתרים מוצרים מבוקשים, משווים מחירים, ומלווים את הרכישה עד מחיר סופי בדוק.</p>
+    <p>עמלת ליווי: ₪49 למוצר עד ₪1,000 · ₪79 למוצר מעל ₪1,000 · נגבית רק אחרי אישור מחיר סופי.</p>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+"use strict";
+/* ================= נתוני מוצרים =================
+   מחירים אמיתיים ממקורות ציבוריים, נבדקו 23.12.2026.
+   low = המחיר הנמוך שנמצא, high = המחיר הגבוה בטווח (או מחיר קודם / null אם מקור יחיד).
+   ציון הזדמנות = 35 + (אחוז הפער מהמחיר הגבוה × 1.1), מקסימום 95.
+   חיסכון משוער = high - low. עמלה: ₪49 עד ₪1,000, ₪79 מעל. סה"כ = low + עמלה (בלי משלוח). */
+var CHECKED = "23.12.2026";
+var PRODUCTS = [
+  { id:"sony-xm5", name:"Sony WH-1000XM5", cat:"אודיו", icon:"headphones", hue:["#1e3a5f","#2dd4bf"],
+    low:675, high:1290, official:null,
+    why:"אוזניות ביטול רעשים מהטובות בעולם — ובישראל הפער במחיר כמעט כפול.",
+    source:"PriceHub", url:"https://pricehub.co.il/he/headphones/sony/sony-wh-1000xm5" },
+  { id:"airpods-pro3", name:"Apple AirPods Pro 3", cat:"אודיו", icon:"earbuds", hue:["#312e5f","#a78bfa"],
+    low:731, high:1149, official:773,
+    why:"האוזניות של אפל עם ביטול רעשים חזק — שווה לבדוק יבוא רשמי מול מקביל.",
+    source:"PriceHub", url:"https://pricehub.co.il/he/headphones/apple/apple-airpods-pro-3" },
+  { id:"saros-10r", name:"Roborock Saros 10R", cat:"בית חכם", icon:"robot", hue:["#0f3d3a","#2dd4bf"],
+    low:2289, high:4990, official:null,
+    why:"שואב־שוטף רובוטי מהמתקדמים שיש. הטווח ממקורות שונים — לכן הבדיקה חשובה.",
+    source:"Zabilo וטווח שוק", url:"https://zabilo.com/he/92-שואבי-אבק/s-10/מותג-roborock/קטגוריות-שואבי_אבק_רובוטיים" },
+  { id:"magnifica-s", name:"DeLonghi Magnifica S ECAM22.117.B", cat:"מטבח", icon:"coffee", hue:["#3f2a17","#f59e0b"],
+    low:1500, high:1963, official:1580,
+    why:"מכונת אספרסו אוטומטית מלאה עם מטחנה — קפה של בית קפה בבית.",
+    source:"PriceHub", url:"https://pricehub.co.il/ar/coffee-machines/delonghi/delonghi-magnifica-s-ecam22-117" },
+  { id:"switch2", name:"Nintendo Switch 2 256GB", cat:"גיימינג", icon:"console", hue:["#4c1d3f","#fb7185"],
+    low:1819, high:2399, official:2174,
+    why:"הקונסולה החדשה של נינטנדו. בודקים אחריות ואזור (Region) לפני קנייה.",
+    source:"PriceHub", url:"https://pricehub.co.il/ar/consoles/nintendo/nintendo-switch-2" },
+  { id:"dyson-v15", name:"Dyson V15 Detect Absolute", cat:"בית חכם", icon:"stick", hue:["#3b2f5e","#818cf8"],
+    low:2720, high:2880, official:null, highLabel:"המחיר הקודם",
+    why:"שואב אלחוטי חזק עם לייזר שמגלה אבק. נמצא במבצע — בודקים שזה המחיר הסופי.",
+    source:"ElectroClick", url:"https://electroclick.co.il/roborock-vs-dyson-vacuum/" },
+  { id:"qrevo-edge", name:"Roborock Qrevo Edge 5V1", cat:"בית חכם", icon:"robot", hue:["#173a2e","#8ee63a"],
+    low:1749, high:null, official:null,
+    why:"שואב־שוטף רובוטי עם תחנת עגינה חכמה, במחיר נגיש יחסית לקטגוריה.",
+    source:"Zabilo", url:"https://zabilo.com/he/92-שואבי-אבק/s-10/מותג-roborock/קטגוריות-שואבי_אבק_רובוטיים" },
+  { id:"magnifica-start", name:"DeLonghi Magnifica Start ECAM220.60", cat:"מטבח", icon:"coffee", hue:["#40231c","#fb923c"],
+    low:1893, high:2515, official:2490,
+    why:"דגם חדש ונוח של דה־לונגי. הפער מול היבוא הרשמי גדול — שווה בדיקת אחריות.",
+    source:"PriceHub", url:"https://pricehub.co.il/he/coffee-machines/delonghi/delonghi-magnifica-start-ecam220-60" }
+];
+
+/* ================= חישובים ================= */
+function fee(p){ return p.low <= 1000 ? 49 : 79; }
+function saving(p){ return (p.high && p.high > p.low) ? p.high - p.low : 0; }
+function score(p){
+  if(!p.high || p.high <= p.low) return 35;
+  var gapPct = (p.high - p.low) / p.high * 100;
+  return Math.min(95, Math.round(35 + gapPct * 1.1));
+}
+function fmt(n){ return "₪" + n.toLocaleString("he-IL"); }
+function esc(s){ return String(s).replace(/[&<>"']/g, function(c){
+  return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
+
+/* ================= איורי SVG מובנים ================= */
+function iconSVG(kind, c1, c2, uid){
+  var g = '<defs><linearGradient id="g-'+uid+'" x1="0" y1="0" x2="1" y2="1">'
+        + '<stop offset="0" stop-color="'+c2+'"/><stop offset="1" stop-color="'+c1+'"/></linearGradient></defs>';
+  var fill = 'fill="url(#g-'+uid+')"';
+  var shapes = {
+    headphones:'<path '+fill+' d="M60 14a38 38 0 0 1 38 38v14H84V52a24 24 0 0 0-48 0v14H22V52a38 38 0 0 1 38-38z"/>'
+      +'<rect x="16" y="60" width="20" height="38" rx="10" '+fill+'/><rect x="84" y="60" width="20" height="38" rx="10" '+fill+'/>'
+      +'<rect x="24" y="70" width="6" height="18" rx="3" fill="#0b1220" opacity=".45"/><rect x="90" y="70" width="6" height="18" rx="3" fill="#0b1220" opacity=".45"/>',
+    earbuds:'<circle cx="42" cy="40" r="20" '+fill+'/><path '+fill+' d="M50 52l6 40a8 8 0 1 1-16 2l-4-34z"/>'
+      +'<circle cx="80" cy="40" r="20" '+fill+'/><path '+fill+' d="M72 52l-6 40a8 8 0 1 0 16 2l4-34z"/>'
+      +'<circle cx="42" cy="40" r="8" fill="#0b1220" opacity=".4"/><circle cx="80" cy="40" r="8" fill="#0b1220" opacity=".4"/>',
+    robot:'<ellipse cx="60" cy="66" rx="44" ry="34" '+fill+'/><ellipse cx="60" cy="60" rx="34" ry="24" fill="#0b1220" opacity=".28"/>'
+      +'<circle cx="60" cy="46" r="11" '+fill+'/><circle cx="60" cy="46" r="5" fill="#0b1220" opacity=".55"/>'
+      +'<circle cx="38" cy="74" r="4" fill="#fff" opacity=".8"/><circle cx="82" cy="74" r="4" fill="#fff" opacity=".8"/>',
+    coffee:'<rect x="26" y="14" width="68" height="66" rx="10" '+fill+'/><rect x="38" y="26" width="44" height="14" rx="5" fill="#0b1220" opacity=".45"/>'
+      +'<rect x="52" y="44" width="16" height="10" rx="3" fill="#0b1220" opacity=".6"/>'
+      +'<path d="M44 66h32l-4 24a6 6 0 0 1-6 5H54a6 6 0 0 1-6-5z" fill="#fff" opacity=".92"/>'
+      +'<path d="M76 70h6a8 8 0 0 1 0 16h-8" fill="none" stroke="#fff" stroke-width="5" opacity=".92"/>'
+      +'<rect x="20" y="100" width="80" height="7" rx="3.5" '+fill+'/>',
+    console:'<rect x="30" y="32" width="60" height="56" rx="8" '+fill+'/><rect x="37" y="40" width="46" height="40" rx="4" fill="#0b1220" opacity=".55"/>'
+      +'<rect x="12" y="32" width="18" height="56" rx="9" fill="#38bdf8"/><rect x="90" y="32" width="18" height="56" rx="9" fill="#fb7185"/>'
+      +'<circle cx="21" cy="50" r="5" fill="#0b1220" opacity=".5"/><circle cx="99" cy="66" r="5" fill="#0b1220" opacity=".5"/>',
+    stick:'<rect x="54" y="8" width="13" height="58" rx="6" transform="rotate(18 60 40)" '+fill+'/>'
+      +'<circle cx="76" cy="26" r="15" '+fill+'/><circle cx="76" cy="26" r="7" fill="#0b1220" opacity=".45"/>'
+      +'<path d="M38 78l14-14 10 10-8 14z" '+fill+'/><rect x="14" y="94" width="72" height="15" rx="7.5" '+fill+'/>'
+      +'<rect x="22" y="99" width="40" height="5" rx="2.5" fill="#0b1220" opacity=".4"/>'
+  };
+  return '<svg viewBox="0 0 120 120" role="img" aria-hidden="true">'+g+(shapes[kind]||shapes.robot)+'</svg>';
+}
+
+/* ================= מצב ================= */
+var state = { q:"", cat:"הכול", sort:"score", budget:5000, watchOnly:false };
+var watch = new Set(JSON.parse(localStorage.getItem("metzia-watch") || "[]"));
+var cart  = new Set(JSON.parse(localStorage.getItem("metzia-cart")  || "[]"));
+function persist(){
+  localStorage.setItem("metzia-watch", JSON.stringify(Array.from(watch)));
+  localStorage.setItem("metzia-cart",  JSON.stringify(Array.from(cart)));
+}
+var $ = function(id){ return document.getElementById(id); };
+
+/* ================= רינדור ================= */
+function visibleProducts(){
+  var list = PRODUCTS.filter(function(p){
+    if(state.cat !== "הכול" && p.cat !== state.cat) return false;
+    if(p.low > state.budget) return false;
+    if(state.watchOnly && !watch.has(p.id)) return false;
+    if(state.q){
+      var hay = (p.name + " " + p.cat + " " + p.why).toLowerCase();
+      if(hay.indexOf(state.q.toLowerCase()) === -1) return false;
+    }
+    return true;
+  });
+  var by = {
+    score:     function(a,b){ return score(b)-score(a); },
+    priceAsc:  function(a,b){ return a.low-b.low; },
+    priceDesc: function(a,b){ return b.low-a.low; },
+    saving:    function(a,b){ return saving(b)-saving(a); }
+  };
+  return list.sort(by[state.sort] || by.score);
+}
+
+function cardHTML(p){
+  var s = saving(p), f = fee(p);
+  var rangeNote = p.high
+    ? (p.highLabel ? p.highLabel + ": " + fmt(p.high) : "טווח שוק: " + fmt(p.low) + "–" + fmt(p.high))
+      + (p.official ? " · יבוא רשמי מ־" + fmt(p.official) : "")
+    : "מחיר ממקור יחיד — אין טווח ידוע, נבדוק מול חנויות נוספות";
+  return '<article class="card">'
+    + '<div class="art" style="background:radial-gradient(420px 220px at 50% 0%, '+p.hue[1]+'33, transparent 65%),linear-gradient(150deg,'+p.hue[0]+',#101a2e)">'
+    +   '<span class="cat">'+esc(p.cat)+'</span>'
+    +   iconSVG(p.icon, p.hue[0], p.hue[1], p.id)
+    +   '<div class="score" title="ציון הזדמנות לפי פער המחיר"><div><b>'+score(p)+'</b><br><span>הזדמנות</span></div></div>'
+    +   '<button type="button" class="heart'+(watch.has(p.id)?" on":"")+'" data-watch="'+p.id+'" aria-label="רשימת מעקב" title="הוספה לרשימת מעקב">'+(watch.has(p.id)?"♥":"♡")+'</button>'
+    + '</div>'
+    + '<div class="body">'
+    +   '<h3>'+esc(p.name)+'</h3>'
+    +   '<p class="whyline">'+esc(p.why)+'</p>'
+    +   '<div class="prices"><div class="range"><span class="low">'+fmt(p.low)+'</span>'
+    +     (p.high ? '<span class="high">'+fmt(p.high)+'</span>' : '')
+    +     (s ? '<span class="save">חיסכון משוער '+fmt(s)+'</span>' : '<span class="save">מקור יחיד</span>')
+    +   '</div><div class="note">'+esc(rangeNote)+'</div></div>'
+    +   '<div class="calc">'
+    +     '<div class="row"><span>מחיר נמוך שנמצא</span><span>'+fmt(p.low)+'</span></div>'
+    +     '<div class="row"><span>עמלת ליווי (רק אחרי אישור מחיר סופי)</span><span>'+fmt(f)+'</span></div>'
+    +     '<div class="row total"><span>סה״כ משוער (בלי משלוח)</span><span>'+fmt(p.low+f)+'</span></div>'
+    +   '</div>'
+    +   '<p class="src">מקור: <a href="'+p.url+'" target="_blank" rel="noopener">'+esc(p.source)+'</a> · נבדק '+CHECKED+'</p>'
+    +   '<div class="actions"><button type="button" class="btn btn-primary'+(cart.has(p.id)?" added":"")+'" data-cart="'+p.id+'">'
+    +     (cart.has(p.id) ? "✓ בעגלת הבקשות" : "הוספה לבקשה") + '</button></div>'
+    + '</div></article>';
+}
+
+function renderGrid(){
+  var list = visibleProducts();
+  $("grid").innerHTML = list.length
+    ? list.map(cardHTML).join("")
+    : '<div class="empty">לא נמצא מוצר שמתאים לחיפוש. נסו להרחיב את התקציב או לנקות את הסינון.</div>';
+  $("countLine").textContent = "מוצגים " + list.length + " מתוך " + PRODUCTS.length + " מוצרים";
+}
+
+function renderCats(){
+  var cats = ["הכול"].concat(PRODUCTS.map(function(p){return p.cat;})
+    .filter(function(c,i,a){ return a.indexOf(c)===i; }));
+  $("catChips").innerHTML = cats.map(function(c){
+    return '<button type="button" class="chip'+(state.cat===c?" active":"")+'" data-cat="'+esc(c)+'">'+esc(c)+'</button>';
+  }).join("");
+}
+
+function cartItems(){ return PRODUCTS.filter(function(p){ return cart.has(p.id); }); }
+
+function renderCart(){
+  var items = cartItems();
+  $("cartBadge").textContent = items.length;
+  if(!items.length){
+    $("cartList").innerHTML = '<p class="cart-empty">העגלה ריקה. הוסיפו מוצר מהרשימה למעלה — ואז שלחו בקשה אחת מרוכזת.</p>';
+    $("cartTotal").innerHTML = "";
+    return;
+  }
+  $("cartList").innerHTML = items.map(function(p){
+    return '<div class="cart-item"><span class="nm">'+esc(p.name)+'</span>'
+      + '<span class="pr">'+fmt(p.low+fee(p))+'</span>'
+      + '<button type="button" class="remove" data-remove="'+p.id+'" aria-label="הסרה">✕</button></div>';
+  }).join("");
+  var lowSum = items.reduce(function(t,p){ return t+p.low; },0);
+  var feeSum = items.reduce(function(t,p){ return t+fee(p); },0);
+  $("cartTotal").innerHTML =
+      '<div class="row"><span>סכום מחירים נמוכים</span><span>'+fmt(lowSum)+'</span></div>'
+    + '<div class="row"><span>עמלות ליווי</span><span>'+fmt(feeSum)+'</span></div>'
+    + '<div class="row grand"><span>סה״כ משוער (בלי משלוח)</span><span>'+fmt(lowSum+feeSum)+'</span></div>';
+}
+
+function renderStats(){
+  var maxSave = Math.max.apply(null, PRODUCTS.map(saving));
+  var best = Math.max.apply(null, PRODUCTS.map(score));
+  $("heroStats").innerHTML =
+      '<div class="stat"><b>'+PRODUCTS.length+'</b><span>מוצרים במעקב</span></div>'
+    + '<div class="stat"><b>'+fmt(maxSave)+'</b><span>החיסכון המשוער הגדול ביותר</span></div>'
+    + '<div class="stat"><b>'+best+'/100</b><span>ציון ההזדמנות הגבוה ביותר</span></div>'
+    + '<div class="stat"><b>₪49–79</b><span>עמלת ליווי, רק אחרי אישור</span></div>';
+}
+function renderAll(){ renderCats(); renderGrid(); renderCart(); renderStats(); }
+
+/* ================= הודעת הזמנה ================= */
+function buildMessage(){
+  var name = $("fName").value.trim(), phone = $("fPhone").value.trim(),
+      city = $("fCity").value.trim(), note = $("fNote").value.trim();
+  var items = cartItems();
+  var lines = ["שלום, אני פונה דרך «מציאה חכמה» ומבקש/ת ליווי רכישה:", ""];
+  if(items.length){
+    items.forEach(function(p,i){
+      lines.push((i+1)+". "+p.name
+        +" — מחיר נמוך שנמצא "+fmt(p.low)
+        +(p.high ? " (טווח עד "+fmt(p.high)+")" : "")
+        +", עמלת ליווי "+fmt(fee(p))
+        +", סה״כ משוער "+fmt(p.low+fee(p))+" בלי משלוח");
+    });
+    var total = items.reduce(function(t,p){ return t+p.low+fee(p); },0);
+    lines.push("", "סה״כ משוער לכל הבקשה: "+fmt(total)+" (בלי משלוח)");
+  } else {
+    lines.push("(לא נבחר מוצר — אשמח להצעה למוצר שאני מחפש)");
+  }
+  lines.push("", "מבקש/ת בדיקת מוכר, אחריות ומחיר סופי לפני תשלום. ידוע לי שהמחירים נבדקו ב־"+CHECKED+" ומשתנים, ושעמלת הליווי נגבית רק אחרי אישור המחיר הסופי.");
+  if(name)  lines.push("שם: "+name);
+  if(phone) lines.push("טלפון: "+phone);
+  if(city)  lines.push("עיר: "+city);
+  if(note)  lines.push("הערה: "+note);
+  return lines.join("\n");
+}
+function refreshSendLinks(){
+  var msg = buildMessage();
+  $("waBtn").href   = "https://wa.me/?text=" + encodeURIComponent(msg);
+  $("mailBtn").href = "mailto:?subject=" + encodeURIComponent("בקשת ליווי רכישה — מציאה חכמה")
+                    + "&body=" + encodeURIComponent(msg);
+  var prev = $("msgPreview");
+  prev.textContent = msg;
+  return msg;
+}
+
+var toastTimer = null;
+function toast(text){
+  var t = $("toast"); t.textContent = text; t.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(function(){ t.classList.remove("show"); }, 2600);
+}
+
+/* ================= אירועים ================= */
+$("searchInput").addEventListener("input", function(e){ state.q = e.target.value.trim(); renderGrid(); });
+$("sortSelect").addEventListener("change", function(e){ state.sort = e.target.value; renderGrid(); });
+$("budgetRange").addEventListener("input", function(e){
+  state.budget = Number(e.target.value);
+  $("budgetOut").textContent = "עד " + fmt(state.budget);
+  renderGrid();
+});
+$("watchOnly").addEventListener("change", function(e){ state.watchOnly = e.target.checked; renderGrid(); });
+
+document.addEventListener("click", function(e){
+  var cat = e.target.closest("[data-cat]");
+  if(cat){ state.cat = cat.getAttribute("data-cat"); renderCats(); renderGrid(); return; }
+  var w = e.target.closest("[data-watch]");
+  if(w){
+    var wid = w.getAttribute("data-watch");
+    if(watch.has(wid)){ watch.delete(wid); toast("הוסר מרשימת המעקב"); }
+    else { watch.add(wid); toast("נוסף לרשימת המעקב ♥"); }
+    persist(); renderGrid(); return;
+  }
+  var c = e.target.closest("[data-cart]");
+  if(c){
+    var cid = c.getAttribute("data-cart");
+    if(cart.has(cid)){ cart.delete(cid); toast("הוסר מעגלת הבקשות"); }
+    else { cart.add(cid); toast("נוסף לעגלת הבקשות 🛒"); }
+    persist(); renderGrid(); renderCart(); refreshSendLinks(); return;
+  }
+  var r = e.target.closest("[data-remove]");
+  if(r){
+    cart.delete(r.getAttribute("data-remove"));
+    persist(); renderGrid(); renderCart(); refreshSendLinks();
+  }
+});
+
+$("cartBtn").addEventListener("click", function(){
+  document.getElementById("order").scrollIntoView({behavior:"smooth"});
+});
+["fName","fPhone","fCity","fNote"].forEach(function(id){
+  $(id).addEventListener("input", refreshSendLinks);
+});
+/* ההודעה נבנית מהערכים ברגע הלחיצה עצמה */
+$("waBtn").addEventListener("click", function(){ refreshSendLinks(); });
+$("mailBtn").addEventListener("click", function(){ refreshSendLinks(); });
+$("copyBtn").addEventListener("click", function(){
+  var msg = refreshSendLinks();
+  $("msgPreview").classList.add("show");
+  function done(){ toast("ההודעה הועתקה 📋"); }
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(msg).then(done, function(){ fallbackCopy(msg); done(); });
+  } else { fallbackCopy(msg); done(); }
+});
+function fallbackCopy(text){
+  var ta = document.createElement("textarea");
+  ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
+  document.body.appendChild(ta); ta.select();
+  try { document.execCommand("copy"); } catch(err){}
+  document.body.removeChild(ta);
+}
+$("orderForm").addEventListener("submit", function(e){ e.preventDefault(); refreshSendLinks();
+  $("msgPreview").classList.add("show"); });
+
+renderAll();
+refreshSendLinks();
+</script>
+</body>
+</html>
