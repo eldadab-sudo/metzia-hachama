@@ -58,6 +58,53 @@ footer{border-top:1px solid var(--line);padding:26px 18px;text-align:center;colo
 .progress{height:14px;background:#e9edfb;border-radius:99px;overflow:hidden}.progress div{height:100%;background:var(--brand2);width:0}
 .timer{font-size:24px;font-weight:900;color:var(--brand)}
 @media(max-width:640px){body{font-size:17px}.hero{padding-top:34px}.nav nav{margin:0}}
+
+/* --- מפ״ל צבעוני וסימטרי --- */
+:root{--subj:#1d4ed8}
+body{background:linear-gradient(180deg,#eef4ff 0,#fdf7ff 45%,#fff8ec 100%)}
+.hero{background:linear-gradient(135deg,#1d4ed8,#7e22ce 55%,#db2777);color:#fff;border-radius:28px;padding:56px 24px 44px;margin-top:26px;box-shadow:0 18px 44px rgba(30,27,120,.28)}
+.hero h1{font-size:clamp(40px,7vw,72px);font-weight:900}
+.hero .hl{color:#fde047}.hero .lead{color:#e0e7ff;font-size:22px}
+.hero .tag{background:#fde047;color:#713f12}
+.hero .badge{background:rgba(255,255,255,.16);border-color:rgba(255,255,255,.45);color:#fff}
+.hero .cta{background:#fde047;color:#422006;font-size:20px;padding:16px 34px}
+.hero .cta.alt{background:#fff;color:#6d28d9}
+main>section{background:#fff;border:2px solid var(--line);border-radius:28px;padding:38px 30px;margin:34px 0;box-shadow:0 10px 34px rgba(20,33,61,.08)}
+main>section h2{font-size:clamp(30px,4.5vw,42px);font-weight:900;text-align:center}
+main>section .sub{text-align:center;max-width:820px;margin-inline:auto;font-size:19px}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;grid-auto-rows:1fr;margin-top:28px}
+.card.subject{--c:#1d4ed8;display:flex;flex-direction:column;align-items:center;text-align:center;height:100%;padding:0 0 22px;overflow:hidden;border:3px solid var(--c);border-radius:22px;background:#fff;box-shadow:0 10px 26px rgba(20,33,61,.12);transition:transform .18s,box-shadow .18s}
+.card.subject:hover{transform:translateY(-5px);box-shadow:0 18px 36px rgba(20,33,61,.2)}
+.card.subject .band{width:100%;background:var(--c);color:#fff;padding:24px 12px 18px}
+.card.subject .icon{font-size:52px;line-height:1.1;background:rgba(255,255,255,.22);width:88px;height:88px;border-radius:50%;display:grid;place-items:center;margin:0 auto 10px;border:3px solid rgba(255,255,255,.65)}
+.card.subject h3{margin:0;font-size:25px;font-weight:900;color:#fff;min-height:64px;display:grid;place-items:center}
+.card.subject .tag{background:color-mix(in srgb,var(--c) 14%,#fff);color:var(--c);margin-top:18px;font-size:15px;padding:4px 16px}
+.card.subject .counts{font-size:19px;font-weight:800;margin:12px 14px 4px}
+.card.subject .src{margin:4px 16px 18px}
+.card.subject button{margin-top:auto;background:var(--c);color:#fff;font-size:18px;padding:13px 26px;border-radius:999px;min-height:52px}
+.panel{border-top:10px solid var(--subj)}
+#learnPanel h3{color:var(--subj);font-size:28px}
+.chip[aria-pressed="true"]{border-color:var(--subj);background:color-mix(in srgb,var(--subj) 16%,#fff);color:var(--subj)}
+.prices{gap:22px;grid-auto-rows:1fr}
+.prices .card{display:flex;flex-direction:column;height:100%;text-align:center;border-width:3px}
+.prices .card:nth-child(1){border-color:#ea580c}.prices .card:nth-child(1) .price{color:#ea580c}.prices .card:nth-child(1) button{background:#ea580c}
+.prices .card:nth-child(2){border-color:#059669}.prices .card:nth-child(2) .price{color:#059669}.prices .card:nth-child(2) button{background:#059669}
+.prices .card:nth-child(3){border-color:#7e22ce}.prices .card:nth-child(3) .price{color:#7e22ce}.prices .card:nth-child(3) button{background:#7e22ce}
+.prices .card ul{text-align:right}
+.prices .card button{margin-top:auto;min-height:52px;font-size:18px}
+@media(max-width:1020px){.grid{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:760px){
+ main{padding:0 12px 44px}
+ main>section{padding:28px 16px;margin:24px 0;border-radius:22px}
+ .grid{grid-template-columns:repeat(2,1fr);gap:14px}
+ .card.subject h3{font-size:20px;min-height:56px}
+ .card.subject .icon{width:68px;height:68px;font-size:40px}
+ .card.subject .band{padding:18px 8px 14px}
+ .card.subject .counts{font-size:16px}
+ .card.subject button{font-size:16px;padding:12px 14px;width:calc(100% - 24px)}
+ .hero{padding:40px 16px 34px;border-radius:22px}
+ .nav{justify-content:center;text-align:center}.nav nav{justify-content:center;margin:0}
+}
 </style>
 </head>
 <body>
@@ -173,11 +220,13 @@ function renderScore(){
   document.getElementById("progBar").style.width = pct+"%";
   document.getElementById("progBarWrap").setAttribute("aria-valuenow", pct);
 }
+var COLORS=["#1d4ed8", "#7e22ce", "#dc2626", "#ea580c", "#92400e", "#a16207", "#db2777", "#0284c7", "#059669", "#4d7c0f", "#4338ca", "#0d9488", "#c026d3"];
 function renderSubjects(){
   var g=document.getElementById("subjectGrid"); g.innerHTML="";
   DATA.subjects.forEach(function(s,i){
-    var d=document.createElement("article"); d.className="card"; d.setAttribute("role","listitem");
-    d.innerHTML='<div class="icon" aria-hidden="true">'+esc(s.icon||"📚")+'</div><h3>'+esc(s.name)+'</h3><span class="tag">'+esc(s.depth||"")+'</span><p>'+s.topics.length+' נושאים · '+s.topics.reduce(function(a,t){return a+t.q.length;},0)+' שאלות תרגול</p><p class="src">מקור: '+esc(s.source)+'</p>';
+    var d=document.createElement("article"); d.className="card subject"; d.setAttribute("role","listitem");
+    d.style.setProperty("--c", COLORS[i%COLORS.length]);
+    d.innerHTML='<div class="band"><div class="icon" aria-hidden="true">'+esc(s.icon||"📚")+'</div><h3>'+esc(s.name)+'</h3></div><span class="tag">'+esc(s.depth||"")+'</span><p class="counts">'+s.topics.length+' נושאים · '+s.topics.reduce(function(a,t){return a+t.q.length;},0)+' שאלות תרגול</p><p class="src">מקור: '+esc(s.source)+'</p>';
     var b=document.createElement("button"); b.type="button"; b.textContent="לומדים "+s.name;
     b.onclick=function(){ selectSubject(i); document.getElementById("learn").scrollIntoView({behavior:"smooth"}); };
     d.appendChild(b); g.appendChild(d);
@@ -187,7 +236,7 @@ function renderSubjects(){
     DATA.subjects.forEach(function(s){ var o=document.createElement("option"); o.textContent=s.name; sel.appendChild(o); });
   });
 }
-function selectSubject(i){ state.subject=i; state.topic=0; renderLearn(); }
+function selectSubject(i){ state.subject=i; state.topic=0; document.documentElement.style.setProperty("--subj", COLORS[i%COLORS.length]); renderLearn(); }
 function renderLearn(){
   var s=DATA.subjects[state.subject];
   document.getElementById("examSubject").textContent=s.name;
