@@ -4,52 +4,61 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>חידון אזרחות פתוח — בוחרים נושא ועונים</title>
-<meta name="description" content="חידוני אזרחות לבגרות, פתוחים לכולם. בוחרים נושא, עונים על שאלות, מקבלים ציון מיד.">
+<meta name="description" content="חידוני אזרחות לבגרות פתוחים לכולם: הסברים, שאלות בגרות ציינו הציגו צטטו הסבירו, ומסלול שלב אחר שלב להצלחה.">
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-:root{--ink:#14213d;--bg:#eef3ff}
-body{font-family:Assistant,Arial,sans-serif;background:linear-gradient(180deg,#dbeafe,#eef3ff 40%,#fff7e6);color:var(--ink);min-height:100vh}
-.wrap{max-width:980px;margin:0 auto;padding:18px 14px 48px}
-.hero{text-align:center;padding:26px 10px 8px}
+body{font-family:Assistant,Arial,sans-serif;background:linear-gradient(180deg,#dbeafe,#eef3ff 40%,#fff7e6);color:#14213d;min-height:100vh}
+.wrap{max-width:980px;margin:0 auto;padding:16px 14px 48px}
+.hero{text-align:center;padding:22px 8px 4px}
 .badge{display:inline-block;background:#14213d;color:#ffd60a;font-weight:800;border-radius:999px;padding:6px 16px;font-size:15px}
-h1{font-size:clamp(38px,9vw,64px);line-height:1.08;margin:12px 0 6px;font-weight:900}
-h1 .c1{color:#1d4ed8}h1 .c2{color:#f59e0b}h1 .c3{color:#059669}
-.sub{font-size:clamp(17px,4.4vw,21px);color:#334155;max-width:620px;margin:0 auto}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px;margin-top:26px}
-.card{background:#fff;border-radius:20px;padding:20px;border:3px solid transparent;box-shadow:0 8px 24px rgba(20,33,61,.12);cursor:pointer;text-align:right;font:inherit;width:100%;transition:transform .12s}
-.card:hover,.card:focus{transform:translateY(-3px);border-color:var(--ac)}
-.card .ic{font-size:38px}
-.card h2{font-size:21px;margin:8px 0 4px;line-height:1.25}
-.card p{color:#475569;font-size:15px}
+h1{font-size:clamp(36px,9vw,60px);line-height:1.08;margin:12px 0 6px;font-weight:900}
+.c1{color:#1d4ed8}.c2{color:#f59e0b}.c3{color:#059669}
+.sub{font-size:clamp(16px,4.4vw,20px);color:#334155;max-width:640px;margin:0 auto}
+.bar{height:8px;border-radius:99px;background:linear-gradient(90deg,#1d4ed8,#06b6d4,#22c55e,#f59e0b,#ef4444);margin:20px 0 6px}
+nav.tabs{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:14px 0 4px}
+nav.tabs button{font:inherit;font-weight:800;font-size:16px;border:3px solid #14213d;background:#fff;border-radius:999px;padding:9px 16px;cursor:pointer}
+nav.tabs button.on{background:#14213d;color:#ffd60a}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px;margin-top:22px}
+.card{background:#fff;border-radius:20px;padding:20px;border:3px solid transparent;box-shadow:0 8px 24px rgba(20,33,61,.12);cursor:pointer;text-align:right;font:inherit;width:100%}
+.card:hover{border-color:var(--ac)}
+.card .ic{font-size:36px}.card h2{font-size:20px;margin:8px 0 4px;line-height:1.3}.card p{color:#475569;font-size:15px}
 .card .go{margin-top:12px;display:inline-block;background:var(--ac);color:#fff;font-weight:800;border-radius:999px;padding:7px 18px}
-.bar{height:8px;border-radius:99px;background:linear-gradient(90deg,#1d4ed8,#06b6d4,#22c55e,#f59e0b,#ef4444);margin:22px 0 4px}
-.panel{background:#fff;border-radius:24px;box-shadow:0 10px 30px rgba(20,33,61,.14);padding:22px;margin-top:20px}
+.panel{background:#fff;border-radius:24px;box-shadow:0 10px 30px rgba(20,33,61,.14);padding:22px;margin-top:20px;line-height:1.65}
+.panel h2{font-size:26px;margin-bottom:8px}.panel h3{font-size:20px;margin:18px 0 6px}
 .top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;font-weight:800}
-.pill{background:#eef3ff;border-radius:999px;padding:6px 14px}
-.timer{font-size:22px;color:#1d4ed8}
-.prog{height:12px;background:#e2e8f0;border-radius:99px;margin:14px 0;overflow:hidden}
-.prog i{display:block;height:100%;background:linear-gradient(90deg,#22c55e,#06b6d4);width:0;transition:width .3s}
+.pill{background:#eef3ff;border-radius:999px;padding:6px 14px}.timer{font-size:22px;color:#1d4ed8}
+.prog{height:12px;background:#e2e8f0;border-radius:99px;margin:14px 0;overflow:hidden}.prog i{display:block;height:100%;background:linear-gradient(90deg,#22c55e,#06b6d4);width:0;transition:width .3s}
 .q{font-size:clamp(21px,5.4vw,28px);font-weight:900;line-height:1.35;margin:10px 0 18px}
 .choices{display:grid;gap:12px}
 .choice{font:inherit;font-size:18px;font-weight:700;text-align:right;background:#f8fafc;border:3px solid #cbd5e1;border-radius:16px;padding:15px 16px;cursor:pointer;width:100%}
-.choice:hover{border-color:#1d4ed8}
-.choice.right{background:#dcfce7;border-color:#16a34a}
-.choice.wrong{background:#fee2e2;border-color:#dc2626}
-.choice:disabled{cursor:default;opacity:.95}
-.feedback{margin-top:16px;border-radius:16px;padding:15px 16px;font-size:17px;line-height:1.55;display:none}
+.choice.right{background:#dcfce7;border-color:#16a34a}.choice.wrong{background:#fee2e2;border-color:#dc2626}
+.feedback{margin-top:16px;border-radius:16px;padding:15px 16px;font-size:17px;display:none}
 .feedback.ok{display:block;background:#f0fdf4;border:2px solid #86efac}
 .feedback.bad{display:block;background:#fef2f2;border:2px solid #fca5a5}
 .btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:18px}
-.btn{font:inherit;font-weight:900;font-size:18px;border:0;border-radius:999px;padding:13px 26px;cursor:pointer;background:#1d4ed8;color:#fff;text-decoration:none;display:inline-block}
-.btn.alt{background:#fff;color:#14213d;border:3px solid #14213d}
-.btn.wa{background:#25d366;color:#063b1c}
-.score{font-size:clamp(44px,12vw,72px);font-weight:900;text-align:center;color:#1d4ed8}
-.center{text-align:center}
-.mistake{border-top:2px dashed #cbd5e1;padding:13px 0;line-height:1.55}
-.mistake b{color:#b91c1c}.mistake .good{color:#15803d;font-weight:800}
+.btn{font:inherit;font-weight:900;font-size:17px;border:0;border-radius:999px;padding:12px 24px;cursor:pointer;background:#1d4ed8;color:#fff;text-decoration:none;display:inline-block}
+.btn.alt{background:#fff;color:#14213d;border:3px solid #14213d}.btn.wa{background:#25d366;color:#063b1c}.btn.green{background:#059669}
+.score{font-size:clamp(44px,12vw,70px);font-weight:900;text-align:center;color:#1d4ed8}.center{text-align:center}
+.mistake{border-top:2px dashed #cbd5e1;padding:13px 0}.mistake .good{color:#15803d;font-weight:800}
 .hidden{display:none}
+.passage{background:#fffbeb;border:2px solid #fcd34d;border-radius:16px;padding:16px;font-size:18px;line-height:1.7}
+.bq{font-weight:900;font-size:19px;margin:14px 0}
+textarea{width:100%;font:inherit;font-size:17px;border:3px solid #cbd5e1;border-radius:16px;padding:14px;min-height:130px}
+.step{border-radius:16px;padding:14px 16px;margin-top:12px;border:2px solid}
+.step b.tag{display:inline-block;border-radius:999px;color:#fff;padding:2px 14px;margin-bottom:6px}
+.s1{background:#eff6ff;border-color:#93c5fd}.s1 .tag{background:#1d4ed8}
+.s2{background:#f0fdf4;border-color:#86efac}.s2 .tag{background:#059669}
+.s3{background:#fffbeb;border-color:#fcd34d}.s3 .tag{background:#d97706}
+.s4{background:#fdf2f8;border-color:#f9a8d4}.s4 .tag{background:#db2777}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.chip{background:#eef3ff;border:2px solid #bfdbfe;border-radius:999px;padding:5px 14px;font-weight:700}
+.remember{background:#fef9c3;border:2px dashed #eab308;border-radius:16px;padding:13px 16px;margin-top:14px;font-weight:700}
+.pathstep{display:flex;gap:12px;align-items:flex-start;background:#f8fafc;border:2px solid #e2e8f0;border-radius:16px;padding:14px;margin-top:12px}
+.pathstep input{width:26px;height:26px;flex:none;margin-top:2px}
+.pathstep.done{background:#f0fdf4;border-color:#86efac}
+.pathstep .t{font-weight:900;font-size:18px}
 footer{text-align:center;color:#64748b;margin-top:30px;font-size:14px;line-height:1.6}
-@media(max-width:560px){.grid{grid-template-columns:1fr 1fr;gap:11px}.card{padding:15px}.card h2{font-size:17px}.card .ic{font-size:30px}.panel{padding:17px}}
+@media(max-width:560px){.grid{grid-template-columns:1fr 1fr;gap:11px}.card{padding:15px}.card h2{font-size:16px}.panel{padding:17px}nav.tabs button{font-size:14px;padding:8px 12px}}
 </style>
 </head>
 <body>
@@ -57,69 +66,147 @@ footer{text-align:center;color:#64748b;margin-top:30px;font-size:14px;line-heigh
 <header class="hero">
 <span class="badge">פתוח לכולם · מתחילים מיד</span>
 <h1><span class="c1">חידון</span> <span class="c2">אזרחות</span> <span class="c3">לבגרות</span></h1>
-<p class="sub">בוחרים נושא, עונים על שאלות, מקבלים ציון והסברים מיד. מהירות מוסיפה נקודות!</p>
+<p class="sub">לומדים נושא, מתרגלים חידון, פותרים שאלת בגרות, ומתקדמים שלב אחר שלב להצלחה.</p>
 <div class="bar"></div>
+<nav class="tabs" id="tabs">
+<button data-v="home" class="on">🎮 חידונים</button>
+<button data-v="learn">📚 לומדים נושא</button>
+<button data-v="bagrut">📝 שאלות בגרות</button>
+<button data-v="howto">🧭 איך עונים</button>
+<button data-v="path">🏁 המסלול שלי</button>
+</nav>
 </header>
-
 <main>
-<section id="home">
-<div class="grid" id="topics"></div>
-</section>
+<section id="view-home"><div class="grid" id="topics"></div></section>
 
-<section id="game" class="panel hidden" aria-live="polite">
+<section id="view-game" class="panel hidden" aria-live="polite">
 <div class="top"><span class="pill" id="gTitle"></span><span class="pill" id="gCount"></span><span class="pill">⭐ <span id="gScore">0</span></span><span class="timer">⏱ <span id="gTime">25</span></span></div>
 <div class="prog"><i id="gProg"></i></div>
 <div class="q" id="gQ"></div>
 <div class="choices" id="gChoices"></div>
 <div class="feedback" id="gFeed"></div>
-<div class="btns"><button class="btn hidden" id="nextBtn">לשאלה הבאה ←</button><button class="btn alt" id="quitBtn">בחירת נושא אחר</button></div>
+<div class="btns"><button class="btn hidden" id="nextBtn">לשאלה הבאה ←</button><button class="btn alt" onclick="show('home')">בחירת נושא אחר</button></div>
 </section>
 
-<section id="end" class="panel hidden">
-<div class="center">
-<div style="font-size:52px">🏆</div>
-<h2 id="endTitle" style="font-size:28px"></h2>
-<div class="score" id="endScore"></div>
-<p id="endLine" style="font-size:19px"></p>
+<section id="view-end" class="panel hidden">
+<div class="center"><div style="font-size:52px">🏆</div>
+<h2 id="endTitle"></h2><div class="score" id="endScore"></div><p id="endLine" style="font-size:19px"></p>
 <div class="btns" style="justify-content:center">
 <button class="btn" id="againBtn">משחקים שוב</button>
-<button class="btn alt" id="homeBtn">בחירת נושא אחר</button>
+<button class="btn alt" onclick="show('home')">בחירת נושא אחר</button>
 <a class="btn wa" id="shareBtn" target="_blank" rel="noopener">שיתוף בוואטסאפ</a>
-</div>
-</div>
+</div></div>
 <div id="mistakes"></div>
 </section>
+
+<section id="view-learn" class="hidden"><div class="grid" id="learnGrid"></div><div id="learnDetail"></div></section>
+<section id="view-bagrut" class="hidden"><div class="grid" id="bagrutGrid"></div><div id="bagrutDetail"></div></section>
+
+<section id="view-howto" class="panel hidden">
+<h2>🧭 איך עונים על שאלת בגרות באזרחות</h2>
+<p>שאלת האירוע בבגרות בנויה תמיד מארבעה חלקים. עונים בדיוק לפי הסדר, וכל חלק מזכה בנקודות:</p>
+<div class="step s1"><b class="tag">1 · ציינו</b><div>כתבו את שם המושג, העיקרון או ההצדקה. מילה או שתיים, מדויקות כמו במחוון. לדוגמה: ״ההצדקה ההיסטורית״.</div></div>
+<div class="step s2"><b class="tag">2 · הציגו</b><div>הסבירו את המושג מהידע שלכם, במשפט או שניים, בלי להעתיק מהקטע. זה החלק שבו מראים הבנה.</div></div>
+<div class="step s3"><b class="tag">3 · צטטו</b><div>העתיקו מהקטע ציטוט קצר ומדויק שמשמש עוגן. בחרו את המשפט החזק ביותר, במרכאות.</div></div>
+<div class="step s4"><b class="tag">4 · הסבירו</b><div>חברו בין הציטוט למושג: מה בציטוט מראה שהמושג מתקיים כאן? משפט אחד ברור שסוגר את התשובה.</div></div>
+<h3>מה המחוון מחפש</h3>
+<p>מושג נכון בשמו המדויק, הגדרה מלאה מהחומר, ציטוט רלוונטי מהקטע, וחיבור מפורש בין הציטוט למושג. כל חלק נבדק בנפרד, ולכן מבנה קבוע שומר על הנקודות.</p>
+<h3>טעויות שכדאי להחליף בהרגלים טובים</h3>
+<p>✍️ כותבים את שם המושג במדויק, כמו ״הצדקה משפטית־בינלאומית״.<br>
+✍️ מגדירים מהידע, ומצטטים רק בחלק הציטוט.<br>
+✍️ בוחרים ציטוט אחד חזק וקצר.<br>
+✍️ מסיימים תמיד במשפט הסבר שמחבר ציטוט למושג.</p>
+<h3>דוגמה פתורה, צעד אחר צעד</h3>
+<p>בחרו שאלה בלשונית ״שאלות בגרות״, כתבו תשובה משלכם, ואז פתחו את הפתרון המלא בארבעת החלקים והשוו. כך התבנית נכנסת ליד.</p>
+<div class="btns"><button class="btn green" onclick="show('bagrut')">לשאלות הבגרות ←</button></div>
+</section>
+
+<section id="view-path" class="panel hidden">
+<h2>🏁 שלב אחר שלב להצלחה בבגרות באזרחות</h2>
+<p>בכל נושא עושים שלושה צעדים: לומדים את ההסבר, מתרגלים את החידון, פותרים שאלת בגרות. בסוף עושים מבחן מלא עם זמן. סמנו כל צעד שהושלם, וההתקדמות נשמרת במכשיר שלכם.</p>
+<div class="prog"><i id="pathProg"></i></div>
+<p id="pathLine" style="font-weight:900"></p>
+<div id="pathList"></div>
+<div class="btns"><button class="btn" onclick="startExam()">⏱ מבחן מלא: 20 שאלות מעורבבות</button></div>
+</section>
 </main>
-<footer>השאלות מותאמות לחומר אזרחות כדורי ולתוכנית משרד החינוך · בהצלחה בבגרות!</footer>
+<footer>השאלות וההסברים מותאמים לחומר אזרחות כדורי, לתוכנית משרד החינוך ולמחוון הבגרות · שאלות פתוחות בסגנון בגרות · בהצלחה!</footer>
 </div>
 <script>
+const TOPICS={
+"declaration":{learn:"מגילת העצמאות הוכרזה ביום שישי, ה׳ באייר תש״ח, 14 במאי 1948. יש בה שלושה חלקים: החלק ההיסטורי שמצדיק את הקמת המדינה, החלק המעשי שמכריז על הקמתה וקובע את מוסדותיה הזמניים, והחלק ההצהרתי שמציג את עקרונות המדינה ופונה לקבוצות שונות. המדינה מוגדרת בה כמדינה יהודית ודמוקרטית.",concepts:["שלושת חלקי המגילה","מדינה יהודית ודמוקרטית","הכרזה כמסמך מכונן"],remember:"זכרו את סדר החלקים: היסטורי, מעשי, הצהרתי. בכל שאלה שאלו את עצמכם: מאיזה חלק הציטוט?"},
+"human-dignity":{learn:"חוק יסוד: כבוד האדם וחירותו (1992) מעגן זכויות יסוד: כבוד, חירות, קניין, פרטיות וחופש תנועה. פסקת ההגבלה קובעת שמותר לפגוע בזכות רק בחוק, לתכלית ראויה ובמידה שאינה עולה על הנדרש. החוק נתן לבג״ץ כלי לביקורת שיפוטית על חקיקה.",concepts:["זכויות יסוד","פסקת ההגבלה","ביקורת שיפוטית","מידתיות"],remember:"פגיעה בזכות עוברת שלושה מבחנים: בחוק, לתכלית ראויה, במידה שאינה עולה על הנדרש."},
+"declaration-historical":{learn:"החלק ההיסטורי מציג שלוש הצדקות להקמת המדינה: הצדקה היסטורית, הקשר ההיסטורי והרציף של העם היהודי לארץ ישראל; הצדקה משפטית־בינלאומית, החלטת האו״ם 181 מ־29 בנובמבר 1947 והצהרת בלפור; והצדקה בסיסית־דמוקרטית, זכותו הטבעית של העם להגדרה עצמית במדינתו הריבונית.",concepts:["הצדקה היסטורית","הצדקה משפטית־בינלאומית","הצדקה בסיסית־דמוקרטית","החלטה 181"],remember:"שלוש הצדקות, שלושה שמות מדויקים מהמחוון. למדו אותם כצירוף קבוע."},
+"declaration-operative":{learn:"החלק המעשי הוא לב ההכרזה: ״אנו מכריזים בזאת על הקמת מדינה יהודית בארץ־ישראל, היא מדינת ישראל״. הוא קובע את שם המדינה, את מועצת העם כגוף מחוקק זמני ואת הממשלה הזמנית כגוף מבצע, עד לכינון חוקה ומוסדות נבחרים.",concepts:["הכרזה על הקמת המדינה","מועצת העם","ממשלה זמנית","ריבונות"],remember:"המילה ״בזאת״ היא הרגע המכונן: ההכרזה עצמה מקימה את המדינה."},
+"declaration-appeals":{learn:"החלק ההצהרתי מציג את עקרונות המדינה: חירות, צדק ושלום, שוויון זכויות חברתי ומדיני גמור לכל אזרחיה, חופש דת, מצפון, לשון, חינוך ותרבות. הוא פונה לאו״ם, לערביי ישראל, למדינות ערב וליהודי התפוצות.",concepts:["שוויון זכויות גמור","חופש דת ומצפון","ארבע הפניות","עקרונות דמוקרטיים"],remember:"ארבע פניות: האו״ם, ערביי ישראל, מדינות ערב, יהודי התפוצות."},
+"law-of-return":{learn:"חוק השבות (1950) קובע שכל יהודי זכאי לעלות לישראל ולקבל אזרחות. תיקון 1970 הרחיב את הזכאות גם לבן זוג, ילד ונכד של יהודי ובני זוגם, והגדיר יהודי כמי שנולד לאם יהודייה או התגייר ואינו בן דת אחרת. החוק מבטא את אופייה היהודי של המדינה.",concepts:["זכות עלייה ואזרחות","הגדרת יהודי בחוק","סעיף הנכד","הבחנה מול אפליה"],remember:"החוק מעניק זכות ליהודים כביטוי לאופי המדינה; בבגרות מבחינים בין הבחנה מותרת לאפליה פסולה."},
+"status-quo":{learn:"הסטטוס קוו הוא הסדר שנקבע עם הקמת המדינה לשמירת המצב הקיים בענייני דת ומדינה: שבת כיום מנוחה רשמי, כשרות במוסדות ציבור, נישואין וגירושין לפי הדין הדתי, וחינוך דתי עצמאי. ההסדר מאפשר חיים משותפים של דתיים וחילונים ומשתנה לעיתים בהחלטות בג״ץ ובחקיקה.",concepts:["שבת כיום מנוחה","כשרות בציבור","דין אישי דתי","חינוך דתי"],remember:"ארבעה תחומים: שבת, כשרות, נישואין וגירושין, חינוך."},
+"nation-state-law":{learn:"חוק יסוד: ישראל, מדינת הלאום של העם היהודי (2018) קובע שישראל היא מדינת הלאום של העם היהודי, העברית היא שפת המדינה ולערבית מעמד מיוחד, ומעגן סמלים, ירושלים כבירה, קיבוץ גלויות והתיישבות יהודית כערך לאומי. החוק עורר דיון על האיזון בין אופייה היהודי והדמוקרטי של המדינה.",concepts:["מדינת הלאום של העם היהודי","עברית שפת המדינה","מעמד מיוחד לערבית","סמלי המדינה"],remember:"החוק עוסק בזהות הלאומית; זכויות הפרט מעוגנות בחוקי יסוד אחרים, ובראשם כבוד האדם וחירותו."},
+"freedom-of-occupation":{learn:"חוק יסוד: חופש העיסוק (1994) קובע שכל אזרח או תושב זכאי לעסוק בכל עיסוק, מקצוע או משלח יד. פסקת ההגבלה מתירה פגיעה רק בחוק ההולם את ערכיה של מדינת ישראל, לתכלית ראויה ובמידה שאינה עולה על הנדרש.",concepts:["חופש העיסוק","פסקת ההגבלה","ערכי מדינת ישראל","מידתיות"],remember:"שימו לב לניסוח המיוחד: ״חוק ההולם את ערכיה של מדינת ישראל״."}
+};
+const BAGRUT=[
+{id:"declaration-historical",title:"החלק ההיסטורי: ההצדקות",passage:"״בארץ־ישראל קם העם היהודי, בה עוצבה דמותו הרוחנית, הדתית והמדינית... לאחר שהוגלה העם מארצו בכוח הזרוע, שמר לה אמונים בכל ארצות פזוריו, ולא חדל מתפילה ומתקוה לשוב לארצו ולהתחדש בתוכה חירותו המדינית.״ (מגילת העצמאות)",q:"ציינו והציגו את ההצדקה להקמת המדינה הבאה לידי ביטוי בקטע, צטטו מהקטע והסבירו את הקשר בין הציטוט להצדקה שציינתם.",sol:{tz:"ההצדקה ההיסטורית.",ht:"העם היהודי נולד בארץ ישראל, עיצב בה את זהותו, ושמר על קשר רציף אליה לאורך הדורות גם בגלות. הקשר ההיסטורי הרציף הזה מצדיק את הקמת מדינתו בארץ ישראל.",ct:"״בארץ־ישראל קם העם היהודי... שמר לה אמונים בכל ארצות פזוריו, ולא חדל מתפילה ומתקוה לשוב לארצו״.",hs:"הציטוט מראה שהעם קם בארץ ושמר לה אמונים בגלות, כלומר קשר היסטורי רציף בין העם לארץ. זה בדיוק תוכן ההצדקה ההיסטורית."}},
+{id:"declaration-operative",title:"החלק המעשי: ההכרזה",passage:"״לפיכך נתכנסנו, אנו חברי מועצת העם, נציגי היישוב העברי והתנועה הציונית, ביום סיום המנדט הבריטי על ארץ־ישראל, ובתוקף זכותנו הטבעית וההיסטורית ועל יסוד החלטת עצרת האומות המאוחדות, אנו מכריזים בזאת על הקמת מדינה יהודית בארץ־ישראל, היא מדינת ישראל.״ (מגילת העצמאות)",q:"ציינו והציגו את החלק במגילה שאליו שייך הקטע, צטטו מהקטע והסבירו את הקשר בין הציטוט לחלק שציינתם.",sol:{tz:"החלק המעשי, האופרטיבי.",ht:"זה החלק שמכריז בפועל על הקמת המדינה, קובע את שמה ואת מוסדותיה הזמניים: מועצת העם כגוף מחוקק והממשלה הזמנית כגוף מבצע.",ct:"״אנו מכריזים בזאת על הקמת מדינה יהודית בארץ־ישראל, היא מדינת ישראל״.",hs:"הציטוט הוא פעולת ההכרזה עצמה וקביעת שם המדינה. פעולה מעשית של הקמה היא בדיוק תפקידו של החלק המעשי."}},
+{id:"declaration-appeals",title:"החלק ההצהרתי: שוויון",passage:"״מדינת ישראל... תקיים שוויון זכויות חברתי ומדיני גמור לכל אזרחיה בלי הבדל דת, גזע ומין; תבטיח חופש דת, מצפון, לשון, חינוך ותרבות... אנו קוראים... לבני העם הערבי תושבי מדינת ישראל לשמור על השלום וליטול חלק בבניין המדינה על יסוד אזרחות מלאה ושווה.״ (מגילת העצמאות)",q:"ציינו והציגו את העיקרון הדמוקרטי הבא לידי ביטוי בקטע, צטטו מהקטע והסבירו את הקשר בין הציטוט לעיקרון שציינתם.",sol:{tz:"עקרון השוויון.",ht:"כל האזרחים שווים בפני החוק וזכאים לזכויות שוות, בלי הבדל דת, גזע, מין או לאום. המדינה מתייחסת לאזרחיה באופן שווה.",ct:"״תקיים שוויון זכויות חברתי ומדיני גמור לכל אזרחיה בלי הבדל דת, גזע ומין״.",hs:"הציטוט מבטיח זכויות שוות לכל האזרחים בלי הבדלים, וזו בדיוק משמעותו של עקרון השוויון."}},
+{id:"human-dignity",title:"כבוד האדם: פסקת ההגבלה",passage:"עירייה החליטה לאסור על תושבים להיכנס לגן ציבורי בשעות הערב, בלי חוק המסמיך אותה לכך, בטענה שהדבר ימנע רעש. תושבים טענו שזכותם לחירות ולחופש תנועה נפגעה. (אירוע בסגנון בגרות)",q:"ציינו והציגו את העיקרון החוקתי שעליו יכולים התושבים להסתמך, צטטו מהקטע והסבירו את הקשר בין הציטוט לעיקרון שציינתם.",sol:{tz:"פסקת ההגבלה בחוק יסוד: כבוד האדם וחירותו.",ht:"מותר לפגוע בזכות יסוד רק בחוק, לתכלית ראויה ובמידה שאינה עולה על הנדרש. פגיעה בלי חוק מסמיך פסולה.",ct:"״בלי חוק המסמיך אותה לכך״.",hs:"הציטוט מראה שהפגיעה בחופש התנועה נעשתה בלי חוק. לפי פסקת ההגבלה, פגיעה בזכות חייבת חוק, ולכן האיסור פסול."}},
+{id:"law-of-return",title:"חוק השבות: מדינה יהודית",passage:"״כל יהודי זכאי לעלות ארצה... יהודי שעלה ארצה והביע רצונו להשתקע בישראל, יקבל תעודת עולה.״ (חוק השבות, 1950)",q:"ציינו והציגו את מאפיין המדינה הבא לידי ביטוי בקטע, צטטו מהקטע והסבירו את הקשר בין הציטוט למאפיין שציינתם.",sol:{tz:"מדינה יהודית.",ht:"ישראל היא מדינתו של העם היהודי: היא פותחת את שעריה ליהודי העולם, מעניקה להם אזרחות ומבטאת את זכותו של העם היהודי להגדרה עצמית.",ct:"״כל יהודי זכאי לעלות ארצה״.",hs:"הציטוט מעניק ליהודי באשר הוא זכות עלייה ואזרחות. זכות ייחודית זו מבטאת את אופייה של ישראל כמדינה יהודית."}},
+{id:"status-quo",title:"הסטטוס קוו: שבת",passage:"רשת חנויות ביקשה לפתוח את סניפיה בשבת בעיר שרוב תושביה חילונים. העירייה סירבה והפנתה לחוק העזר העירוני האוסר פתיחת עסקים בשבת, כחלק מהסדר שנקבע עם הקמת המדינה. (אירוע בסגנון בגרות)",q:"ציינו והציגו את ההסדר שעליו מסתמכת העירייה, צטטו מהקטע והסבירו את הקשר בין הציטוט להסדר שציינתם.",sol:{tz:"הסדר הסטטוס קוו.",ht:"הסדר שנקבע עם הקמת המדינה לשמירת המצב הקיים בענייני דת ומדינה: שבת כיום מנוחה, כשרות במוסדות ציבור, נישואין וגירושין לפי הדין הדתי וחינוך דתי עצמאי.",ct:"״חוק העזר העירוני האוסר פתיחת עסקים בשבת, כחלק מהסדר שנקבע עם הקמת המדינה״.",hs:"הציטוט מתאר שמירת שבת כיום מנוחה מכוח הסדר מימי הקמת המדינה. זהו אחד מארבעת תחומי הסטטוס קוו."}},
+{id:"nation-state-law",title:"חוק הלאום: זהות לאומית",passage:"״מדינת ישראל היא מדינת הלאום של העם היהודי, שבה הוא מממש את זכותו הטבעית, התרבותית, הדתית וההיסטורית להגדרה עצמית... עברית היא שפת המדינה. לשפה הערבית מעמד מיוחד במדינה.״ (חוק יסוד: ישראל, מדינת הלאום של העם היהודי, 2018)",q:"ציינו והציגו את העיקרון הבא לידי ביטוי בקטע, צטטו מהקטע והסבירו את הקשר בין הציטוט לעיקרון שציינתם.",sol:{tz:"הגדרה עצמית לאומית של העם היהודי במדינתו.",ht:"לעם היהודי זכות להגדרה עצמית לאומית, ומדינת ישראל היא המקום שבו הוא מממש אותה: שפה, סמלים וזהות לאומית יהודית.",ct:"״מדינת ישראל היא מדינת הלאום של העם היהודי, שבה הוא מממש את זכותו... להגדרה עצמית״.",hs:"הציטוט קובע שישראל היא מדינת הלאום של העם היהודי ובה מתממשת ההגדרה העצמית שלו, בדיוק תוכן העיקרון."}},
+{id:"freedom-of-occupation",title:"חופש העיסוק",passage:"משרד ממשלתי סירב לתת רישיון למדריך טיולים שעמד בכל הדרישות, בטענה שיש כבר מספיק מדריכים באזור. המדריך פנה לבית המשפט. (אירוע בסגנון בגרות)",q:"ציינו והציגו את הזכות שעליה יכול המדריך להסתמך, צטטו מהקטע והסבירו את הקשר בין הציטוט לזכות שציינתם.",sol:{tz:"חופש העיסוק.",ht:"כל אזרח או תושב זכאי לעסוק בכל עיסוק, מקצוע או משלח יד. פגיעה בזכות מותרת רק בחוק ההולם את ערכיה של מדינת ישראל, לתכלית ראויה ובמידה שאינה עולה על הנדרש.",ct:"״סירב לתת רישיון למדריך טיולים שעמד בכל הדרישות״.",hs:"הציטוט מראה מניעת עיסוק ממי שעמד בדרישות, בלי תכלית ראויה. זו פגיעה בחופש העיסוק שאינה עומדת בפסקת ההגבלה."}},
+{id:"declaration",title:"יהודית ודמוקרטית",passage:"״אנו מכריזים בזאת על הקמת מדינה יהודית בארץ־ישראל, היא מדינת ישראל... מדינת ישראל תהא פתוחה לעלייה יהודית ולקיבוץ גלויות... תקיים שוויון זכויות חברתי ומדיני גמור לכל אזרחיה.״ (מגילת העצמאות)",q:"ציינו והציגו את שני מאפייני המדינה הבאים לידי ביטוי בקטע, צטטו מהקטע והסבירו את הקשר בין הציטוטים למאפיינים שציינתם.",sol:{tz:"מדינה יהודית ומדינה דמוקרטית.",ht:"יהודית: מדינתו של העם היהודי, פתוחה לעלייה ולקיבוץ גלויות. דמוקרטית: שוויון זכויות לכל האזרחים וזכויות פרט מעוגנות.",ct:"״הקמת מדינה יהודית... פתוחה לעלייה יהודית״ וגם ״שוויון זכויות חברתי ומדיני גמור לכל אזרחיה״.",hs:"הציטוט הראשון מבטא את האופי היהודי, והשני את האופי הדמוקרטי. יחד הם מגדירים את ישראל כמדינה יהודית ודמוקרטית."}}
+];
+
 const ICONS=["📜","⚖️","🏛️","🖊️","📣","✈️","🕊️","🇮🇱","💼"];
 const COLORS=["#1d4ed8","#7c3aed","#b45309","#059669","#db2777","#0284c7","#9333ea","#dc2626","#0f766e"];
-let QUIZZES=[],cur=null,idx=0,score=0,right=0,mistakes=[],timer=null,left=25,answered=false;
+let QUIZZES=[],cur=null,curIdx=0,idx=0,score=0,right=0,mistakes=[],timer=null,left=25,answered=false,exam=false;
 const $=id=>document.getElementById(id);
-fetch('quizzes.json').then(r=>r.json()).then(d=>{QUIZZES=d.quizzes;renderHome();});
-function renderHome(){
- $("home").classList.remove("hidden");$("game").classList.add("hidden");$("end").classList.add("hidden");
- $("topics").innerHTML=QUIZZES.map((q,i)=>`<button class="card" style="--ac:${COLORS[i%9]}" onclick="start(${i})"><div class="ic">${ICONS[i%9]}</div><h2>${q.title}</h2><p>${q.questions.length} שאלות · ציון והסברים מיד</p><span class="go">מתחילים ←</span></button>`).join("");
- window.scrollTo({top:0});
+fetch('quizzes.json').then(r=>r.json()).then(d=>{QUIZZES=d.quizzes;renderAll();});
+function show(v){["home","game","end","learn","bagrut","howto","path"].forEach(x=>$("view-"+x).classList.toggle("hidden",x!==v));
+ document.querySelectorAll("#tabs button").forEach(b=>b.classList.toggle("on",b.dataset.v===v||(v==="game"&&b.dataset.v==="home")||(v==="end"&&b.dataset.v==="home")));
+ if(v==="path")renderPath();window.scrollTo({top:0,behavior:"smooth"});}
+document.querySelectorAll("#tabs button").forEach(b=>b.onclick=()=>{clearInterval(timer);show(b.dataset.v);});
+function renderAll(){
+ $("topics").innerHTML=QUIZZES.map((q,i)=>`<button class="card" style="--ac:${COLORS[i]}" onclick="start(${i})"><div class="ic">${ICONS[i]}</div><h2>${q.title}</h2><p>${q.questions.length} שאלות · ציון והסברים מיד</p><span class="go">מתחילים ←</span></button>`).join("");
+ $("learnGrid").innerHTML=QUIZZES.map((q,i)=>`<button class="card" style="--ac:${COLORS[i]}" onclick="learn(${i})"><div class="ic">${ICONS[i]}</div><h2>${q.title}</h2><p>הסבר ברור, מושגים ומה לזכור</p><span class="go">לומדים ←</span></button>`).join("");
+ $("bagrutGrid").innerHTML=BAGRUT.map((b,i)=>`<button class="card" style="--ac:${COLORS[i]}" onclick="bagrut(${i})"><div class="ic">📝</div><h2>${b.title}</h2><p>ציינו · הציגו · צטטו · הסבירו</p><span class="go">פותרים ←</span></button>`).join("");
 }
-function start(i){cur=QUIZZES[i];idx=0;score=0;right=0;mistakes=[];
- $("home").classList.add("hidden");$("end").classList.add("hidden");$("game").classList.remove("hidden");
- $("gTitle").textContent=cur.title;showQ();}
+function learn(i){const q=QUIZZES[i],t=TOPICS[q.id];
+ $("learnDetail").innerHTML=`<div class="panel"><h2>${ICONS[i]} ${q.title}</h2><p style="font-size:18px">${t.learn}</p>
+ <h3>מושגים מרכזיים</h3><div class="chips">${t.concepts.map(c=>`<span class="chip">${c}</span>`).join("")}</div>
+ <div class="remember">⭐ ${t.remember}</div>
+ <div class="btns"><button class="btn" onclick="start(${i})">לתרגול בחידון ←</button><button class="btn alt" onclick="markDone('learn-${q.id}');show('path')">סיימתי ללמוד ✓</button></div></div>`;
+ $("learnDetail").scrollIntoView({behavior:"smooth"});}
+function bagrut(i){const b=BAGRUT[i];
+ $("bagrutDetail").innerHTML=`<div class="panel"><h2>📝 ${b.title}</h2>
+ <p style="color:#475569">שאלה בסגנון בגרות, במבנה: ציינו, הציגו, צטטו, הסבירו.</p>
+ <div class="passage">${b.passage}</div><div class="bq">${b.q}</div>
+ <textarea id="myAns" placeholder="כתבו כאן את התשובה שלכם בארבעה חלקים: ציינו... הציגו... צטטו... הסבירו..."></textarea>
+ <div class="btns"><button class="btn green" onclick="document.getElementById('sol').classList.toggle('hidden')">הצגת הפתרון המלא</button>
+ <button class="btn alt" onclick="markDone('bagrut-${b.id}');show('path')">פתרתי ✓</button></div>
+ <div id="sol" class="hidden">
+ <div class="step s1"><b class="tag">ציינו · 2 נקודות</b><div>${b.sol.tz}</div></div>
+ <div class="step s2"><b class="tag">הציגו · 4 נקודות</b><div>${b.sol.ht}</div></div>
+ <div class="step s3"><b class="tag">צטטו · 2 נקודות</b><div>${b.sol.ct}</div></div>
+ <div class="step s4"><b class="tag">הסבירו · 4 נקודות</b><div>${b.sol.hs}</div></div>
+ <p style="margin-top:10px;color:#475569">חלוקת הנקודות לתרגול, לפי מבנה המחוון: כל חלק מזכה בנקודות בנפרד.</p>
+ </div></div>`;
+ $("bagrutDetail").scrollIntoView({behavior:"smooth"});}
+function start(i){exam=false;curIdx=i;cur=QUIZZES[i];begin(cur.title);}
+function startExam(){exam=true;const all=QUIZZES.flatMap(q=>q.questions);
+ const shuffled=[...all].sort(()=>Math.random()-.5).slice(0,20);
+ cur={title:"מבחן מלא · 20 שאלות מעורבבות",questions:shuffled};begin(cur.title);}
+function begin(title){idx=0;score=0;right=0;mistakes=[];show("game");$("gTitle").textContent=title;showQ();}
 function showQ(){answered=false;const q=cur.questions[idx];
  $("gCount").textContent=`שאלה ${idx+1} מתוך ${cur.questions.length}`;
  $("gScore").textContent=score;$("gProg").style.width=(idx/cur.questions.length*100)+"%";
- $("gQ").textContent=q.q;$("gFeed").className="feedback";$("gFeed").innerHTML="";
- $("nextBtn").classList.add("hidden");
+ $("gQ").textContent=q.q;$("gFeed").className="feedback";$("nextBtn").classList.add("hidden");
  $("gChoices").innerHTML=q.choices.map((c,j)=>`<button class="choice" onclick="answer(${j})">${c}</button>`).join("");
  left=25;$("gTime").textContent=left;clearInterval(timer);
- timer=setInterval(()=>{left--;$("gTime").textContent=Math.max(left,0);if(left<=0){clearInterval(timer);if(!answered)answer(-1);}},1000);
- window.scrollTo({top:0,behavior:"smooth"});}
+ timer=setInterval(()=>{left--;$("gTime").textContent=Math.max(left,0);if(left<=0){clearInterval(timer);if(!answered)answer(-1);}},1000);}
 function answer(j){if(answered)return;answered=true;clearInterval(timer);
  const q=cur.questions[idx],btns=[...document.querySelectorAll(".choice")];
  btns.forEach(b=>b.disabled=true);btns[q.correct].classList.add("right");
- const ok=j===q.correct;
- if(ok){right++;const pts=500+Math.round(500*Math.max(left,0)/25);score+=pts;
+ if(j===q.correct){right++;const pts=500+Math.round(500*Math.max(left,0)/25);score+=pts;
   $("gFeed").className="feedback ok";$("gFeed").innerHTML=`🎉 <b>נכון! +${pts} נקודות.</b> ${q.explain||""}`;}
  else{if(j>=0)btns[j].classList.add("wrong");mistakes.push(q);
   $("gFeed").className="feedback bad";$("gFeed").innerHTML=`💡 <b>התשובה הנכונה מסומנת בירוק.</b> ${q.explain||""}`;}
@@ -127,19 +214,28 @@ function answer(j){if(answered)return;answered=true;clearInterval(timer);
  $("nextBtn").textContent=idx+1<cur.questions.length?"לשאלה הבאה ←":"לציון שלי 🏆";
  $("nextBtn").classList.remove("hidden");}
 $("nextBtn").onclick=()=>{idx++;idx<cur.questions.length?showQ():finish();};
-$("quitBtn").onclick=()=>{clearInterval(timer);renderHome();};
-$("homeBtn").onclick=renderHome;
-$("againBtn").onclick=()=>start(QUIZZES.indexOf(cur));
-function finish(){clearInterval(timer);
- $("game").classList.add("hidden");$("end").classList.remove("hidden");
+$("againBtn").onclick=()=>exam?startExam():start(curIdx);
+function finish(){clearInterval(timer);show("end");
  const pct=Math.round(right/cur.questions.length*100);
- $("endTitle").textContent=cur.title;
- $("endScore").textContent=pct+"%";
+ $("endTitle").textContent=cur.title;$("endScore").textContent=pct+"%";
  $("endLine").textContent=`ענית נכון על ${right} מתוך ${cur.questions.length} שאלות · ⭐ ${score} נקודות`+(pct>=90?" · מצוין, מוכנים לבגרות! 🎓":pct>=70?" · עבודה יפה, עוד קצת תרגול ואתם שם! 💪":" · התחלה טובה, משחק נוסף ומשתפרים! 🚀");
- $("mistakes").innerHTML=mistakes.length?`<h3 style="margin:22px 0 6px;font-size:22px">מה כדאי לחזק</h3>`+mistakes.map(q=>`<div class="mistake"><div>${q.q}</div><div class="good">✓ ${q.choices[q.correct]}</div><div>${q.explain||""}</div></div>`).join(""):`<p class="center" style="margin-top:20px;font-size:19px">🌟 הכול נכון, כל הכבוד!</p>`;
+ $("mistakes").innerHTML=mistakes.length?`<h3>מה כדאי לחזק</h3>`+mistakes.map(q=>`<div class="mistake"><div>${q.q}</div><div class="good">✓ ${q.choices[q.correct]}</div><div>${q.explain||""}</div></div>`).join(""):`<p class="center" style="margin-top:20px;font-size:19px">🌟 הכול נכון, כל הכבוד!</p>`;
+ if(exam)markDone("exam");else markDone("quiz-"+cur.id);
  const txt=encodeURIComponent(`קיבלתי ${pct}% בחידון אזרחות «${cur.title}» (${right}/${cur.questions.length}, ⭐ ${score}). נסו גם: ${location.href.split('?')[0]}`);
- $("shareBtn").href="https://wa.me/?text="+txt;
- window.scrollTo({top:0,behavior:"smooth"});}
+ $("shareBtn").href="https://wa.me/?text="+txt;}
+function doneSet(){try{return new Set(JSON.parse(localStorage.getItem("civics-path")||"[]"))}catch(e){return new Set()}}
+function markDone(k){const s=doneSet();s.add(k);localStorage.setItem("civics-path",JSON.stringify([...s]));}
+function toggleDone(k,el){const s=doneSet();el.checked?s.add(k):s.delete(k);localStorage.setItem("civics-path",JSON.stringify([...s]));renderPath();}
+function renderPath(){const s=doneSet();let items=[];
+ QUIZZES.forEach((q,i)=>{items.push({k:"learn-"+q.id,t:`📚 לומדים: ${q.title}`,act:`show('learn');learn(${i})`});
+  items.push({k:"quiz-"+q.id,t:`🎮 חידון: ${q.title}`,act:`start(${i})`});
+  const bi=BAGRUT.findIndex(b=>b.id===q.id);
+  if(bi>=0)items.push({k:"bagrut-"+q.id,t:`📝 שאלת בגרות: ${BAGRUT[bi].title}`,act:`show('bagrut');bagrut(${bi})`});});
+ items.push({k:"exam",t:"⏱ מבחן מלא עם זמן: 20 שאלות מעורבבות",act:"startExam()"});
+ const done=items.filter(x=>s.has(x.k)).length;
+ $("pathProg").style.width=(done/items.length*100)+"%";
+ $("pathLine").textContent=`הושלמו ${done} מתוך ${items.length} צעדים`+(done===items.length?" · כל המסלול הושלם, מוכנים לבגרות! 🎓":"");
+ $("pathList").innerHTML=items.map(x=>`<div class="pathstep ${s.has(x.k)?"done":""}"><input type="checkbox" ${s.has(x.k)?"checked":""} onchange="toggleDone('${x.k}',this)"><div style="flex:1"><div class="t">${x.t}</div></div><button class="btn alt" style="padding:8px 18px;font-size:15px" onclick="${x.act}">לצעד ←</button></div>`).join("");}
 </script>
 </body>
 </html>
