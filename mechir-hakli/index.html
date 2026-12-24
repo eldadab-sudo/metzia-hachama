@@ -1,0 +1,129 @@
+<!doctype html><html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>מחיר הכלי — המחיר הטוב ביותר לכלי עבודה</title>
+<meta name="description" content="סורקים חנויות ומבצעים ומציגים את המחיר הטוב ביותר לכלי עבודה, עם חיסכון ברור בשקלים.">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Arial,Helvetica,sans-serif;background:#fff8ec;color:#172033}
+a{color:inherit}header{position:sticky;top:0;background:#172033;color:#fff;padding:14px 5%;display:flex;justify-content:space-between;align-items:center;z-index:5}
+.logo{font-size:28px;font-weight:900}.logo span{color:#ffb703}nav a{margin-inline-start:18px;text-decoration:none;font-weight:700}
+.hero{padding:56px 5% 34px;background:linear-gradient(135deg,#172033,#274c77);color:#fff}
+.hero h1{font-size:clamp(36px,6vw,68px);line-height:1.05;margin:8px 0}.hero h1 span{color:#ffb703}.lead{font-size:20px;max-width:760px;line-height:1.6}
+.pills{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}.pill{background:#ffb703;color:#172033;padding:9px 14px;border-radius:99px;font-weight:800}
+section{padding:34px 5%}.toolbar{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:10px;margin-bottom:20px}
+input,select,textarea{width:100%;padding:13px;border:2px solid #d8dee9;border-radius:12px;font-size:16px;background:#fff}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:18px}
+.card{background:#fff;border-radius:20px;padding:20px;box-shadow:0 8px 28px #0001;display:flex;flex-direction:column;gap:10px}
+.icon{font-size:52px}.cat{color:#e07a00;font-weight:800}.card h3{margin:0;font-size:21px;line-height:1.3}
+.price{font-size:34px;font-weight:900}.reg{color:#687386;text-decoration:line-through}.save{background:#e6f7ec;color:#087f3f;padding:7px 10px;border-radius:99px;font-weight:900;width:fit-content}
+.store{font-weight:700}.src{font-size:13px;color:#687386;line-height:1.5}.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:auto}
+button,.btn{border:0;background:#ffb703;color:#172033;padding:12px 16px;border-radius:12px;font-weight:900;cursor:pointer;text-decoration:none;display:inline-block}
+button.alt{background:#172033;color:#fff}button.ghost{background:#edf1f7}
+.compare{background:#f4f7fb;border-radius:14px;padding:12px;font-size:14px;line-height:1.8}
+.band{background:#172033;color:#fff;border-radius:26px;padding:30px}.band h2{font-size:36px;margin-top:0}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}.mini{background:#fff;border-radius:20px;padding:22px;box-shadow:0 8px 28px #0001}.mini h3{margin-top:0}
+form{display:grid;gap:12px;max-width:760px}.icons{display:flex;gap:14px;align-items:center}.round{width:58px;height:58px;border-radius:50%;display:grid;place-items:center;font-size:27px;text-decoration:none;color:#fff}
+.wa{background:#25d366}.mail{background:#274c77}.cartbox{background:#fff;border-radius:20px;padding:22px;box-shadow:0 8px 28px #0001}
+footer{background:#172033;color:#fff;padding:28px 5%;line-height:1.8}.toast{position:fixed;bottom:20px;right:20px;background:#172033;color:#fff;padding:14px 18px;border-radius:14px;display:none;z-index:9}
+@media(max-width:760px){.toolbar{grid-template-columns:1fr 1fr}nav a{margin-inline-start:8px;font-size:14px}.hero{padding-top:36px}}
+</style></head><body>
+<header><div class="logo">מחיר <span>הכלי</span> 🔧</div><nav><a href="#deals">מבצעים</a><a href="#how">איך זה עובד</a><a href="#stores">חנויות ויבואנים</a><a href="#cart">הבקשה שלי</a></nav></header>
+<div class="hero"><div>סריקת מחירים לכלי עבודה</div><h1>הכלי שאתם רוצים.<br><span>במחיר הטוב ביותר שמצאנו.</span></h1>
+<p class="lead">אנחנו סורקים אתרים, מבצעים וחנויות, משווים את אותו מוצר, ומציגים לכם את ההצעה המשתלמת עם החיסכון בשקלים ובאחוזים. אתם בוחרים, שולחים בקשה, והחנות חוזרת עם אישור מחיר ומלאי.</p>
+<div class="pills"><span class="pill">מחירים ממקורות ציבוריים</span><span class="pill">מקור ותאריך בכל כרטיס</span><span class="pill">חיסכון ברור לפני הזמנה</span></div></div>
+
+<section id="deals"><h2>המבצעים החמים עכשיו</h2>
+<div class="toolbar"><input id="q" placeholder="חיפוש: מקיטה, מסור, אימפקט...">
+<select id="cat"><option value="">כל הקטגוריות</option></select>
+<select id="brand"><option value="">כל המותגים</option></select>
+<select id="sort"><option value="save">מיון: חיסכון גבוה</option><option value="low">מחיר נמוך</option><option value="high">מחיר גבוה</option></select></div>
+<div class="grid" id="grid"></div></section>
+
+<section id="how"><div class="band"><h2>איך הסריקה עובדת</h2>
+<div class="cols">
+<div><h3>1. סורקים</h3><p>המערכת עוקבת אחרי אתרי חנויות, דפי מבצעים וקטלוגים של יבואנים, ומחפשת שינויי מחיר ומבצעים חדשים.</p></div>
+<div><h3>2. משווים</h3><p>אותו דגם ואותה תכולה מושווים זה מול זה, עם מחיר, חנות, מקור ותאריך בדיקה גלויים בכל כרטיס.</p></div>
+<div><h3>3. מזמינים חכם</h3><p>בוחרים מוצר, מוסיפים לבקשה, ושולחים הודעה מוכנה. החנות מאשרת מחיר סופי, מלאי ומשלוח לפני תשלום.</p></div>
+</div><p>בשלב ההשקה המחירים מתעדכנים בבדיקות תקופתיות ובדיווחי חנויות שמצטרפות. ככל שיצטרפו חנויות ויבואנים, העדכון יהפוך תכוף ורחב יותר, עם התראות מחיר אישיות ללקוחות.</p></div></section>
+
+<section><h2>מודל ההכנסה, בשקיפות מלאה</h2><div class="cols">
+<div class="mini"><h3>הקונה משלם את מחיר המוצר</h3><p>המחיר בכרטיס הוא המחיר שהחנות פרסמה. ההזמנה נסגרת מול החנות, עם אישור מחיר סופי לפני תשלום.</p></div>
+<div class="mini"><h3>החנות משלמת על תוצאה</h3><p>עמלת הצלחה של 6% מהזמנה שהגיעה מהאתר, מינימום ₪25 ומקסימום ₪120 להזמנה. דוגמה: מברגה ב־₪595 מייצרת עמלה של ₪36 לחנות, ורק כשהמכירה נסגרת.</p></div>
+<div class="mini"><h3>קידום מבצע</h3><p>חנות שמעלה מבצע חזק מקבלת חשיפה מוגברת ב־₪149 לשבוע, עם סימון ברור של מבצע מקודם.</p></div>
+<div class="mini"><h3>יבואנים ורשתות</h3><p>לוח בקרה למחירים, מלאי ומבצעים ב־₪490 לחודש, עם דוח ביקושים לפי מוצר ואזור.</p></div>
+</div></section>
+
+<section id="stores"><h2>יבואנים וחנויות: לקוחות מוכנים לקנות מגיעים אליכם</h2>
+<p>מעלים מבצע, מופיעים בהשוואה, ומקבלים בקשות מלקוחות שכבר בחרו מוצר וראו מחיר. התשלום קורה על מכירה שנסגרה, וקידום נוסף זמין למבצעים חזקים.</p>
+<form id="storeForm">
+<input id="sName" placeholder="שם החנות או היבואן" required>
+<input id="sCity" placeholder="עיר / אזור פעילות">
+<input id="sProduct" placeholder="מוצר ודגם למבצע" required>
+<input id="sPrice" placeholder="מחיר מבצע בשקלים" inputmode="numeric">
+<input id="sStock" placeholder="מלאי זמין">
+<textarea id="sNote" placeholder="פרטים נוספים: אחריות, משלוח, תוקף מבצע"></textarea>
+<div class="icons"><a class="round wa" id="storeWa" href="#" target="_blank" aria-label="שליחה בוואטסאפ">✆</a><a class="round mail" id="storeMail" href="#" aria-label="שליחה במייל">✉</a><span>שולחים את פרטי המבצע בהודעה מוכנה, ובוחרים נמען</span></div>
+</form></section>
+
+<section id="cart"><h2>הבקשה שלי והתראת מחיר</h2><div class="cartbox">
+<div id="cartList">הבקשה שלכם תופיע כאן אחרי הוספת מוצר.</div>
+<p><b>סכום משוער:</b> <span id="total">₪0</span></p>
+<form id="orderForm"><input id="oName" placeholder="שם מלא"><input id="oCity" placeholder="עיר למשלוח או איסוף">
+<input id="oTarget" placeholder="מחיר יעד להתראה, בשקלים">
+<div class="icons"><a class="round wa" id="orderWa" href="#" target="_blank" aria-label="שליחת בקשה בוואטסאפ">✆</a><a class="round mail" id="orderMail" href="#" aria-label="שליחת בקשה במייל">✉</a><span>ההודעה נבנית מהמוצרים ומהפרטים שמילאתם</span></div></form>
+</div></section>
+<footer>מחיר הכלי · המחירים נבדקו ממקורות ציבוריים בתאריך המופיע בכל כרטיס, והחנות מאשרת מחיר סופי ומלאי לפני תשלום. התשלום נסגר מול החנות או באמצעי תשלום מאושר, עם חשבונית.</footer>
+<div class="toast" id="toast"></div>
+<script>
+const DATE="24.12.2026";
+const P=[
+{n:"מברגת אימפקט Makita DTD153 18V, גוף",b:"מקיטה",c:"מברגות",i:"🪛",p:385,r:449,s:"קורצקי, רמת השרון",d:"מומנט 175Nm, גוף לעבודה עם סוללות 18V"},
+{n:"מברגת אימפקט Bosch GDR 120-LI, ערכה עם 2 סוללות ומזוודה",b:"בוש",c:"מברגות",i:"🪛",p:469,r:769,s:"הלביץ ברוך, חדרה",d:"ערכה מוכנה לעבודה, 12V, תאורת לד"},
+{n:"מברגת אימפקט DeWalt DCF850 18V, גוף",b:"דיוולט",c:"מברגות",i:"🪛",p:595,r:595,s:"שיווק שלו, קרית ביאליק",d:"קומפקטית וחזקה, אחריות 3 שנים"},
+{n:"מברגה מקדחה רוטטת Makita XPH14 18V, גוף",b:"מקיטה",c:"מקדחות",i:"🔩",p:675,r:675,s:"שיווק שלו, קרית ביאליק",d:"מנוע בראשלס, קידוח והברגה ורטט"},
+{n:"סט מברגה מקדחה Bosch GSB 185-LI, שתי סוללות 4Ah ומטען",b:"בוש",c:"מקדחות",i:"🔩",p:1350,r:1350,s:"שיווק שלו, קרית ביאליק",d:"ערכה מלאה לעבודה ממושכת"},
+{n:"סט Worx: אימפקט WU132 ומברגה מקדחה WU130, שתי סוללות ותיק",b:"וורקס",c:"סטים",i:"🧰",p:960,r:960,s:"שיווק שלו, קרית ביאליק",d:"שני כלים, סוללות, תיק וסט ביטים"},
+{n:"מסור עגול Evolution R185CCS, להב 185 מ״מ",b:"אבולושן",c:"מסורים",i:"🪚",p:515,r:580,s:"שיווק שלו, קרית ביאליק",d:"1600W, חותך עץ, פלדה רכה ואלומיניום"},
+{n:"מסור עגול Hunter 18V בראשלס, גוף",b:"האנטר",c:"מסורים",i:"🪚",p:434,r:500,s:"שיווק שלו, קרית ביאליק",d:"להב 185 מ״מ, עבודה חופשית בשטח"},
+{n:"מסור שורף Metabo CS 22-355, גלגל 14 אינץ׳",b:"מטאבו",c:"מסורים",i:"⚙️",p:750,r:750,s:"שיווק שלו, קרית ביאליק",d:"2300W לחיתוך פרופילים וצינורות פלדה"},
+{n:"מסור גרונג Skil 216 מ״מ עם פנדל, נטען 20V",b:"סקיל",c:"מסורים",i:"🪚",p:1990,r:1990,s:"שיווק שלו, קרית ביאליק",d:"חיתוכי עץ מדויקים, ציין לייזר"},
+{n:"מסור חרב Bosch GSA 18V-24, גוף",b:"בוש",c:"מסורים",i:"🪚",p:599,r:709,s:"הלביץ ברוך, חדרה",d:"שיפוצים, עץ ומתכת, סוללת 18V"},
+{n:"סט 3 כלי Bosch: משחזת, פטישון ומפוח, שתי סוללות ומטען",b:"בוש",c:"סטים",i:"🧰",p:1769,r:1999,s:"הלביץ ברוך, חדרה",d:"ערכת 18V מלאה עם תיק נשיאה"},
+{n:"סט CAT: פטישון, מברגה ומשחזת, סוללה ומטען ותיק",b:"קטרפילר",c:"סטים",i:"🧰",p:1600,r:1600,s:"שיווק שלו, קרית ביאליק",d:"שלושה כלי 18V לעבודה בשטח"},
+{n:"פטישון DeWalt DCH273 18V, גוף",b:"דיוולט",c:"פטישונים",i:"🔨",p:980,r:980,s:"שיווק שלו, קרית ביאליק",d:"SDS-Plus, אחריות 3 שנים"},
+{n:"מסור עגול Bosch GKS 190",b:"בוש",c:"מסורים",i:"🪚",p:569,r:569,s:"הלביץ ברוך, חדרה",d:"להב 190 מ״מ לחיתוך עץ מהיר"},
+{n:"מקדחה רוטטת Bosch GSB 13 RE 600W, מזוודה וסט מקדחים",b:"בוש",c:"מקדחות",i:"🔩",p:329,r:329,s:"הלביץ ברוך, חדרה",d:"קידוח והברגה לבית ולשיפוצים"}
+];
+let cart=[],watch=[];
+const grid=document.getElementById('grid');
+[...new Set(P.map(x=>x.c))].forEach(c=>cat.innerHTML+=`<option>${c}</option>`);
+[...new Set(P.map(x=>x.b))].forEach(b=>brand.innerHTML+=`<option>${b}</option>`);
+function money(v){return "₪"+v.toLocaleString('he-IL')}
+function render(){
+ let list=P.filter(x=>(x.n+x.b+x.c).includes(q.value)&&(!cat.value||x.c===cat.value)&&(!brand.value||x.b===brand.value));
+ list.sort((a,b)=>sort.value==="low"?a.p-b.p:sort.value==="high"?b.p-a.p:(b.r-b.p)-(a.r-a.p));
+ grid.innerHTML=list.map(x=>{let i=P.indexOf(x),sv=x.r-x.p,pc=x.r?Math.round(sv/x.r*100):0;return `<article class="card"><div class="icon">${x.i}</div><div class="cat">${x.c} · ${x.b}</div><h3>${x.n}</h3><p>${x.d}</p>
+ <div><span class="price">${money(x.p)}</span> ${sv?`<span class="reg">${money(x.r)}</span>`:""}</div>
+ ${sv?`<div class="save">חיסכון ${money(sv)} · ${pc}%</div>`:`<div class="save">המחיר הטוב ביותר שמצאנו</div>`}
+ <div class="compare"><b>השוואת הצעות</b><br>🏆 ${x.s}: <b>${money(x.p)}</b>${sv?`<br>מחיר רגיל באותה חנות: ${money(x.r)}`:""}<br>החנות מאשרת מלאי ומשלוח לפני תשלום</div>
+ <div class="src">מקור: אתר החנות · נבדק ${DATE}</div>
+ <div class="row"><button onclick="add(${i})">הוספה לבקשה</button><button class="ghost" onclick="watchIt(${i})">מעקב מחיר</button></div></article>`}).join("")||"<p>החיפוש הבא יביא תוצאות נוספות. נסו מותג או קטגוריה אחרת.</p>";
+}
+function toast(t){let e=document.getElementById('toast');e.textContent=t;e.style.display='block';setTimeout(()=>e.style.display='none',2600)}
+function add(i){cart.push(P[i]);drawCart();toast("המוצר נוסף לבקשה שלכם")}
+function watchIt(i){watch.push(P[i]);drawCart();toast("המוצר נוסף למעקב מחיר")}
+function drawCart(){
+ cartList.innerHTML=(cart.length?cart.map((x,i)=>`<div>${x.n} · <b>${money(x.p)}</b> · ${x.s} <button class="ghost" onclick="cart.splice(${i},1);drawCart()">הסרה</button></div>`).join(""):"הבקשה שלכם תופיע כאן אחרי הוספת מוצר.")+(watch.length?`<p><b>מעקב מחיר:</b> ${watch.map(x=>x.n).join(", ")}</p>`:"");
+ total.textContent=money(cart.reduce((a,x)=>a+x.p,0));links();
+}
+function links(){
+ let lines=cart.map(x=>`• ${x.n} — ${money(x.p)} (${x.s})`).join("\n");
+ let msg=`שלום, אשמח להזמין דרך מחיר הכלי:\n${lines||"אשמח לקבל הצעת מחיר לכלי עבודה"}\nסכום משוער: ${total.textContent}\nשם: ${oName.value}\nעיר: ${oCity.value}${oTarget.value?`\nמחיר יעד להתראה: ₪${oTarget.value}`:""}${watch.length?`\nמעקב מחיר: ${watch.map(x=>x.n).join(", ")}`:""}\nאשמח לאישור מחיר סופי, מלאי ומשלוח.`;
+ orderWa.href="https://wa.me/?text="+encodeURIComponent(msg);
+ orderMail.href="mailto:?subject="+encodeURIComponent("בקשת הזמנה ממחיר הכלי")+"&body="+encodeURIComponent(msg);
+ let sm=`שלום, אנחנו ${sName.value} מ${sCity.value}. אשמח להצטרף למחיר הכלי ולהעלות מבצע:\nמוצר: ${sProduct.value}\nמחיר מבצע: ₪${sPrice.value}\nמלאי: ${sStock.value}\n${sNote.value}`;
+ storeWa.href="https://wa.me/?text="+encodeURIComponent(sm);
+ storeMail.href="mailto:?subject="+encodeURIComponent("הצטרפות חנות למחיר הכלי")+"&body="+encodeURIComponent(sm);
+}
+[q,cat,brand,sort].forEach(e=>e.oninput=render);
+document.querySelectorAll('input,textarea').forEach(e=>e.oninput=()=>{render();links()});
+render();drawCart();
+</script></body></html>
