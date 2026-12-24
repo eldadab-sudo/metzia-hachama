@@ -30,11 +30,41 @@ form{display:grid;gap:14px;background:#f8fafc;border:1px solid #e2e8f2;border-ra
 footer{background:#172033;color:#fff;padding:34px 4%;line-height:1.8;margin-top:40px}.toast{position:fixed;bottom:20px;right:20px;background:#172033;color:#fff;padding:14px 18px;border-radius:14px;display:none;z-index:30}
 @media(max-width:1150px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.cols{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:860px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}.toolbar{grid-template-columns:1fr 1fr;top:118px}section{margin:18px 12px;padding:32px 18px}}
-@media(max-width:560px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.card{padding:14px;gap:9px;border-radius:18px}.icon{font-size:36px;padding:10px}.card h3{font-size:16px;min-height:66px}.card p{font-size:14px}.price{font-size:26px}.compare{font-size:12px;padding:10px}.row{grid-template-columns:1fr}button{padding:11px 8px;font-size:14px}.cols{grid-template-columns:1fr}.toolbar{grid-template-columns:1fr 1fr;gap:10px;padding:12px}.hero{padding:42px 6% 38px}nav a{padding:6px 8px;font-size:14px}section>h2{font-size:27px}}
+.cta{margin-top:22px}.btn.big{font-size:19px;padding:15px 34px;border-radius:99px;box-shadow:0 10px 26px #ffb70355}
+html,body{overflow-x:hidden}iframe{max-width:100%}
+@media(max-width:700px){
+ header{flex-direction:column;align-items:stretch;padding:10px 12px;gap:8px;flex-wrap:nowrap}
+ .logo{font-size:23px;text-align:center;line-height:1.15}
+ nav{flex-wrap:nowrap;overflow-x:auto;gap:8px;padding-bottom:2px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+ nav::-webkit-scrollbar{display:none}
+ nav a{white-space:nowrap;font-size:14px;padding:7px 12px;background:#ffffff14;flex:0 0 auto}
+ .hero{padding:26px 16px 28px;text-align:center}
+ .hero h1{font-size:31px;line-height:1.18;margin:8px auto}
+ .lead{font-size:16px;line-height:1.55;margin:0 auto}
+ .cta{margin-top:18px}.btn.big{display:block;width:100%;max-width:340px;margin-inline:auto;font-size:18px;padding:14px 20px}
+ .pills{flex-wrap:nowrap;overflow-x:auto;gap:8px;margin-top:16px;padding-bottom:4px;scrollbar-width:none;justify-content:flex-start}
+ .pills::-webkit-scrollbar{display:none}
+ .pill{white-space:nowrap;font-size:13px;padding:8px 12px;flex:0 0 auto}
+ section{margin:16px 10px;padding:26px 16px;border-radius:22px}
+ section>h2{font-size:26px;padding-bottom:12px}
+ section>p{font-size:16px;margin:14px 0 20px}
+ section h3{font-size:20px;margin:26px 0 14px}
+ .toolbar{top:96px;grid-template-columns:1fr 1fr;gap:10px;padding:12px;margin:18px 0;border-radius:16px}
+ .toolbar input{grid-column:1/-1}
+ input,select,textarea{padding:12px;font-size:15px}
+ .cols{grid-template-columns:1fr;gap:16px}
+ .mini{padding:18px;border-radius:18px}.mini iframe{height:200px}
+ .band{padding:24px 18px;border-radius:20px}.band h2{font-size:28px}
+ form{padding:18px;border-radius:18px}.cartbox{padding:18px;border-radius:18px}
+ footer{padding:26px 16px;font-size:15px}
+}
+@media(max-width:560px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.card{padding:14px;gap:9px;border-radius:18px}.icon{font-size:36px;padding:10px}.card h3{font-size:16px;min-height:66px}.card p{font-size:14px}.price{font-size:26px}.reg{font-size:15px}.save{font-size:13px;padding:6px 9px}.compare{font-size:12px;padding:10px;line-height:1.7}.src{font-size:12px}.row{grid-template-columns:1fr;gap:8px}button{padding:11px 8px;font-size:14px}}
+@media(max-width:380px){.hero h1{font-size:28px}.lead{font-size:15px}.grid{gap:10px}.card{padding:12px}.card h3{font-size:15px;min-height:60px}.price{font-size:23px}nav a{font-size:13px;padding:6px 10px}}
 </style></head><body>
 <header><div class="logo">מחיר <span>הכלי</span> 🔧</div><nav><a href="#deals">מבצעים</a><a href="#how">איך זה עובד</a><a href="#community">קהילה וסרטונים</a><a href="#stores">חנויות ויבואנים</a><a href="#cart">הבקשה שלי</a></nav></header>
 <div class="hero"><div>סריקת מחירים לכלי עבודה</div><h1>הכלי שאתם רוצים.<br><span>במחיר הטוב ביותר שמצאנו.</span></h1>
 <p class="lead">אנחנו סורקים אתרים, מבצעים וחנויות, משווים את אותו מוצר, ומציגים לכם את ההצעה המשתלמת עם החיסכון בשקלים ובאחוזים. אתם בוחרים, שולחים בקשה, והחנות חוזרת עם אישור מחיר ומלאי.</p>
+<div class="cta"><a class="btn big" href="#deals">למבצעים החמים ↓</a></div>
 <div class="pills"><span class="pill">מחירים ממקורות ציבוריים</span><span class="pill">מקור ותאריך בכל כרטיס</span><span class="pill">חיסכון ברור לפני הזמנה</span></div></div>
 
 <section id="deals"><h2>המבצעים החמים עכשיו</h2><p>כל הכלים במקום אחד, עם המחיר הטוב ביותר שמצאנו, החיסכון והחנות. חפשו, סננו לפי קטגוריה ומותג, והוסיפו לבקשה.</p>
