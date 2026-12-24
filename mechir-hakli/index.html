@@ -28,6 +28,25 @@ button.alt{background:#101418;color:#fff}button.ghost{background:#edf1f7}
 form{display:grid;gap:14px;background:#f8fafc;border:1px solid #e2e8f2;border-radius:22px;padding:24px}.icons{display:flex;gap:14px;align-items:center;flex-wrap:wrap}.round{width:58px;height:58px;border-radius:50%;display:grid;place-items:center;font-size:27px;text-decoration:none;color:#fff;flex:0 0 auto}
 .wa{background:#25d366}.mail{background:#005691}.cartbox{background:#f8fafc;border:1px solid #e2e8f2;border-radius:22px;padding:26px}
 footer{background:#101418;color:#fff;padding:34px 4%;line-height:1.8;margin-top:40px}.toast{position:fixed;bottom:20px;right:20px;background:#101418;color:#fff;padding:14px 18px;border-radius:14px;display:none;z-index:30}
+
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:26px}
+.step{border-radius:24px;padding:28px 24px;text-align:center;color:#fff;box-shadow:0 14px 34px #10141833;border:3px solid #ffffff22;display:flex;flex-direction:column;align-items:center;gap:10px}
+.step .num{width:54px;height:54px;border-radius:50%;display:grid;place-items:center;font-size:27px;font-weight:900;background:#fff;color:#101418;box-shadow:0 8px 20px #0005}
+.step .sicon{font-size:58px;line-height:1.1;filter:drop-shadow(0 8px 14px #0006)}
+.step h3{margin:0;font-size:27px;color:#fff}
+.step p{margin:0;font-size:17px;line-height:1.55;color:#ffffffee}
+.step.makita{background:linear-gradient(150deg,#00a8ad,#006d72);border-color:#19b5ba}
+.step.bosch{background:linear-gradient(150deg,#005691,#003a63);border-color:#e20015}
+.step.bosch .num{background:#e20015;color:#fff}
+.step.dewalt{background:linear-gradient(150deg,#2b2b2b,#101418);border-color:#ffcc00}
+.step.dewalt .num{background:#ffcc00;color:#101418}
+.step.dewalt h3{color:#ffcc00}
+.band{background:linear-gradient(135deg,#101418 0%,#003a63 55%,#006d72 100%);border:3px solid #ffcc00}
+.band h2{color:#fff;text-align:center}
+.band .launch{margin:24px auto 0;max-width:820px;text-align:center;font-size:18px;font-weight:700;background:#ffffff14;border:1px solid #ffffff33;border-radius:18px;padding:16px 20px}
+.mini{border-top:8px solid #ffcc00}
+.mini:nth-child(2){border-top-color:#00838a}.mini:nth-child(3){border-top-color:#005691}.mini:nth-child(4){border-top-color:#e20015}
+.mini .micon{font-size:42px;line-height:1.1}
 @media(max-width:1150px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.cols{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:860px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}.toolbar{grid-template-columns:1fr 1fr;top:118px}section{margin:18px 12px;padding:32px 18px}}
 .cta{margin-top:22px}.btn.big{font-size:19px;padding:15px 34px;border-radius:99px;box-shadow:0 10px 26px #ffcc0055}
@@ -53,6 +72,11 @@ html,body{overflow-x:hidden}iframe{max-width:100%}
  .toolbar input{grid-column:1/-1}
  input,select,textarea{padding:12px;font-size:15px}
  .cols{grid-template-columns:1fr;gap:16px}
+ .steps{grid-template-columns:1fr;gap:14px;margin-top:18px}
+ .step{padding:20px 18px;gap:7px;border-radius:20px}
+ .step .sicon{font-size:44px}.step .num{width:44px;height:44px;font-size:22px}
+ .step h3{font-size:23px}.step p{font-size:16px}
+ .band .launch{font-size:16px;padding:14px}
  .mini{padding:18px;border-radius:18px}.mini iframe{height:200px}
  .band{padding:24px 18px;border-radius:20px}.band h2{font-size:28px}
  form{padding:18px;border-radius:18px}.cartbox{padding:18px;border-radius:18px}
@@ -75,21 +99,21 @@ html,body{overflow-x:hidden}iframe{max-width:100%}
 <div class="grid" id="grid"></div></section>
 
 <section id="how"><div class="band"><h2>איך הסריקה עובדת</h2>
-<div class="cols">
-<div><h3>1. סורקים</h3><p>המערכת עוקבת אחרי אתרי חנויות, דפי מבצעים וקטלוגים של יבואנים, ומחפשת שינויי מחיר ומבצעים חדשים.</p></div>
-<div><h3>2. משווים</h3><p>אותו דגם ואותה תכולה מושווים זה מול זה, עם מחיר, חנות, מקור ותאריך בדיקה גלויים בכל כרטיס.</p></div>
-<div><h3>3. מזמינים חכם</h3><p>בוחרים מוצר, מוסיפים לבקשה, ושולחים הודעה מוכנה. החנות מאשרת מחיר סופי, מלאי ומשלוח לפני תשלום.</p></div>
-</div><p>בשלב ההשקה המחירים מתעדכנים בבדיקות תקופתיות ובדיווחי חנויות שמצטרפות. ככל שיצטרפו חנויות ויבואנים, העדכון יהפוך תכוף ורחב יותר, עם התראות מחיר אישיות ללקוחות.</p></div></section>
+<div class="steps">
+<div class="step makita"><div class="num">1</div><div class="sicon">🔍</div><h3>סורקים</h3><p>חנויות, מבצעים ויבואנים, כל הזמן.</p></div>
+<div class="step bosch"><div class="num">2</div><div class="sicon">⚖️</div><h3>משווים</h3><p>אותו דגם, זה מול זה, עם מקור ותאריך.</p></div>
+<div class="step dewalt"><div class="num">3</div><div class="sicon">🛒</div><h3>מזמינים חכם</h3><p>בוחרים, שולחים בקשה, החנות מאשרת מחיר ומלאי.</p></div>
+</div><p class="launch">המחירים מתעדכנים בבדיקות קבועות ומדיווחי חנויות, וכל חנות שמצטרפת מוסיפה מבצעים והתראות מחיר אישיות.</p></div></section>
 
 <section><h2>כדאי למוכרים. כדאי לקונים. באותה עסקה.</h2><div class="cols">
-<div class="mini"><h3>לקונים: מחיר מנצח, בראש שקט</h3><p>תחרות בין קמעונאים, סוחרים ויבואנים על אותו מוצר מורידה את המחיר הסופי. אתם רואים מחיר, חיסכון, חנות, מקור ותאריך, ומקבלים אישור מחיר ומלאי לפני תשלום, עם אחריות ושירות של החנות המוכרת.</p></div>
-<div class="mini"><h3>למוכרים: לקוחות מוכנים, תשלום על תוצאה</h3><p>הבקשה מגיעה מלקוח שכבר בחר מוצר וראה מחיר. אתם שולטים במחיר ובמלאי, מעלים מבצעים בלחיצה, ומשלמים עמלה רק כשמכירה נסגרת: 5% מההזמנה, מינימום ₪20 ומקסימום ₪99. ההצטרפות והעלאת המוצרים חינם, והרווח נשאר אצלכם.</p></div>
-<div class="mini"><h3>דוגמה אחת, כולם מרוויחים</h3><p>מברגת Bosch GDR 120-LI: מחיר רגיל ₪769, מחיר באתר ₪469. הקונה חוסך ₪300. החנות מוכרת ב־₪469 ומשלמת עמלה של ₪23 בלבד, ומקבלת לקוח חדש עם תשלום רק על המכירה שנסגרה. האתר מרוויח מהעמלה וממשיך להביא מבצעים.</p></div>
-<div class="mini"><h3>קידום ויבואנים</h3><p>מבצע חזק מקבל חשיפה מוגברת ב־₪149 לשבוע עם סימון ברור. יבואנים ורשתות מקבלים לוח בקרה למחירים, מלאי ומבצעים ב־₪490 לחודש, עם דוח ביקושים לפי מוצר ואזור.</p></div>
+<div class="mini"><div class="micon">🏆</div><h3>לקונים: מחיר מנצח</h3><p>תחרות בין חנויות מורידה מחיר. רואים הכול, מקבלים אישור מחיר ומלאי, עם אחריות החנות.</p></div>
+<div class="mini"><div class="micon">🎯</div><h3>למוכרים: תשלום על תוצאה</h3><p>לקוח מוכן לקנות מגיע אליכם. עמלה רק על מכירה שנסגרה: 5%, מינימום ₪20, מקסימום ₪99. הצטרפות חינם.</p></div>
+<div class="mini"><div class="micon">💰</div><h3>דוגמה: כולם מרוויחים</h3><p>Bosch GDR 120-LI: רגיל ₪769, באתר ₪469. הקונה חוסך ₪300, החנות משלמת עמלה ₪23 ומקבלת לקוח חדש.</p></div>
+<div class="mini"><div class="micon">🚀</div><h3>קידום ויבואנים</h3><p>חשיפה מוגברת למבצע ב־₪149 לשבוע. לוח בקרה ליבואנים ב־₪490 לחודש, עם דוח ביקושים.</p></div>
 </div></section>
 
 <section id="community"><h2>סרטונים, הדגמות ומה בניתם?</h2>
-<p>מוכרים מעלים סרטון הדגמה והסבר על הכלי, לקוחות משתפים עבודות שבנו, וכולם מגיעים לכלי עם המחיר הטוב ביותר. תוכן טוב מביא צפיות, צפיות מביאות לקוחות, ולקוחות משתפים מקבלים חשיפה ובהמשך גם הטבות והנחות על שיתופים נבחרים.</p>
+<p>סרטוני הדגמה של מוכרים ועבודות של לקוחות, כולם מקושרים לכלי ולמחיר. תוכן מביא צפיות, צפיות מביאות לקוחות.</p>
 <h3>🎬 סרטוני הדגמה וסקירות</h3><div class="cols">
 <div class="mini"><iframe width="100%" height="220" src="https://www.youtube.com/embed/nEoyXDbqiaw" title="סקירת DeWalt DCF850" allowfullscreen loading="lazy"></iframe><h3>DeWalt DCF850 במבחן מומנט</h3><p>סקירה ציבורית של מברגת האימפקט הקומפקטית.</p><button onclick="add(2)">לכלי הזה · ₪595</button></div>
 <div class="mini"><iframe width="100%" height="220" src="https://www.youtube.com/embed/fAD6hB_n0Lg" title="סקירת Bosch 12V" allowfullscreen loading="lazy"></iframe><h3>כלי Bosch 12V אחרי שנים של עבודה</h3><p>סקירה ציבורית מהשטח על סדרת 12V.</p><button onclick="add(1)">לכלי הזה · ₪469</button></div>
