@@ -332,6 +332,63 @@ button.chip{cursor:pointer}
  main>section{border:0!important;box-shadow:none!important;margin:0!important;padding:10px!important}
  .panel{border:1px solid #999}
 }
+
+/* --- מורים ותלמידים --- */
+.tsTabs{display:grid;grid-template-columns:1fr 1fr;gap:14px;max-width:640px;margin:20px auto}
+.tsTabs button{min-height:76px;border-radius:20px;border:3px solid var(--line);background:#fff;font-weight:900;font-size:22px;color:var(--ink)}
+.tsTabs button[data-ts-role="teacher"]{border-color:#1565c0;background:#e3f2fd}
+.tsTabs button[data-ts-role="student"]{border-color:#2e7d32;background:#e8f5e9}
+.tsTabs button[aria-pressed="true"]{outline:4px solid #14213d;outline-offset:2px;transform:scale(1.02)}
+.tsGrid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:18px;text-align:right}
+.tsCard{background:#f8faff;border:3px solid var(--line);border-radius:20px;padding:20px}
+.tsCard.teacher{border-color:#1565c0}.tsCard.student{border-color:#2e7d32}.tsCard.board{border-color:#e65100;background:#fff8ec}
+.tsCard h3{margin-top:0}
+.tsStatus{font-weight:900;min-height:28px;color:#1b5e20;text-align:center}
+.tsHello{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:center;font-size:21px;font-weight:900;margin:14px 0}
+.tsPoints{display:inline-block;background:#fde047;color:#422006;border-radius:999px;padding:6px 20px;font-weight:900}
+.tsPost{background:#fff;border:2px solid #f0c48c;border-radius:16px;padding:16px 18px;margin:14px 0;text-align:right}
+.tsPost h4{margin:4px 0;font-size:21px}
+.tsMeta{color:var(--muted);font-size:15px;font-weight:700}
+.tsReply{background:#eef6ff;border-radius:12px;padding:10px 14px;margin:8px 0}
+.tsReplyRow{display:flex;gap:10px;margin-top:10px}.tsReplyRow input{flex:1}
+.tsClassBtns{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0}
+.tsClassBtns button{background:#fff;border:3px solid #1565c0;color:var(--ink);border-radius:999px;padding:10px 18px;font-weight:900;min-height:52px}
+.tsClassBtns button[aria-pressed="true"]{background:#1565c0;color:#fff}
+.tsCode{font-size:26px;font-weight:900;letter-spacing:.12em;background:#fff;border:3px dashed #e65100;border-radius:14px;padding:8px 18px;display:inline-block}
+.praise{background:#e6fcf5;border:3px solid #087f5b;border-radius:16px;padding:14px 18px;margin:14px 0;font-weight:900;color:#065f46}
+.lessonBar{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:18px 0;padding:16px;background:#f0f7ff;border:3px solid #1565c0;border-radius:18px}
+.tsRate{display:flex;gap:10px;justify-content:center;margin:10px 0}
+.tsRate button{font-size:30px;background:#fff;border:3px solid var(--line);border-radius:16px;width:64px;height:64px}
+.tsRate button[aria-pressed="true"]{border-color:#e65100;background:#fff3e0;outline:3px solid #14213d}
+@media(max-width:760px){.tsGrid{grid-template-columns:1fr}.tsTabs button{font-size:19px;min-height:68px}.tsReplyRow{flex-direction:column}}
+@media print{#classroom{display:none!important}}
+
+/* --- רספונסיביות: סמסונג, אפל, טאבלט, אייפד ומחשב --- */
+img,video,iframe,svg{max-width:100%}
+button,.chip,summary,.secondaryNav a{min-height:44px}
+summary{display:flex;align-items:center}
+input,select,textarea{min-height:48px}
+.tsPost a{overflow-wrap:anywhere;word-break:break-word}
+h1,h2,h3,h4,p,li,label{overflow-wrap:break-word}
+.tsReplyRow .btn,.tsCard .btn{min-height:48px}
+@media(min-width:761px) and (max-width:1024px){
+ main{padding:16px 16px 44px!important}
+ main>section{padding:32px 22px}
+ .grid{grid-template-columns:repeat(3,1fr)}
+ .prices{grid-template-columns:repeat(3,1fr)}
+ .tsGrid{grid-template-columns:1fr 1fr;gap:14px}
+ .pickGrid.subj{grid-template-columns:repeat(3,1fr)}
+ .levels{grid-template-columns:repeat(3,1fr)}
+}
+@media(max-width:430px){
+ .tsTabs{gap:10px}
+ .tsTabs button{font-size:17px;padding:8px 4px}
+ .tsCard{padding:16px 14px}
+ .tsHello{font-size:19px}
+ .lessonBar .btn{flex:1 1 140px}
+ .shareBtn{width:46px;height:46px}
+}
+
 </style>
 </head>
 <body>
@@ -355,7 +412,7 @@ button.chip{cursor:pointer}
 <h3 class="stepTitle">צעד 1 · באיזו חטיבה לומדים?</h3>
 <div class="pickGrid" id="divisionGrid" role="group" aria-label="בחירת חטיבה" style="grid-template-columns:repeat(3,1fr)"></div>
 <nav class="secondaryNav" aria-label="ניווט משני">
-<a href="#start">בחירת כיתה ורמה</a><a href="#learn">לומדים עכשיו</a><a href="#exam">מבחן לדוגמה</a><a href="#plan">תוכנית אישית</a><a href="#pricing">מחירים</a><a href="#contact">צור קשר</a>
+<a href="#start">בחירת כיתה ורמה</a><a href="#classroom">מורים ותלמידים</a><a href="#learn">לומדים עכשיו</a><a href="#exam">מבחן לדוגמה</a><a href="#plan">תוכנית אישית</a><a href="#pricing">מחירים</a><a href="#contact">צור קשר</a>
 </nav>
 <div id="gradeWrap">
 <h3 class="stepTitle" id="gradeTitle">יסודי · באיזו כיתה לומדים?</h3>
@@ -398,6 +455,97 @@ button.chip{cursor:pointer}
 <div class="progress" role="progressbar" aria-label="אחוז תשובות נכונות" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progBarWrap"><div id="progBar"></div></div>
 <div id="adaptiveOut" aria-live="polite"></div>
 <p class="src">ההתקדמות נשמרת במכשיר הזה ומתעדכנת עם כל תרגול ומבחן. הרמה המומלצת מתעדכנת לפי התשובות בכל כיתה ומקצוע.</p>
+</div>
+</section>
+
+
+<section id="classroom" aria-labelledby="classroom-h">
+<h2 id="classroom-h">מורים ותלמידים</h2>
+<p class="sub">מורה פותח כיתת לימוד, כותב לתלמידים ומעלה חומרים, סרטונים ומאמרים. תלמיד מצטרף בקוד כיתה, מגיב למורה, עוקב אחרי ההתקדמות וחוזר לשיעור בדיוק מהנקודה האחרונה.</p>
+<div class="adapt" id="tsStorageNote"><b>שמירה במכשיר הזה:</b> מפ״ל פועל כאתר סטטי, והחשבונות, הכיתות וההתקדמות נשמרים במכשיר הזה בלבד (localStorage). שיתוף בין מכשירים יגיע עם חיבור שרת בהמשך. הסיסמה נשמרת כ־hash פשוט במכשיר בלבד, ובוחרים סיסמה ייעודית למפ״ל.</div>
+
+<div id="tsAuth">
+<div class="tsTabs" role="group" aria-label="בחירת מורה או תלמיד">
+<button type="button" data-ts-role="teacher" aria-pressed="true">👩‍🏫 כניסת מורים</button>
+<button type="button" data-ts-role="student" aria-pressed="false">🎒 כניסת תלמידים</button>
+</div>
+<div class="tsGrid">
+<div class="tsCard" id="tsRegisterCard">
+<h3 id="tsRegisterTitle">הרשמת מורה</h3>
+<label for="tsRegName">שם מלא</label><input id="tsRegName" autocomplete="name" placeholder="לדוגמה: דנה לוי">
+<label for="tsRegUser">שם משתמש</label><input id="tsRegUser" autocomplete="username" placeholder="לדוגמה: dana.teacher">
+<label for="tsRegPass">סיסמה</label><input id="tsRegPass" type="password" autocomplete="new-password" placeholder="סיסמה ייעודית למפ״ל">
+<p><button class="btn" type="button" id="tsRegister">נרשמים ומתחילים</button></p>
+</div>
+<div class="tsCard" id="tsLoginCard">
+<h3 id="tsLoginTitle">כניסת מורה</h3>
+<label for="tsLoginUser">שם משתמש</label><input id="tsLoginUser" autocomplete="username" placeholder="שם המשתמש מההרשמה">
+<label for="tsLoginPass">סיסמה</label><input id="tsLoginPass" type="password" autocomplete="current-password" placeholder="הסיסמה שלכם">
+<p><button class="btn" type="button" id="tsLogin">נכנסים</button></p>
+</div>
+</div>
+<p class="tsStatus" id="tsAuthStatus" aria-live="polite"></p>
+</div>
+
+<div id="tsApp" hidden>
+<div class="tsHello"><span id="tsHello"></span><span class="tsPoints" id="tsPointsBadge"></span><button class="btn ghost" type="button" id="tsLogout">יציאה</button></div>
+
+<div class="tsCard teacher" id="tsTeacherPanel" hidden>
+<h3>אזור המורה</h3>
+<label for="tsClassName">שם כיתת הלימוד</label><input id="tsClassName" placeholder="לדוגמה: אזרחות י״א1">
+<label for="tsClassSubject">מקצוע</label><input id="tsClassSubject" placeholder="לדוגמה: אזרחות">
+<label for="tsClassGrade">כיתה</label><select id="tsClassGrade"></select>
+<p><button class="btn" type="button" id="tsCreateClass">יוצרים כיתת לימוד</button></p>
+<p class="tsStatus" id="tsClassStatus" aria-live="polite"></p>
+<h4>הכיתות שלי</h4>
+<div class="tsClassBtns" id="tsTeacherClasses"></div>
+<p id="tsMembers"></p>
+<h4>כותבים לתלמידים ומעלים חומר</h4>
+<label for="tsPostKind">סוג הפרסום</label>
+<select id="tsPostKind"><option value="notice">מודעה ללוח הכיתה</option><option value="material">חומר לימוד / סרטון / מאמר</option><option value="message">הודעה לתלמידים</option></select>
+<label for="tsPostTitle">כותרת</label><input id="tsPostTitle" placeholder="לדוגמה: סרטון חזרה להכרזת העצמאות">
+<label for="tsPostBody">טקסט</label><textarea id="tsPostBody" rows="4" placeholder="כותבים כאן הסבר, משימה או הודעה לתלמידים"></textarea>
+<label for="tsPostLink">קישור לחומר, לסרטון או למאמר</label><input id="tsPostLink" type="url" placeholder="https://">
+<p><button class="btn" type="button" id="tsPublish">מפרסמים בכיתה</button></p>
+</div>
+
+<div class="tsCard student" id="tsStudentPanel" hidden>
+<h3>אזור התלמיד</h3>
+<label for="tsJoinCode">קוד כיתה מהמורה</label><input id="tsJoinCode" placeholder="לדוגמה: K7P2QX" style="text-transform:uppercase">
+<p><button class="btn" type="button" id="tsJoinClass">מצטרפים לכיתה</button></p>
+<p class="tsStatus" id="tsJoinStatus" aria-live="polite"></p>
+<h4>הכיתות שלי</h4>
+<div class="tsClassBtns" id="tsStudentClasses"></div>
+<h4>ההתקדמות שלי</h4>
+<div id="tsProgressBox" aria-live="polite"></div>
+<p>
+<button class="btn" type="button" id="tsResume">ממשיכים בדיוק מהנקודה האחרונה</button>
+<button class="btn ghost" type="button" id="tsPause">עוצרים שיעור כאן ושומרים נקודה</button>
+</p>
+<p class="tsStatus" id="tsResumeStatus" aria-live="polite"></p>
+<h4>כותבים למורה</h4>
+<label for="tsStudentMsg">ההודעה שלי למורה</label><textarea id="tsStudentMsg" rows="3" placeholder="שאלה, בקשה או עדכון למורה"></textarea>
+<p><button class="btn" type="button" id="tsSendStudentMsg">שולחים למורה</button></p>
+</div>
+
+<div class="tsCard board" id="tsBoardCard">
+<h3 id="tsBoardTitle">לוח מודעות הכיתה</h3>
+<div id="tsBoard" aria-live="polite"><p>בוחרים כיתה, והלוח מופיע כאן עם מודעות, חומרים והודעות.</p></div>
+</div>
+
+<div class="tsCard" id="tsFeedbackCard">
+<h3>משוב אחרי תרגיל, מבחן או שיעור</h3>
+<p>איך היה? בוחרים פנים, כותבים משפט, ושולחים. כל משוב מקדם את הלמידה.</p>
+<div class="tsRate" role="group" aria-label="דירוג הלמידה">
+<button type="button" data-ts-rate="1" aria-pressed="false" aria-label="קשה">😐</button>
+<button type="button" data-ts-rate="2" aria-pressed="false" aria-label="טוב">🙂</button>
+<button type="button" data-ts-rate="3" aria-pressed="false" aria-label="מצוין">🤩</button>
+</div>
+<label for="tsFeedbackText">מה עזר, ומה בא לכם לחזק?</label><textarea id="tsFeedbackText" rows="3" placeholder="לדוגמה: ההסבר היה ברור, בא לי עוד תרגול כזה"></textarea>
+<p><button class="btn" type="button" id="tsSendFeedback">שולחים משוב ומקבלים נקודות</button></p>
+<p class="tsStatus" id="tsFeedbackStatus" aria-live="polite"></p>
+<div id="tsFeedbackList"></div>
+</div>
 </div>
 </section>
 
@@ -1060,5 +1208,308 @@ var _wf=document.getElementById("waFloat"); if(_wf) _wf.href="https://api.whatsa
  });
 })();
 </script>
+<script>
+/* --- מורים ותלמידים: חשבונות, כיתות, לוח מודעות, התקדמות ומשוב (מכשיר בלבד) --- */
+(function(){
+var ACC_KEY="mapal-accounts-v1", CLS_KEY="mapal-classroom-v1", SES_KEY="mapal-session-v1", PROG_KEY="mapal-student-progress-v1";
+function load(k,d){ try{ var v=JSON.parse(localStorage.getItem(k)||"null"); return v||d; }catch(e){ return d; } }
+function store(k,v){ try{ localStorage.setItem(k,JSON.stringify(v)); }catch(e){} }
+function hashPass(pass,salt){ var h=5381,s=salt+"::"+pass; for(var i=0;i<s.length;i++){ h=((h<<5)+h+s.charCodeAt(i))>>>0; } return "h"+h.toString(36); }
+function uid(p){ return p+Date.now().toString(36)+Math.floor(Math.random()*1e6).toString(36); }
+function code6(){ var c="ABCDEFGHJKMNPQRSTUVWXYZ23456789",o=""; for(var i=0;i<6;i++) o+=c[Math.floor(Math.random()*c.length)]; return o; }
+var accounts=load(ACC_KEY,{users:[]}); if(!accounts.users) accounts={users:[]};
+var classroom=load(CLS_KEY,{classes:[]}); if(!classroom.classes) classroom={classes:[]};
+var progressAll=load(PROG_KEY,{});
+var session=load(SES_KEY,null);
+var tsRole="teacher", tsClassId=null, tsRate=0;
+function $(id){ return document.getElementById(id); }
+function me(){ if(!session) return null; return accounts.users.filter(function(u){return u.username===session.username;})[0]||null; }
+function myProgress(){ var u=me(); if(!u) return null; if(!progressAll[u.username]) progressAll[u.username]={points:0,answered:0,correct:0,lessons:[],last:null,feedbacks:[]}; return progressAll[u.username]; }
+function saveProgress(){ store(PROG_KEY,progressAll); renderProgress(); }
+function praiseFor(points){ if(points>=200) return "אלופים! הגעתם ל־"+points+" נקודות."; if(points>=100) return "מרשים! כבר "+points+" נקודות."; if(points>=50) return "כל הכבוד! צברתם "+points+" נקודות."; if(points>0) return "התחלה יפה! "+points+" נקודות בקופה."; return "הנקודות הראשונות מחכות בתרגול הראשון."; }
+function visibleClasses(){ var u=me(); if(!u) return []; return classroom.classes.filter(function(c){ return u.role==="teacher" ? c.teacher===u.username : c.members.indexOf(u.username)>=0; }); }
+function currentClass(){ return classroom.classes.filter(function(c){return c.id===tsClassId;})[0]||null; }
+function kindName(k){ return {notice:"📌 מודעה",material:"📚 חומר לימוד",message:"💬 הודעה"}[k]||"💬 הודעה"; }
+function safeLink(l){ l=String(l||"").trim(); return /^https?:\/\//i.test(l)?l:""; }
+
+function setRole(r){ tsRole=r;
+ document.querySelectorAll("[data-ts-role]").forEach(function(b){ b.setAttribute("aria-pressed", b.getAttribute("data-ts-role")===r?"true":"false"); });
+ $("tsRegisterTitle").textContent = r==="teacher"?"הרשמת מורה":"הרשמת תלמיד";
+ $("tsLoginTitle").textContent = r==="teacher"?"כניסת מורה":"כניסת תלמיד";
+}
+document.querySelectorAll("[data-ts-role]").forEach(function(b){ b.onclick=function(){ setRole(b.getAttribute("data-ts-role")); }; });
+
+$("tsRegister").onclick=function(){
+ var name=$("tsRegName").value.trim(), user=$("tsRegUser").value.trim().toLowerCase(), pass=$("tsRegPass").value;
+ if(!name||!user||pass.length<4){ $("tsAuthStatus").textContent="ממלאים שם, שם משתמש וסיסמה של 4 תווים ומעלה, ומתחילים."; return; }
+ if(accounts.users.some(function(u){return u.username===user;})){ $("tsAuthStatus").textContent="שם המשתמש הזה כבר רשום במכשיר. בוחרים שם נוסף או נכנסים איתו."; return; }
+ var salt=uid("s");
+ accounts.users.push({username:user,display:name,role:tsRole,salt:salt,passHash:hashPass(pass,salt),created:Date.now()});
+ store(ACC_KEY,accounts);
+ session={username:user}; store(SES_KEY,session);
+ $("tsRegPass").value="";
+ $("tsAuthStatus").textContent="ברוכים הבאים, "+name+"! ההרשמה הושלמה.";
+ renderApp();
+};
+$("tsLogin").onclick=function(){
+ var user=$("tsLoginUser").value.trim().toLowerCase(), pass=$("tsLoginPass").value;
+ var u=accounts.users.filter(function(x){return x.username===user;})[0];
+ if(!u||u.passHash!==hashPass(pass,u.salt)){ $("tsAuthStatus").textContent="הפרטים דורשים בדיקה נוספת: שם המשתמש והסיסמה מההרשמה במכשיר הזה פותחים את הדלת."; return; }
+ if(u.role!==tsRole){ setRole(u.role); }
+ session={username:user}; store(SES_KEY,session);
+ $("tsLoginPass").value="";
+ $("tsAuthStatus").textContent="שלום שוב, "+u.display+"!";
+ renderApp();
+};
+$("tsLogout").onclick=function(){ session=null; store(SES_KEY,null); tsClassId=null; renderApp(); $("tsAuthStatus").textContent="התנתקתם בהצלחה. להתראות בקרוב!"; };
+
+var gradeSel=$("tsClassGrade");
+GRADE_NAMES.forEach(function(n,i){ var o=document.createElement("option"); o.value=i+1; o.textContent="כיתה "+n; gradeSel.appendChild(o); });
+
+$("tsCreateClass").onclick=function(){
+ var u=me(); if(!u||u.role!=="teacher") return;
+ var name=$("tsClassName").value.trim(), subj=$("tsClassSubject").value.trim();
+ if(!name){ $("tsClassStatus").textContent="נותנים שם לכיתת הלימוד, ויוצרים אותה בלחיצה."; return; }
+ var c={id:uid("c"),code:code6(),name:name,subject:subj||"למידה",grade:+gradeSel.value,teacher:u.username,teacherName:u.display,members:[],posts:[],created:Date.now()};
+ classroom.classes.push(c); store(CLS_KEY,classroom); tsClassId=c.id;
+ $("tsClassStatus").innerHTML="הכיתה נוצרה! קוד ההצטרפות לתלמידים: <span class='tsCode'>"+esc(c.code)+"</span>";
+ renderApp();
+};
+$("tsPublish").onclick=function(){
+ var u=me(), c=currentClass();
+ if(!u||u.role!=="teacher"||!c){ $("tsClassStatus").textContent="בוחרים כיתה מהרשימה, ומפרסמים בה מודעה, חומר או הודעה."; return; }
+ var title=$("tsPostTitle").value.trim(), body=$("tsPostBody").value.trim(), link=safeLink($("tsPostLink").value);
+ if(!title&&!body&&!link){ $("tsClassStatus").textContent="כותבים כותרת, טקסט או קישור, והפרסום עולה ללוח הכיתה."; return; }
+ c.posts.unshift({id:uid("p"),kind:$("tsPostKind").value,title:title||kindName($("tsPostKind").value),body:body,link:link,author:u.username,authorName:u.display,role:u.role,created:Date.now(),replies:[]});
+ store(CLS_KEY,classroom);
+ $("tsPostTitle").value=""; $("tsPostBody").value=""; $("tsPostLink").value="";
+ $("tsClassStatus").textContent="פורסם בלוח הכיתה. התלמידים רואים את זה מיד במכשיר הזה.";
+ renderBoard();
+};
+$("tsJoinClass").onclick=function(){
+ var u=me(); if(!u||u.role!=="student") return;
+ var code=$("tsJoinCode").value.trim().toUpperCase();
+ var c=classroom.classes.filter(function(x){return x.code===code;})[0];
+ if(!c){ $("tsJoinStatus").textContent="הקוד דורש בדיקה נוספת: הקוד מהמורה, 6 תווים, מצרף אתכם לכיתה."; return; }
+ if(c.members.indexOf(u.username)<0) c.members.push(u.username);
+ store(CLS_KEY,classroom); tsClassId=c.id;
+ $("tsJoinStatus").textContent="הצטרפתם לכיתה "+c.name+" עם "+c.teacherName+". ברוכים הבאים!";
+ renderApp();
+};
+$("tsSendStudentMsg").onclick=function(){
+ var u=me(), c=currentClass(), body=$("tsStudentMsg").value.trim();
+ if(!u||!c){ $("tsJoinStatus").textContent="מצטרפים לכיתה בקוד מהמורה, ואז כותבים למורה כאן."; return; }
+ if(!body){ $("tsJoinStatus").textContent="כותבים הודעה למורה, ושולחים בלחיצה."; return; }
+ c.posts.unshift({id:uid("p"),kind:"message",title:"הודעה מ"+u.display+" למורה",body:body,link:"",author:u.username,authorName:u.display,role:u.role,created:Date.now(),replies:[]});
+ store(CLS_KEY,classroom); $("tsStudentMsg").value="";
+ $("tsJoinStatus").textContent="ההודעה נשלחה למורה ומופיעה בלוח הכיתה.";
+ renderBoard();
+};
+
+function renderClassButtons(){
+ var list=visibleClasses(), u=me();
+ if(!currentClass()||list.indexOf(currentClass())<0) tsClassId=list.length?list[0].id:null;
+ ["tsTeacherClasses","tsStudentClasses"].forEach(function(id){
+   var box=$(id); box.innerHTML="";
+   if(!list.length){ box.innerHTML="<p>"+(u&&u.role==="teacher"?"יוצרים כיתת לימוד ראשונה למעלה, והיא תופיע כאן עם קוד לתלמידים.":"מצטרפים לכיתה בקוד מהמורה, והיא תופיע כאן.")+"</p>"; return; }
+   list.forEach(function(c){
+     var b=document.createElement("button"); b.type="button";
+     b.textContent=c.name+" · כיתה "+GRADE_NAMES[c.grade-1]+" · קוד "+c.code;
+     b.setAttribute("aria-pressed", c.id===tsClassId?"true":"false");
+     b.onclick=function(){ tsClassId=c.id; renderClassButtons(); renderBoard(); renderMembers(); };
+     box.appendChild(b);
+   });
+ });
+}
+function renderMembers(){
+ var c=currentClass(), box=$("tsMembers"); if(!box) return;
+ if(!c){ box.textContent=""; return; }
+ var names=c.members.map(function(m){ var u=accounts.users.filter(function(x){return x.username===m;})[0]; return u?u.display:m; });
+ box.innerHTML="<b>תלמידים בכיתה "+esc(c.name)+":</b> "+(names.length?esc(names.join(", ")):"התלמידים מצטרפים עם הקוד "+esc(c.code)+".");
+}
+function renderBoard(){
+ var c=currentClass(), box=$("tsBoard");
+ $("tsBoardTitle").textContent=c?("לוח מודעות · "+c.name+" · "+c.subject+" · כיתה "+GRADE_NAMES[c.grade-1]):"לוח מודעות הכיתה";
+ if(!c){ box.innerHTML="<p>בוחרים כיתה, והלוח מופיע כאן עם מודעות, חומרים והודעות.</p>"; return; }
+ if(!c.posts.length){ box.innerHTML="<p>הלוח מוכן לפרסום הראשון: מודעה, חומר לימוד, סרטון, מאמר או הודעה לתלמידים.</p>"; return; }
+ box.innerHTML=c.posts.map(function(p){
+   var link=safeLink(p.link);
+   return "<article class='tsPost' data-post='"+esc(p.id)+"'><span class='tag'>"+esc(kindName(p.kind))+"</span><h4>"+esc(p.title)+"</h4>"
+     +(p.body?"<p>"+esc(p.body)+"</p>":"")
+     +(link?"<p><a href='"+esc(link)+"' target='_blank' rel='noopener'>פותחים את החומר, הסרטון או המאמר</a></p>":"")
+     +"<p class='tsMeta'>"+esc(p.authorName)+" · "+new Date(p.created).toLocaleString("he-IL")+"</p>"
+     +"<div class='tsReplies'>"+(p.replies||[]).map(function(r){ return "<div class='tsReply'><b>"+esc(r.authorName)+":</b> "+esc(r.body)+"</div>"; }).join("")+"</div>"
+     +"<div class='tsReplyRow'><input data-reply-input='"+esc(p.id)+"' placeholder='כותבים תגובה' aria-label='תגובה לפרסום'><button class='btn' type='button' data-reply-btn='"+esc(p.id)+"'>מגיבים</button></div></article>";
+ }).join("");
+ box.querySelectorAll("[data-reply-btn]").forEach(function(b){
+   b.onclick=function(){
+     var u=me(); if(!u) return;
+     var pid=b.getAttribute("data-reply-btn");
+     var input=box.querySelector("[data-reply-input='"+pid+"']");
+     var body=input?input.value.trim():"";
+     if(!body){ if(input) input.focus(); return; }
+     var post=c.posts.filter(function(x){return x.id===pid;})[0]; if(!post) return;
+     post.replies=post.replies||[];
+     post.replies.push({id:uid("r"),author:u.username,authorName:u.display,role:u.role,body:body,created:Date.now()});
+     store(CLS_KEY,classroom); renderBoard();
+   };
+ });
+}
+function renderProgress(){
+ var u=me(), box=$("tsProgressBox"), badge=$("tsPointsBadge");
+ if(!u){ if(badge) badge.textContent=""; return; }
+ var p=myProgress();
+ var pts=(u.role==="student"?p.points:state.points);
+ if(badge) badge.textContent="⭐ "+pts+" נקודות";
+ if(!box||u.role!=="student") return;
+ var pct=p.answered?Math.round(p.correct/p.answered*100):0;
+ var last=p.last?("השיעור האחרון: "+p.last.subjectName+" · כיתה "+GRADE_NAMES[p.last.grade-1]+" · נושא "+(p.last.topic+1)+" · רמה "+LEVELS[p.last.level]):"בוחרים מקצוע בצעד 2, והשיעור הראשון נשמר כאן להמשך מדויק.";
+ box.innerHTML="<div class='praise'>"+esc(praiseFor(p.points))+"</div>"
+  +"<p class='score'>נקודות: "+p.points+" · שאלות שנענו: "+p.answered+" · תשובות נכונות: "+p.correct+" ("+pct+"%)</p>"
+  +"<div class='progress'><div style='width:"+pct+"%'></div></div>"
+  +"<p>שיעורים שנפתחו: "+p.lessons.length+" · משובים שנשלחו: "+p.feedbacks.length+"</p>"
+  +"<p><b>"+esc(last)+"</b></p>";
+}
+function renderFeedbackList(){
+ var u=me(), box=$("tsFeedbackList"); if(!box) return;
+ if(!u){ box.innerHTML=""; return; }
+ var p=myProgress();
+ box.innerHTML=p.feedbacks.slice(-3).reverse().map(function(f){
+   return "<div class='tsReply'>"+["","😐","🙂","🤩"][f.rate||2]+" <b>"+esc(f.context)+"</b>"+(f.text?" · "+esc(f.text):"")+"</div>";
+ }).join("");
+}
+function renderApp(){
+ var u=me();
+ $("tsAuth").hidden=!!u; $("tsApp").hidden=!u;
+ if(!u) return;
+ $("tsHello").textContent=(u.role==="teacher"?"👩‍🏫 שלום, המורה ":"🎒 שלום, ")+u.display;
+ $("tsTeacherPanel").hidden=u.role!=="teacher";
+ $("tsStudentPanel").hidden=u.role!=="student";
+ renderClassButtons(); renderMembers(); renderBoard(); renderProgress(); renderFeedbackList();
+}
+
+/* שמירת נקודת שיעור והמשך מדויק */
+function currentLessonPoint(){
+ if(typeof sel==="undefined"||sel.subject===null) return null;
+ var s=subjectsFor(sel.grade)[sel.subject]; if(!s) return null;
+ return {grade:sel.grade,subjectIndex:sel.subject,subjectName:s.name,topic:sel.topic,level:sel.level,division:selDivision,updated:Date.now()};
+}
+function saveLessonPoint(completed){
+ var u=me(); if(!u||u.role!=="student") return null;
+ var point=currentLessonPoint(); if(!point) return null;
+ var p=myProgress(); p.last=point;
+ var key=point.grade+"|"+point.subjectName+"|"+point.topic+"|"+point.level;
+ var found=p.lessons.filter(function(l){return l.key===key;})[0];
+ if(found){ found.updated=Date.now(); if(completed) found.completed=true; }
+ else p.lessons.push({key:key,grade:point.grade,subjectName:point.subjectName,topic:point.topic,level:point.level,updated:Date.now(),completed:!!completed});
+ saveProgress();
+ return point;
+}
+$("tsPause").onclick=function(){
+ var point=saveLessonPoint(false);
+ $("tsResumeStatus").textContent=point?("הנקודה נשמרה: "+point.subjectName+", כיתה "+GRADE_NAMES[point.grade-1]+", נושא "+(point.topic+1)+". חוזרים לכאן בלחיצה אחת."):"בוחרים מקצוע ושיעור בצעדים למעלה, ואז עוצרים ושומרים את הנקודה המדויקת.";
+};
+$("tsResume").onclick=function(){
+ var u=me(); if(!u) return;
+ var p=myProgress();
+ if(!p.last){ $("tsResumeStatus").textContent="בוחרים מקצוע בצעד 2, והשיעור הראשון נשמר כאן להמשך מדויק."; document.getElementById("start").scrollIntoView({behavior:"smooth"}); return; }
+ var last=p.last;
+ selDivision=last.division; sel.grade=last.grade; sel.subject=last.subjectIndex; sel.topic=last.topic; sel.level=last.level;
+ document.querySelectorAll("#levelGrid .level").forEach(function(x){ x.setAttribute("aria-pressed",+x.getAttribute("data-level")===last.level?"true":"false"); });
+ document.getElementById("gradeTitle").textContent=DIVISIONS[selDivision].name+" · באיזו כיתה לומדים?";
+ renderDivisions(); renderGrades(); renderSchoolSubjects();
+ renderLesson(true);
+ $("tsResumeStatus").textContent="חזרתם בדיוק לנקודה האחרונה: "+last.subjectName+", כיתה "+GRADE_NAMES[last.grade-1]+", נושא "+(last.topic+1)+".";
+};
+
+/* משוב */
+document.querySelectorAll("[data-ts-rate]").forEach(function(b){
+ b.onclick=function(){ tsRate=+b.getAttribute("data-ts-rate");
+   document.querySelectorAll("[data-ts-rate]").forEach(function(x){ x.setAttribute("aria-pressed",x===b?"true":"false"); }); };
+});
+function addFeedback(context,rate,text){
+ var u=me(); if(!u) return false;
+ var p=myProgress();
+ p.feedbacks.push({context:context,rate:rate||2,text:text||"",created:Date.now()});
+ if(u.role==="student"){ p.points+=5; state.points+=5; save(); }
+ saveProgress(); renderFeedbackList();
+ return true;
+}
+$("tsSendFeedback").onclick=function(){
+ if(!tsRate){ $("tsFeedbackStatus").textContent="בוחרים פנים למעלה, ושולחים משוב שמקדם את הלמידה."; return; }
+ var point=currentLessonPoint();
+ addFeedback(point?("שיעור "+point.subjectName):"למידה במפ״ל",tsRate,$("tsFeedbackText").value.trim());
+ $("tsFeedbackText").value="";
+ $("tsFeedbackStatus").textContent=(me()&&me().role==="student")?"תודה על המשוב! קיבלתם 5 נקודות, והמשוב נשמר בהתקדמות שלכם.":"תודה על המשוב! הוא נשמר במכשיר הזה.";
+};
+
+/* חיבור לשיעור, לתרגול ולמבחן הקיימים */
+var _origRenderLesson=renderLesson;
+renderLesson=function(scroll){
+ _origRenderLesson(scroll);
+ if(typeof sel!=="undefined"&&sel.subject!==null){
+   saveLessonPoint(false);
+   var panel=document.getElementById("schoolPanel");
+   if(panel&&!panel.querySelector(".lessonBar")){
+     var bar=document.createElement("div"); bar.className="lessonBar";
+     bar.innerHTML="<b>השיעור נשמר להמשך מדויק.</b>"
+       +"<button class='btn ghost' type='button' id='tsPauseLesson'>עוצרים כאן</button>"
+       +"<button class='btn' type='button' id='tsFinishLesson'>סיימתי שיעור, למשוב</button>"
+       +"<span class='tsStatus' id='tsLessonStatus' aria-live='polite'></span>";
+     panel.appendChild(bar);
+     bar.querySelector("#tsPauseLesson").onclick=function(){
+       var point=saveLessonPoint(false);
+       bar.querySelector("#tsLessonStatus").textContent=point?"הנקודה נשמרה. ממשיכים מכאן באזור התלמיד.":"נכנסים כתלמיד באזור מורים ותלמידים, והנקודה נשמרת בהתקדמות האישית.";
+       if(!point) document.getElementById("classroom").scrollIntoView({behavior:"smooth"});
+     };
+     bar.querySelector("#tsFinishLesson").onclick=function(){
+       saveLessonPoint(true);
+       var u=me();
+       if(u&&u.role==="student"){ var p=myProgress(); p.points+=20; state.points+=20; save(); saveProgress(); }
+       bar.querySelector("#tsLessonStatus").textContent=(u&&u.role==="student")?"כל הכבוד, השיעור הושלם וקיבלתם 20 נקודות! המשוב מחכה באזור מורים ותלמידים.":"כל הכבוד, השיעור הושלם! נכנסים כתלמיד, והנקודות וההתקדמות נשמרות אישית.";
+       document.getElementById("tsFeedbackCard").scrollIntoView({behavior:"smooth"});
+     };
+   }
+ }
+};
+var _origBindQuestions=bindQuestions;
+bindQuestions=function(root){
+ _origBindQuestions(root);
+ root.querySelectorAll(".opt").forEach(function(b){
+   b.addEventListener("click",function(){
+     var box=b.closest(".q"); if(!box||box.dataset.tsCounted) return; box.dataset.tsCounted="1";
+     var right=+b.getAttribute("data-oi")===+b.getAttribute("data-a");
+     var u=me();
+     if(u&&u.role==="student"){
+       var p=myProgress(); p.answered++; if(right){ p.correct++; p.points+=10; } else { p.points+=2; state.points+=2; save(); }
+       saveProgress(); saveLessonPoint(false);
+     }
+     var fb=box.querySelector(".feedback");
+     if(fb){
+       var praise=document.createElement("div"); praise.className="praise";
+       praise.textContent=right?"⭐ מצוין! קיבלתם 10 נקודות. ממשיכים לשאלה הבאה בביטחון.":"💪 יופי על הניסיון! קיבלתם 2 נקודות על המאמץ, והפתרון בירוק מראה את הדרך.";
+       fb.parentNode.insertBefore(praise,fb.nextSibling);
+     }
+   });
+ });
+};
+document.addEventListener("click",function(e){
+ if(e.target&&e.target.id==="finishExam"){
+   setTimeout(function(){
+     var res=document.getElementById("examResult"); if(!res||res.querySelector(".praise")) return;
+     var u=me();
+     if(u&&u.role==="student"){ var p=myProgress(); p.points+=15; state.points+=15; save(); saveProgress(); }
+     var d=document.createElement("div"); d.className="praise";
+     d.innerHTML=(u&&u.role==="student"?"🏆 כל הכבוד על סיום המבחן! קיבלתם 15 נקודות. ":"🏆 כל הכבוד על סיום המבחן! ")+"<a href='#classroom'>שולחים משוב קצר ורואים התקדמות</a>";
+     res.appendChild(d);
+   },0);
+ }
+});
+
+setRole("teacher");
+renderApp();
+})();
+</script>
+
 </body>
 </html>

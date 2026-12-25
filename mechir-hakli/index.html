@@ -163,6 +163,13 @@ button:focus-visible,a:focus-visible,.gcard:focus-visible{outline:3px solid #ffc
 @media(max-width:1150px){.gcard{flex-basis:calc((100% - 44px)/3)}}
 @media(max-width:860px){.gcard{flex-basis:calc((100% - 22px)/2)}.cols>*{flex-basis:calc((100% - 24px)/2)}}
 @media(max-width:700px){.cols>*{flex-basis:100%}}
+
+/* רספונסיביות לכל מכשיר */
+html,body{overflow-x:hidden;max-width:100%}
+img,video,iframe{max-width:100%;height:auto}
+button,a.btn,.btn{min-height:44px}
+*{box-sizing:border-box}
+@media(max-width:430px){body{font-size:16px}}
 </style></head><body>
 <div class="hero">
 <div class="brandBig">כל <span>מחיר</span> כלי</div>
