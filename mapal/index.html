@@ -401,6 +401,11 @@ h1,h2,h3,h4,p,li,label{overflow-wrap:break-word}
 .schoolCard button{margin-top:auto;min-height:52px;border:0;border-radius:999px;background:var(--sc);color:#fff;font-size:18px;font-weight:900;cursor:pointer;padding:12px}
 .schoolCard:nth-child(1){--sc:#ea580c}.schoolCard:nth-child(2){--sc:#00838f}.schoolCard:nth-child(3){--sc:#1565c0}.schoolCard:nth-child(4){--sc:#2e7d32}.schoolCard:nth-child(5){--sc:#ad1457}
 @media(max-width:760px){.schoolPrices{grid-template-columns:repeat(2,1fr);gap:12px}.schoolCard .price{font-size:29px}}
+
+/* כיתוב שיתוף ממורכז ובולט מעל האייקונים */
+.shareBar{flex-direction:row;justify-content:center;text-align:center}
+.shareBar>b{flex:0 0 100%;width:100%;text-align:center;font-size:clamp(21px,5vw,28px);font-weight:900;margin:0 0 6px}
+.hero .shareBar>b{color:#ffd54f;text-shadow:0 2px 10px rgba(0,0,0,.25)}
 </style>
 </head>
 <body>
