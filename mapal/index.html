@@ -211,7 +211,8 @@ button.opt,.chip,.pickGrid button,.level{min-height:52px}
 
 <section id="subjects" aria-labelledby="subjects-h">
 <h2 id="subjects-h">בוחרים מקצוע</h2>
-<p class="sub">מקצועות התיכון והבגרות בעומק, לפי תוכנית הלימודים של משרד החינוך ועם מקור מצוין בכל מקצוע. אזרחות בכחול־לבן, מתמטיקה ואנגלית בעומק מלא, ושאר המקצועות במבנה מלא עם תרגול שמתרחב בהמשך.</p>
+<p class="sub">בוחרים חטיבה, ורואים את המקצועות שלה לפי תוכנית הלימודים של משרד החינוך.</p>
+<div class="pickGrid" id="subjectDivisionGrid" role="group" aria-label="בחירת חטיבה למקצועות" style="grid-template-columns:repeat(3,1fr);margin-bottom:18px"></div>
 <div class="grid" id="subjectGrid" role="list"></div>
 </section>
 
@@ -329,19 +330,38 @@ function renderScore(){
   document.getElementById("progBarWrap").setAttribute("aria-valuenow", pct);
 }
 var COLORS=["#1d4ed8","#2e7d32","#d84315","#ef6c00","#8d6e00","#b8860b","#c2185b","#0277bd","#00897b","#558b2f","#37474f","#00838f","#ad1457"];
+var DIVISIONS=[{name:"יסודי",icon:"🎒",from:1,to:6},{name:"חטיבת ביניים",icon:"📘",from:7,to:9},{name:"תיכון",icon:"🎓",from:10,to:12}];
+var subjectDivision=0;
 function renderSubjects(){
+  var dg=document.getElementById("subjectDivisionGrid"); dg.innerHTML="";
+  DIVISIONS.forEach(function(d,i){
+    var b=document.createElement("button"); b.type="button"; b.textContent=d.icon+" "+d.name;
+    b.setAttribute("aria-pressed", subjectDivision===i?"true":"false");
+    b.onclick=function(){ subjectDivision=i; renderSubjects(); };
+    dg.appendChild(b);
+  });
   var g=document.getElementById("subjectGrid"); g.innerHTML="";
-  DATA.subjects.forEach(function(s,i){
-    var d=document.createElement("article"); d.className="card subject"+(s.id==="civics"?" civics":""); d.setAttribute("role","listitem");
+  var list = subjectDivision===2 ? DATA.subjects.map(function(s,i){return {name:s.name,icon:s.icon,depth:s.depth,counts:s.topics.length+" נושאים · "+s.topics.reduce(function(a,x){return a+x.q.length;},0)+" שאלות תרגול",source:s.source,high:i};})
+    : SCHOOL[subjectDivision===0?"elem":"mid"].map(function(s){return {name:s.name,icon:s.icon,depth:"לפי תוכנית משרד החינוך",counts:(s.topics?s.topics.length:0)+" נושאים",source:"תוכנית הלימודים של משרד החינוך"};});
+  list.forEach(function(s,i){
+    var d=document.createElement("article"); d.className="card subject"+(s.name==="אזרחות"?" civics":""); d.setAttribute("role","listitem");
     d.style.setProperty("--c", COLORS[i%COLORS.length]);
-    d.innerHTML='<div class="band"><div class="icon" aria-hidden="true">'+esc(s.icon||"📚")+'</div><h3>'+esc(s.name)+'</h3></div><span class="tag">'+esc(s.depth||"")+'</span><p class="counts">'+s.topics.length+' נושאים · '+s.topics.reduce(function(a,t){return a+t.q.length;},0)+' שאלות תרגול</p><p class="src">מקור: '+esc(s.source)+'</p>';
+    d.innerHTML='<div class="band"><div class="icon" aria-hidden="true">'+esc(s.icon||"📚")+'</div><h3>'+esc(s.name)+'</h3></div><span class="tag">'+esc(s.depth||"")+'</span><p class="counts">'+esc(s.counts)+'</p><p class="src">מקור: '+esc(s.source)+'</p>';
     var b=document.createElement("button"); b.type="button"; b.textContent="לומדים "+s.name;
-    b.onclick=function(){ selectSubject(i); document.getElementById("learn").scrollIntoView({behavior:"smooth"}); };
+    b.onclick=function(){
+      selDivision=subjectDivision; sel.grade=DIVISIONS[subjectDivision].from; sel.subject=null;
+      document.getElementById("gradeWrap").hidden=false;
+      document.getElementById("gradeTitle").textContent=DIVISIONS[subjectDivision].name+" · באיזו כיתה לומדים?";
+      renderDivisions(); renderGrades(); renderSchoolSubjects(); renderSubjects();
+      if(s.high!==undefined){ selectSubject(s.high); }
+      document.getElementById("start").scrollIntoView({behavior:"smooth"});
+      bubble("בחרו כיתה, ואז "+s.name+" מוכן ללמידה.");
+    };
     d.appendChild(b); g.appendChild(d);
   });
   ["planSubject","joinSubject"].forEach(function(id){
-    var sel=document.getElementById(id); sel.innerHTML="";
-    DATA.subjects.forEach(function(s){ var o=document.createElement("option"); o.textContent=s.name; sel.appendChild(o); });
+    var selEl=document.getElementById(id); selEl.innerHTML="";
+    DATA.subjects.forEach(function(s){ var o=document.createElement("option"); o.textContent=s.name; selEl.appendChild(o); });
   });
 }
 function selectSubject(i){ state.subject=i; state.topic=0; document.documentElement.style.setProperty("--subj", COLORS[i%COLORS.length]); renderLearn(); }
@@ -485,7 +505,7 @@ function refreshJoin(){
 }
 ["joinName","joinPlan","joinSubject"].forEach(function(id){ document.getElementById(id).addEventListener("input",refreshJoin); document.getElementById(id).addEventListener("change",refreshJoin); });
 document.querySelectorAll("[data-plan]").forEach(function(b){ b.onclick=function(){ document.getElementById("joinPlan").value=b.getAttribute("data-plan"); refreshJoin(); document.getElementById("join").scrollIntoView({behavior:"smooth"}); }; });
-renderSubjects(); renderLearn(); renderScore(); refreshJoin();
+renderLearn(); renderScore(); refreshJoin();
 
 /* --- מפ"ל לכל הכיתות: כיתה, מקצוע, רמה --- */
 var GRADE_NAMES=["א׳","ב׳","ג׳","ד׳","ה׳","ו׳","ז׳","ח׳","ט׳","י׳","י״א","י״ב"];
@@ -594,7 +614,7 @@ function subjectsFor(g){
  return SCHOOL[bandOf(g)].filter(function(s){return (!s.minGrade||g>=s.minGrade)&&(!s.maxGrade||g<=s.maxGrade);});
 }
 function bubble(t){ document.getElementById("avatarBubble").textContent=t; }
-var DIVISIONS=[{name:"יסודי",icon:"🎒",from:1,to:6},{name:"חטיבת ביניים",icon:"📘",from:7,to:9},{name:"תיכון",icon:"🎓",from:10,to:12}];
+DIVISIONS=[{name:"יסודי",icon:"🎒",from:1,to:6},{name:"חטיבת ביניים",icon:"📘",from:7,to:9},{name:"תיכון",icon:"🎓",from:10,to:12}];
 var selDivision=null;
 function renderDivisions(){
  var g=document.getElementById("divisionGrid"); g.innerHTML="";
@@ -615,7 +635,7 @@ function renderGrades(){
   if(d && (i+1<d.from || i+1>d.to)) return;
   var b=document.createElement("button"); b.type="button"; b.textContent="כיתה "+n;
   b.setAttribute("aria-pressed", sel.grade===i+1?"true":"false");
-  b.onclick=function(){ sel.grade=i+1; sel.subject=null; renderDivisions(); renderGrades(); renderSchoolSubjects(); renderAdaptive();
+  b.onclick=function(){ sel.grade=i+1; sel.subject=null; renderDivisions(); renderGrades(); renderSchoolSubjects(); renderSubjects(); renderAdaptive();
     bubble("כיתה "+n+", מצוין! עכשיו בחרו מקצוע."); };
   g.appendChild(b);
  });
@@ -682,7 +702,7 @@ document.getElementById("startLearn").onclick=function(){
  if(deep) deep.onclick=function(){ selectSubject(s.high); document.getElementById("learn").scrollIntoView({behavior:"smooth"}); };
  panel.scrollIntoView({behavior:"smooth"});
 };
-renderDivisions(); renderGrades(); renderSchoolSubjects();
+renderDivisions(); renderGrades(); renderSchoolSubjects(); renderSubjects();
 
 /* --- צור קשר ושירות לקוחות בוואטסאפ --- */
 function msgLinks(waId,mailId,text){
