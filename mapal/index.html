@@ -389,6 +389,18 @@ h1,h2,h3,h4,p,li,label{overflow-wrap:break-word}
  .shareBtn{width:46px;height:46px}
 }
 
+
+/* מחירים שיווקיים ורישיונות בתי ספר */
+#pricing-h{font-size:clamp(34px,6vw,54px);text-align:center;color:#0d47a1}
+.pricingLead{text-align:center;font-size:21px;font-weight:700;max-width:820px;margin:10px auto 24px;line-height:1.6}
+.schoolPrices{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:18px;margin:22px 0}
+.schoolCard{display:flex;flex-direction:column;text-align:center;background:#fff;border:3px solid var(--sc);border-radius:22px;padding:22px 16px;box-shadow:0 10px 26px rgba(20,33,61,.12)}
+.schoolCard h4{margin:4px 0;font-size:24px;color:var(--sc)}
+.schoolCard .price{font-size:36px;font-weight:900;color:var(--sc);margin:8px 0}
+.schoolCard .per{font-weight:800;font-size:17px;line-height:1.6}
+.schoolCard button{margin-top:auto;min-height:52px;border:0;border-radius:999px;background:var(--sc);color:#fff;font-size:18px;font-weight:900;cursor:pointer;padding:12px}
+.schoolCard:nth-child(1){--sc:#ea580c}.schoolCard:nth-child(2){--sc:#00838f}.schoolCard:nth-child(3){--sc:#1565c0}.schoolCard:nth-child(4){--sc:#2e7d32}.schoolCard:nth-child(5){--sc:#ad1457}
+@media(max-width:760px){.schoolPrices{grid-template-columns:repeat(2,1fr);gap:12px}.schoolCard .price{font-size:29px}}
 </style>
 </head>
 <body>
@@ -563,7 +575,8 @@ h1,h2,h3,h4,p,li,label{overflow-wrap:break-word}
 </section>
 
 <section id="pricing" aria-labelledby="pricing-h">
-<h2 id="pricing-h">מחיר פשוט: יום, חודש או שנה</h2>
+<h2 id="pricing-h">מחיר קטן, השקעה שווה</h2>
+<p class="pricingLead">המורה המאמן שלך, לכל תלמיד ולכל בית בישראל: כל המקצועות, כל הכיתות, בכל שעה, מהטלפון, מהטאבלט ומהמחשב. בוחרים יום, חודש או שנה, ומתחילים ללמוד היום.</p>
 <p class="sub">שיעור פרטי עולה בשוק כ־150–220 ₪ לשעה, ופעמיים בשבוע בשני מקצועות מגיעים לכ־1,600 ₪ בחודש. במפ״ל כל המקצועות פתוחים במחיר אחד, בכל שעה, מהטלפון ומהמחשב.</p>
 <div class="prices">
 <article class="card"><span class="tag">מרתון יומי</span><h3>יום אחד</h3><div class="price">₪29</div>
@@ -577,6 +590,30 @@ h1,h2,h3,h4,p,li,label{overflow-wrap:break-word}
 <button type="button" data-plan="שנה מלאה — ₪699">בוחרים שנה</button></article>
 </div>
 <p class="src">המחירים לפני מע״מ. דוגמה: חודש במפ״ל עולה ₪99, ושיעור פרטי אחד עולה כ־150–220 ₪. התשלום נסגר ישירות עם חשבונית לפני תחילת השימוש, וסליקה מקוונת באתר תצטרף בהמשך.</p>
+
+
+<h3 style="text-align:center;font-size:clamp(28px,5vw,42px);color:#0d47a1;margin:38px 0 6px">רישיון בית ספרי לכל התלמידים</h3>
+<p class="pricingLead">בית ספר אחד, כל התלמידים בפנים: למידה אישית לכל תלמיד, כיתות לימוד למורים, לוח מודעות, מעקב התקדמות ומשוב חיובי. מחיר שנתי אחד לפי גודל בית הספר, עם ערך עצום לכל תלמיד.</p>
+<div class="schoolPrices">
+<article class="schoolCard"><span class="tag">בית ספר צומח</span><h4>עד 200 תלמידים</h4><div class="price">₪9,900</div><p class="per">לשנה שלמה<br>כ־₪50 לתלמיד לשנה<br>כ־₪4 לתלמיד לחודש</p><button type="button" data-school="עד 200 תלמידים — ₪9,900 לשנה">בקשת רישיון</button></article>
+<article class="schoolCard"><span class="tag">הבחירה הפופולרית</span><h4>עד 500 תלמידים</h4><div class="price">₪19,900</div><p class="per">לשנה שלמה<br>כ־₪40 לתלמיד לשנה<br>כ־₪3.3 לתלמיד לחודש</p><button type="button" data-school="עד 500 תלמידים — ₪19,900 לשנה">בקשת רישיון</button></article>
+<article class="schoolCard"><span class="tag">בית ספר גדול</span><h4>עד 750 תלמידים</h4><div class="price">₪26,900</div><p class="per">לשנה שלמה<br>כ־₪36 לתלמיד לשנה<br>כ־₪3 לתלמיד לחודש</p><button type="button" data-school="עד 750 תלמידים — ₪26,900 לשנה">בקשת רישיון</button></article>
+<article class="schoolCard"><span class="tag">קהילה לומדת</span><h4>עד 1,000 תלמידים</h4><div class="price">₪32,900</div><p class="per">לשנה שלמה<br>כ־₪33 לתלמיד לשנה<br>כ־₪2.7 לתלמיד לחודש</p><button type="button" data-school="עד 1,000 תלמידים — ₪32,900 לשנה">בקשת רישיון</button></article>
+<article class="schoolCard"><span class="tag">מקיף ומוביל</span><h4>עד 1,500 תלמידים</h4><div class="price">₪42,900</div><p class="per">לשנה שלמה<br>כ־₪29 לתלמיד לשנה<br>כ־₪2.4 לתלמיד לחודש</p><button type="button" data-school="עד 1,500 תלמידים — ₪42,900 לשנה">בקשת רישיון</button></article>
+</div>
+<p class="src">מחירי רישיון בית ספרי לפני מע״מ, לשנת לימודים אחת. השוואה פשוטה: שיעור פרטי אחד עולה כ־150–220 ₪, ורישיון בית ספרי מעניק לכל תלמיד שנה שלמה של למידה בכל המקצועות במחיר של כ־29–50 ₪ לתלמיד.</p>
+<div class="panel" id="schoolJoin">
+<h3>בקשת רישיון בית ספרי</h3>
+<label for="schoolName">שם בית הספר</label><input id="schoolName" placeholder="לדוגמה: בית ספר אלון">
+<label for="schoolContact">שם איש הקשר ותפקיד</label><input id="schoolContact" placeholder="לדוגמה: מנהלת בית הספר">
+<label for="schoolSize">גודל בית הספר</label>
+<select id="schoolSize"><option>עד 200 תלמידים — ₪9,900 לשנה</option><option selected>עד 500 תלמידים — ₪19,900 לשנה</option><option>עד 750 תלמידים — ₪26,900 לשנה</option><option>עד 1,000 תלמידים — ₪32,900 לשנה</option><option>עד 1,500 תלמידים — ₪42,900 לשנה</option></select>
+<p>שולחים בקשת רישיון בלחיצה, ובוחרים את הנמען:</p>
+<div class="icons">
+<a class="round wa" id="schoolWa" href="https://api.whatsapp.com/send?text=%D7%A9%D7%9C%D7%95%D7%9D%2C%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A8%D7%99%D7%A9%D7%99%D7%95%D7%9F%20%D7%91%D7%99%D7%AA%20%D7%A1%D7%A4%D7%A8%D7%99%20%D7%91%D7%9E%D7%A4%D7%B4%D7%9C" target="_blank" rel="noopener" aria-label="שליחת בקשת רישיון בית ספרי בוואטסאפ"></a>
+<a class="round mail" id="schoolMail" href="mailto:?subject=%D7%A8%D7%99%D7%A9%D7%99%D7%95%D7%9F%20%D7%91%D7%99%D7%AA%20%D7%A1%D7%A4%D7%A8%D7%99%20%D7%91%D7%9E%D7%A4%D7%B4%D7%9C" aria-label="שליחת בקשת רישיון בית ספרי במייל"></a>
+</div>
+</div>
 
 <div class="panel" id="join">
 <h3>הצטרפות למפ״ל</h3>
@@ -1511,5 +1548,20 @@ renderApp();
 })();
 </script>
 
-</body>
+<script>
+(function(){
+ var wa=document.getElementById("joinWa"), mail=document.getElementById("joinMail");
+ var swa=document.getElementById("schoolWa"), smail=document.getElementById("schoolMail");
+ if(wa&&swa) swa.innerHTML=wa.innerHTML;
+ if(mail&&smail) smail.innerHTML=mail.innerHTML;
+ function refreshSchool(){
+  var msg=encodeURIComponent("שלום, אשמח לרישיון בית ספרי במפ״ל. בית הספר: "+(document.getElementById("schoolName").value||"")+". איש קשר: "+(document.getElementById("schoolContact").value||"")+". גודל: "+document.getElementById("schoolSize").value+". אשמח לפרטים ולהפעלה.");
+  if(swa) swa.href="https://api.whatsapp.com/send?text="+msg;
+  if(smail) smail.href="mailto:?subject="+encodeURIComponent("רישיון בית ספרי במפ״ל")+"&body="+msg;
+ }
+ ["schoolName","schoolContact","schoolSize"].forEach(function(id){var e=document.getElementById(id); if(e){e.addEventListener("input",refreshSchool); e.addEventListener("change",refreshSchool);}});
+ refreshSchool();
+ document.querySelectorAll("[data-school]").forEach(function(b){b.onclick=function(){document.getElementById("schoolSize").value=b.getAttribute("data-school"); refreshSchool(); var j=document.getElementById("schoolJoin"); j.scrollIntoView({behavior:"smooth"}); j.classList.remove("flash"); void j.offsetWidth; j.classList.add("flash"); document.getElementById("schoolName").focus();};});
+})();
+</script></body>
 </html>
