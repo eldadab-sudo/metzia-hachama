@@ -1058,7 +1058,7 @@ function renderGrades(){
   var b=document.createElement("button"); b.type="button"; b.textContent="כיתה "+n;
   b.setAttribute("aria-pressed", sel.grade===i+1?"true":"false"); b.style.background=["#ef6c00","#d84315","#e65100","#00838f","#2e7d32","#558b2f","#0277bd","#1565c0","#00695c","#6d4c41","#0277bd","#0d47a1"][i];
   b.onclick=function(){ sel.grade=i+1; sel.subject=null; sel.topic=0; renderDivisions(); renderGrades(); renderSchoolSubjects(); renderSubjects(); renderAdaptive(); clearLesson();
-    bubble("כיתה "+n+", מצוין! עכשיו בחרו מקצוע, והשיעור מופיע מיד."); };
+    bubble("כיתה "+n+", מצוין! עכשיו בחרו מקצוע, והשיעור מופיע מיד."); var sg=document.getElementById("schoolSubjectGrid"); sg.scrollIntoView({behavior:"smooth",block:"center"}); sg.style.outline="4px solid #ffb300"; sg.style.borderRadius="20px"; setTimeout(function(){sg.style.outline="";},1400); };
   g.appendChild(b);
  });
 }
