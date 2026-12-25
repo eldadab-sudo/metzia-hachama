@@ -101,13 +101,24 @@ html,body{overflow-x:hidden}iframe{max-width:100%}
 .chip.on{border-color:#101418}
 @media(max-width:860px){.gallery{grid-template-columns:repeat(2,minmax(0,1fr))}.catGrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:560px){.gallery{gap:12px}.gcard{padding:12px}.gcard img{height:140px}.gcard h3{font-size:15px}.catBtn{font-size:19px;padding:14px 10px}.catBtn img{height:90px}}
+
+/* עיצוב עליון בינלאומי */
+header{flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:12px 4% 10px}
+.logo{justify-content:center;padding:0;font-size:26px}
+nav{max-width:760px;width:100%;grid-template-columns:repeat(5,minmax(0,1fr))}
+nav a{border:0;border-radius:99px;padding:9px 6px;font-size:15px}
+.hero{padding:54px 4% 46px}
+.hero h1{font-size:clamp(46px,9vw,104px)}
+.catGrid{margin-top:34px}
+.catBtn{min-height:104px;justify-content:center}
+@media(max-width:700px){nav{grid-template-columns:repeat(3,minmax(0,1fr))}nav a:nth-child(4){grid-column:auto}nav a:nth-child(5){grid-column:auto}.hero{padding:36px 16px 32px}.catBtn{min-height:88px}}
 </style></head><body>
-<header><div class="logo">כל <span>מחיר</span> כלי 🔧</div><nav><a href="#categories">קטגוריות</a><a href="#how">איך זה עובד</a><a href="#community">קהילה וסרטונים</a><a href="#stores">חנויות ויבואנים</a><a href="#cart">הבקשה שלי</a></nav></header>
-<div class="hero"><div class="eyebrow">סריקת מחירים לכלי עבודה</div><h1><span class="w1">כל</span> <span class="w2">מחיר</span> <span class="w3">כלי</span></h1>
-<p class="lead">בוחרים קטגוריה, ורואים את כל המבצעים והפרטים.</p>
+<header><div class="logo">כל <span>מחיר</span> כלי</div><nav aria-label="ניווט ראשי"><a href="#categories">קטגוריות</a><a href="#how">איך זה עובד</a><a href="#community">קהילה וסרטונים</a><a href="#stores">חנויות ויבואנים</a><a href="#cart">הבקשה שלי</a></nav></header>
+<div class="hero"><div class="eyebrow">כל מחיר כלי · סריקת מחירים חכמה</div><h1>הכלים <span class="w2">המובילים</span> <span class="w3">בעולם</span></h1>
+<p class="lead">בוחרים קטגוריה ונכנסים למבצעים.</p>
 <div class="catGrid" id="categories" role="group" aria-label="בחירת קטגוריה"></div></div>
 
-<section id="home"><h2>כלי עבודה מהמובילים</h2><p>תמונות הכלים לפניכם. בוחרים קטגוריה למעלה, ונכנסים לדף המכירה עם כל המבצעים והפרטים.</p>
+<section id="home"><h2>הצצה לכלים</h2>
 <div class="gallery" id="gallery"></div></section>
 
 <section id="deals"><div class="dealHead"><h2 id="dealTitle">המבצעים</h2><button class="alt" type="button" onclick="backHome()">← חזרה לקטגוריות</button></div>
@@ -129,7 +140,7 @@ html,body{overflow-x:hidden}iframe{max-width:100%}
 <section><h2>כדאי למוכרים. כדאי לקונים. באותה עסקה.</h2><div class="cols">
 <div class="mini"><div class="micon">🏆</div><h3>לקונים: מחיר מנצח</h3><p>תחרות בין חנויות מורידה מחיר. רואים הכול, מקבלים אישור מחיר ומלאי, עם אחריות החנות.</p></div>
 <div class="mini"><div class="micon">🎯</div><h3>למוכרים: תשלום על תוצאה</h3><p>לקוח מוכן לקנות מגיע אליכם. עמלה רק על מכירה שנסגרה: 5%, מינימום ₪20, מקסימום ₪99. הצטרפות חינם.</p></div>
-<div class="mini"><div class="micon">💰</div><h3>דוגמה: כולם מרוויחים</h3><p>Bosch GDR 120-LI: רגיל ₪769, באתר ₪469. הקונה חוסך ₪300, החנות משלמת עמלה ₪23 ומקבלת לקוח חדש.</p></div>
+<div class="mini"><div class="micon">💰</div><h3>דוגמה: כולם מרוויחים</h3><p>במכירה של ₪640 החנות משלמת עמלה ₪32 בלבד ומקבלת לקוח חדש, והקונה רואה מחיר ברור מראש.</p></div>
 <div class="mini"><div class="micon">🚀</div><h3>קידום ויבואנים</h3><p>חשיפה מוגברת למבצע ב־₪149 לשבוע. לוח בקרה ליבואנים ב־₪490 לחודש, עם דוח ביקושים.</p></div>
 </div></section>
 
@@ -246,8 +257,8 @@ const CATCOLORS={"מברגות":"#00838a","מקדחות":"#005691","מסורים
 function cats(){return [...new Set(P.map(x=>x.c))]}
 function renderCategories(){
  document.getElementById('categories').innerHTML=cats().map(c=>{let x=P.find(y=>y.c===c);let n=P.filter(y=>y.c===c).length;
-  return `<button type="button" class="catBtn" style="background:${CATCOLORS[c]||'#005691'}" onclick="openCategory('${c}')"><img src="${x.img}" alt="${c}" loading="lazy">${c}<small>${n} כלים במבצע</small></button>`}).join("")
-  +`<button type="button" class="catBtn" style="background:linear-gradient(135deg,#101418,#005691)" onclick="openCategory('')"><img src="${P[18].img}" alt="כל הקטגוריות" loading="lazy">כל הקטגוריות<small>${P.length} כלים במבצע</small></button>`;
+  return `<button type="button" class="catBtn" style="background:${CATCOLORS[c]||'#005691'}" onclick="openCategory('${c}')">${c}<small>${n} כלים במבצע</small></button>`}).join("")
+  +`<button type="button" class="catBtn" style="background:linear-gradient(135deg,#101418,#005691)" onclick="openCategory('')">כל הקטגוריות<small>${P.length} כלים במבצע</small></button>`;
  document.getElementById('chips').innerHTML=[["","כל הקטגוריות"],...cats().map(c=>[c,c])].map(([v,n])=>
   `<button type="button" class="chip ${cat.value===v?'on':''}" style="background:${CATCOLORS[v]||'#101418'}" onclick="openCategory('${v}')">${n}</button>`).join("");
 }
