@@ -165,6 +165,12 @@ button.opt,.chip,.pickGrid button,.level{min-height:52px}
  .waFloat{width:60px;height:60px}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.card.subject:hover{transform:none}}
+.shareBar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:center;margin:16px 0}
+.shareBar b{font-size:17px}
+.shareBtn{width:48px;height:48px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;border:2px solid #d7e3ee;background:#fff;cursor:pointer;padding:0;text-decoration:none}
+.shareBtn svg{width:26px;height:26px}
+.shareBtn.wa{background:#25d366}.shareBtn.fb{background:#1877f2}.shareBtn.ig{background:linear-gradient(45deg,#f9ce34,#ee2a7b,#6228d7)}.shareBtn.tg{background:#229ed9}.shareBtn.x{background:#000}.shareBtn.mail{background:#fff}.shareBtn.copy{background:#eef4fb}.shareBtn.print{background:#fff3e0}
+@media print{header,nav,.shareBar,#pricing,#contact,#plan,#exam,.cta,#waFloat{display:none!important}body{background:#fff}section{box-shadow:none;border:0}}
 </style>
 </head>
 <body>
@@ -184,6 +190,7 @@ button.opt,.chip,.pickGrid button,.level{min-height:52px}
 <div class="badges"><span class="badge">הסברים פשוטים וברורים</span><span class="badge">תרגול עם פתרונות</span><span class="badge">למידה אדפטיבית לכל כיתה</span><span class="badge">מעקב התקדמות אישי</span><span class="badge">יום, חודש או שנה</span></div>
 <a class="cta" href="#start">בוחרים כיתה ומתחילים</a>
 <a class="cta alt" href="#pricing">רואים מחירים</a>
+<div class="shareBar" data-share><b>משתפים את מפ״ל:</b></div>
 </div>
 
 
@@ -206,6 +213,7 @@ button.opt,.chip,.pickGrid button,.level{min-height:52px}
 <button type="button" class="level" data-level="3" aria-pressed="false"><b>🌳 מתקדמת</b><span>אתגר והעמקה, שאלות חשיבה ומצוינות</span></button>
 </div>
 <p style="text-align:center"><button class="btn" id="startLearn" type="button" style="font-size:21px;padding:16px 36px;border-radius:999px">מתחילים ללמוד עם מפ״ל</button></p>
+<div class="shareBar" data-share data-print="schoolPanel"><b>משתפים ומדפיסים את השיעור:</b></div>
 <div class="panel" id="schoolPanel" aria-live="polite"><p>ההסבר והתרגול יופיעו כאן אחרי הבחירה.</p></div>
 </section>
 
@@ -717,6 +725,44 @@ function refreshContact(){
 refreshContact();
 document.getElementById("waFloat").href="https://wa.me/?text="+encodeURIComponent("שלום מפ״ל, אשמח לשירות לקוחות ופרטים על הלמידה מכיתה א׳ ועד י״ב.");
 
+
+(function(){
+ var url=location.href.split("#")[0], text="מפ״ל — מורה פרטי לתלמיד, מכיתה א׳ ועד י״ב. למידה אדפטיבית לפי תוכנית משרד החינוך:";
+ var icons={
+  wa:'<svg viewBox="0 0 24 24" fill="#fff"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.3z"/></svg>',
+  fb:'<svg viewBox="0 0 24 24" fill="#fff"><path d="M13.5 22v-8h2.7l.4-3.2h-3.1V8.7c0-.9.3-1.6 1.7-1.6h1.5V4.2c-.3 0-1.2-.1-2.3-.1-2.3 0-3.9 1.4-3.9 4v2.7H7.8V14h2.7v8h3z"/></svg>',
+  ig:'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1.2" fill="#fff" stroke="none"/></svg>',
+  tg:'<svg viewBox="0 0 24 24" fill="#fff"><path d="M21.9 4.4 19 19.1c-.2 1-.8 1.2-1.7.8l-4.6-3.4-2.2 2.1c-.3.3-.5.5-1 .5l.4-4.7L18.4 7c.4-.3-.1-.5-.6-.2L7.3 13.4 2.8 12c-1-.3-1-1 .2-1.4l17.6-6.8c.8-.3 1.5.2 1.3.6z"/></svg>',
+  x:'<svg viewBox="0 0 24 24" fill="#fff"><path d="M17.8 3h3l-6.7 7.6L22 21h-6.2l-4.8-6.3L5.4 21h-3l7.1-8.1L2 3h6.4l4.4 5.8L17.8 3zm-1.1 16.1h1.7L7.4 4.8H5.6l11.1 14.3z"/></svg>',
+  mail:'<svg viewBox="0 0 24 24" fill="none" stroke="#1565c0" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>',
+  copy:'<svg viewBox="0 0 24 24" fill="none" stroke="#1565c0" stroke-width="2"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>',
+  print:'<svg viewBox="0 0 24 24" fill="none" stroke="#e65100" stroke-width="2"><path d="M6 9V3h12v6M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>'
+ };
+ var links=[
+  ["wa","וואטסאפ","https://wa.me/?text="+encodeURIComponent(text+" "+url)],
+  ["fb","פייסבוק","https://www.facebook.com/sharer/sharer.php?u="+encodeURIComponent(url)],
+  ["ig","אינסטגרם","https://www.instagram.com/"],
+  ["tg","טלגרם","https://t.me/share/url?url="+encodeURIComponent(url)+"&text="+encodeURIComponent(text)],
+  ["x","X","https://twitter.com/intent/tweet?text="+encodeURIComponent(text)+"&url="+encodeURIComponent(url)],
+  ["mail","אימייל","mailto:?subject="+encodeURIComponent("מפ״ל — מורה פרטי לתלמיד")+"&body="+encodeURIComponent(text+" "+url)]
+ ];
+ document.querySelectorAll("[data-share]").forEach(function(bar){
+  links.forEach(function(L){
+   var a=document.createElement("a"); a.className="shareBtn "+L[0]; a.href=L[2]; a.target="_blank"; a.rel="noopener";
+   a.title="שיתוף ב"+L[1]; a.setAttribute("aria-label","שיתוף ב"+L[1]); a.innerHTML=icons[L[0]];
+   if(L[0]==="ig") a.onclick=function(){ if(navigator.clipboard) navigator.clipboard.writeText(url); };
+   bar.appendChild(a);
+  });
+  var c=document.createElement("button"); c.type="button"; c.className="shareBtn copy"; c.title="העתקת קישור"; c.setAttribute("aria-label","העתקת קישור"); c.innerHTML=icons.copy;
+  c.onclick=function(){ if(navigator.clipboard) navigator.clipboard.writeText(url); c.title="הקישור הועתק"; };
+  bar.appendChild(c);
+  if(bar.getAttribute("data-print")){
+   var pr=document.createElement("button"); pr.type="button"; pr.className="shareBtn print"; pr.title="הדפסת השיעור והתרגילים"; pr.setAttribute("aria-label","הדפסת השיעור והתרגילים"); pr.innerHTML=icons.print;
+   pr.onclick=function(){ window.print(); };
+   bar.appendChild(pr);
+  }
+ });
+})();
 </script>
 </body>
 </html>
