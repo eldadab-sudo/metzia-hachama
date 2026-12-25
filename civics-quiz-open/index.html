@@ -94,7 +94,7 @@ footer{text-align:center;color:#64748b;margin-top:30px;font-size:14px;line-heigh
 <div class="btns" style="justify-content:center">
 <button class="btn" id="againBtn">משחקים שוב</button>
 <button class="btn alt" onclick="show('home')">בחירת נושא אחר</button>
-<a class="btn wa" id="shareBtn" target="_blank" rel="noopener">שיתוף בוואטסאפ</a>
+<a class="btn wa" id="shareBtn" href="https://wa.me/" target="_blank" rel="noopener">שיתוף בוואטסאפ</a>
 </div></div>
 <div id="mistakes"></div>
 </section>
@@ -160,7 +160,7 @@ const ICONS=["📜","⚖️","🏛️","🖊️","📣","✈️","🕊️","🇮
 const COLORS=["#1d4ed8","#7c3aed","#b45309","#059669","#db2777","#0284c7","#9333ea","#dc2626","#0f766e"];
 let QUIZZES=[],cur=null,curIdx=0,idx=0,score=0,right=0,mistakes=[],timer=null,left=25,answered=false,exam=false;
 const $=id=>document.getElementById(id);
-fetch('quizzes.json').then(r=>r.json()).then(d=>{QUIZZES=d.quizzes;renderAll();});
+fetch('quizzes.json').then(r=>{if(!r.ok)throw new Error(r.status);return r.json();}).then(d=>{QUIZZES=d.quizzes||[];renderAll();}).catch(()=>{$('topics').innerHTML='<div class="panel">לא הצלחנו לטעון את החידונים. בדקו חיבור ורעננו את הדף.</div>';});
 function show(v){["home","game","end","learn","bagrut","howto","path"].forEach(x=>$("view-"+x).classList.toggle("hidden",x!==v));
  document.querySelectorAll("#tabs button").forEach(b=>b.classList.toggle("on",b.dataset.v===v||(v==="game"&&b.dataset.v==="home")||(v==="end"&&b.dataset.v==="home")));
  if(v==="path")renderPath();window.scrollTo({top:0,behavior:"smooth"});}
@@ -170,7 +170,7 @@ function renderAll(){
  $("learnGrid").innerHTML=QUIZZES.map((q,i)=>`<button class="card" style="--ac:${COLORS[i]}" onclick="learn(${i})"><div class="ic">${ICONS[i]}</div><h2>${q.title}</h2><p>הסבר ברור, מושגים ומה לזכור</p><span class="go">לומדים ←</span></button>`).join("");
  $("bagrutGrid").innerHTML=BAGRUT.map((b,i)=>`<button class="card" style="--ac:${COLORS[i]}" onclick="bagrut(${i})"><div class="ic">📝</div><h2>${b.title}</h2><p>ציינו · הציגו · צטטו · הסבירו</p><span class="go">פותרים ←</span></button>`).join("");
 }
-function learn(i){const q=QUIZZES[i],t=TOPICS[q.id];
+function learn(i){const q=QUIZZES[i];if(!q)return;const t=TOPICS[q.id]||{learn:q.description||"",concepts:[],remember:""};
  $("learnDetail").innerHTML=`<div class="panel"><h2>${ICONS[i]} ${q.title}</h2><p style="font-size:18px">${t.learn}</p>
  <h3>מושגים מרכזיים</h3><div class="chips">${t.concepts.map(c=>`<span class="chip">${c}</span>`).join("")}</div>
  <div class="remember">⭐ ${t.remember}</div>
@@ -191,8 +191,8 @@ function bagrut(i){const b=BAGRUT[i];
  <p style="margin-top:10px;color:#475569">חלוקת הנקודות לתרגול, לפי מבנה המחוון: כל חלק מזכה בנקודות בנפרד.</p>
  </div></div>`;
  $("bagrutDetail").scrollIntoView({behavior:"smooth"});}
-function start(i){exam=false;curIdx=i;cur=QUIZZES[i];begin(cur.title);}
-function startExam(){exam=true;const all=QUIZZES.flatMap(q=>q.questions);
+function start(i){if(!QUIZZES[i])return;exam=false;curIdx=i;cur=QUIZZES[i];begin(cur.title);}
+function startExam(){if(!QUIZZES.length)return;exam=true;const all=QUIZZES.flatMap(q=>q.questions);
  const shuffled=[...all].sort(()=>Math.random()-.5).slice(0,20);
  cur={title:"מבחן מלא · 20 שאלות מעורבבות",questions:shuffled};begin(cur.title);}
 function begin(title){idx=0;score=0;right=0;mistakes=[];show("game");$("gTitle").textContent=title;showQ();}
@@ -224,8 +224,8 @@ function finish(){clearInterval(timer);show("end");
  const txt=encodeURIComponent(`קיבלתי ${pct}% בחידון אזרחות «${cur.title}» (${right}/${cur.questions.length}, ⭐ ${score}). נסו גם: ${location.href.split('?')[0]}`);
  $("shareBtn").href="https://wa.me/?text="+txt;}
 function doneSet(){try{return new Set(JSON.parse(localStorage.getItem("civics-path")||"[]"))}catch(e){return new Set()}}
-function markDone(k){const s=doneSet();s.add(k);localStorage.setItem("civics-path",JSON.stringify([...s]));}
-function toggleDone(k,el){const s=doneSet();el.checked?s.add(k):s.delete(k);localStorage.setItem("civics-path",JSON.stringify([...s]));renderPath();}
+function markDone(k){const s=doneSet();s.add(k);try{localStorage.setItem("civics-path",JSON.stringify([...s]));}catch(e){}}
+function toggleDone(k,el){const s=doneSet();el.checked?s.add(k):s.delete(k);try{localStorage.setItem("civics-path",JSON.stringify([...s]));}catch(e){}renderPath();}
 function renderPath(){const s=doneSet();let items=[];
  QUIZZES.forEach((q,i)=>{items.push({k:"learn-"+q.id,t:`📚 לומדים: ${q.title}`,act:`show('learn');learn(${i})`});
   items.push({k:"quiz-"+q.id,t:`🎮 חידון: ${q.title}`,act:`start(${i})`});

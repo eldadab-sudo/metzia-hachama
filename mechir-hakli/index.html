@@ -138,7 +138,7 @@ nav a{font-size:14px;padding:7px 8px}
  .catBtn small{font-size:13px}
 }
 
-/* בלי סרגל עליון: כותרת, ריבועי קטגוריות, ניווט מתחת */
+/* כותרת, ריבועי קטגוריות, ניווט מתחת לריבועים */
 .hero{padding-top:42px}
 .catGrid{gap:22px;margin-top:34px}
 .catBtn{min-height:190px;padding:18px 14px;border:4px solid #fff;box-shadow:0 18px 38px rgba(0,0,0,.35)}
@@ -147,25 +147,41 @@ nav a{font-size:14px;padding:7px 8px}
 .subNav a{color:#fff;text-decoration:none;font-weight:900;font-size:17px;padding:12px 20px;border:2px solid rgba(255,255,255,.65);border-radius:999px;background:rgba(255,255,255,.12)}
 .subNav a:hover{background:#ffcc00;color:#101418;border-color:#ffcc00}
 @media(max-width:700px){.hero{padding-top:28px}.catGrid{gap:16px}.catBtn{min-height:160px}.catBtn img{height:82px}.subNav a{font-size:15px;padding:10px 14px}}
+/* QA: ריבועי קטגוריות שווים וממורכזים, סרגל חיפוש צמוד לראש הדף */
+.catGrid{display:flex;flex-wrap:wrap;justify-content:center}
+.catBtn{flex:0 1 calc((100% - 44px)/3)}
+.toolbar{top:12px}
+.band .cta{text-align:center}
+.gcard small{display:block;margin-top:6px;font-weight:800;color:#005691}
+button:focus-visible,a:focus-visible,.gcard:focus-visible{outline:3px solid #ffcc00;outline-offset:2px}
+@media(max-width:700px){.catBtn{flex-basis:calc((100% - 16px)/2)}.toolbar{top:8px}}
+/* QA: שורות אחרונות ממורכזות ושוות בגלריה ובכרטיסי התוכן */
+.cols{display:flex;flex-wrap:wrap;justify-content:center}
+.cols>*{flex:0 1 calc((100% - 48px)/3)}
+.gallery{display:flex;flex-wrap:wrap;justify-content:center}
+.gcard{flex:0 1 calc((100% - 66px)/4)}
+@media(max-width:1150px){.gcard{flex-basis:calc((100% - 44px)/3)}}
+@media(max-width:860px){.gcard{flex-basis:calc((100% - 22px)/2)}.cols>*{flex-basis:calc((100% - 24px)/2)}}
+@media(max-width:700px){.cols>*{flex-basis:100%}}
 </style></head><body>
 <div class="hero">
 <div class="brandBig">כל <span>מחיר</span> כלי</div>
 <h1>הכלים <span class="w2">המובילים</span> <span class="w3">בעולם</span></h1>
 <p class="lead">בוחרים קטגוריה, נכנסים למבצעים.</p>
 <div class="catGrid" id="categories" role="group" aria-label="בחירת קטגוריה"></div>
-<nav class="subNav" aria-label="ניווט"><a href="#categories">קטגוריות</a><a href="#how">איך זה עובד</a><a href="#community">קהילה וסרטונים</a><a href="#stores">חנויות ויבואנים</a><a href="#cart">הבקשה שלי</a></nav>
+<nav class="subNav" aria-label="ניווט"><a href="#categories" onclick="backHome();return false">קטגוריות</a><a href="#how">איך זה עובד</a><a href="#community">קהילה וסרטונים</a><a href="#stores">חנויות ויבואנים</a><a href="#cart">הבקשה שלי</a></nav>
 </div>
 
 <section id="home"><h2>הצצה לכלים</h2>
 <div class="gallery" id="gallery"></div></section>
 
 <section id="deals"><div class="dealHead"><h2 id="dealTitle">המבצעים</h2><button class="alt" type="button" onclick="backHome()">← חזרה לקטגוריות</button></div>
-<p>19 כלים עם המחיר הטוב ביותר שמצאנו, החיסכון והחנות. נבדק 25.12.2026. חפשו, סננו לפי מותג, והוסיפו לבקשה.</p>
+<p id="dealIntro">19 כלים עם המחיר הטוב ביותר שמצאנו, החיסכון והחנות. נבדק 25.12.2026. חפשו, סננו לפי מותג, והוסיפו לבקשה.</p>
 <div class="chips" id="chips"></div>
-<div class="toolbar"><input id="q" placeholder="חיפוש: מקיטה, מסור, אימפקט...">
-<select id="cat"><option value="">כל הקטגוריות</option></select>
-<select id="brand"><option value="">כל המותגים</option></select>
-<select id="sort"><option value="save">מיון: חיסכון גבוה</option><option value="low">מחיר נמוך</option><option value="high">מחיר גבוה</option></select></div>
+<div class="toolbar"><input id="q" aria-label="חיפוש כלי" placeholder="חיפוש: מקיטה, מסור, אימפקט...">
+<select id="cat" aria-label="סינון לפי קטגוריה"><option value="">כל הקטגוריות</option></select>
+<select id="brand" aria-label="סינון לפי מותג"><option value="">כל המותגים</option></select>
+<select id="sort" aria-label="מיון מבצעים"><option value="save">מיון: חיסכון גבוה</option><option value="low">מחיר נמוך</option><option value="high">מחיר גבוה</option></select></div>
 <div class="grid" id="grid"></div></section>
 
 <section id="how"><div class="band"><h2>איך הסריקה עובדת</h2>
@@ -173,57 +189,57 @@ nav a{font-size:14px;padding:7px 8px}
 <div class="step makita"><div class="num">1</div><div class="sicon">🔍</div><h3>סורקים</h3><p>חנויות, מבצעים ויבואנים, כל הזמן.</p></div>
 <div class="step bosch"><div class="num">2</div><div class="sicon">⚖️</div><h3>משווים</h3><p>אותו דגם, זה מול זה, עם מקור ותאריך.</p></div>
 <div class="step dewalt"><div class="num">3</div><div class="sicon">🛒</div><h3>מזמינים חכם</h3><p>בוחרים, שולחים בקשה, החנות מאשרת מחיר ומלאי.</p></div>
-</div><p class="launch">המחירים מתעדכנים בבדיקות קבועות ומדיווחי חנויות, וכל חנות שמצטרפת מוסיפה מבצעים והתראות מחיר אישיות.</p></div></section>
+</div><p class="launch">המחירים מתעדכנים בבדיקות קבועות ומדיווחי חנויות, וכל חנות שמצטרפת מוסיפה מבצעים והתראות מחיר אישיות.</p><p class="cta"><a class="btn big" href="#categories" onclick="backHome();return false">בוחרים קטגוריה ורואים מבצעים</a></p></div></section>
 
 <section><h2>כדאי למוכרים. כדאי לקונים. באותה עסקה.</h2><div class="cols">
 <div class="mini"><div class="micon">🏆</div><h3>לקונים: מחיר מנצח</h3><p>תחרות בין חנויות מורידה מחיר. רואים הכול, מקבלים אישור מחיר ומלאי, עם אחריות החנות.</p></div>
 <div class="mini"><div class="micon">🎯</div><h3>למוכרים: תשלום על תוצאה</h3><p>לקוח מוכן לקנות מגיע אליכם. עמלה רק על מכירה שנסגרה: 5%, מינימום ₪20, מקסימום ₪99. הצטרפות חינם.</p></div>
 <div class="mini"><div class="micon">💰</div><h3>דוגמה: כולם מרוויחים</h3><p>במכירה של ₪640 החנות משלמת עמלה ₪32 בלבד ומקבלת לקוח חדש, והקונה רואה מחיר ברור מראש.</p></div>
 <div class="mini"><div class="micon">🚀</div><h3>קידום ויבואנים</h3><p>חשיפה מוגברת למבצע ב־₪149 לשבוע. לוח בקרה ליבואנים ב־₪490 לחודש, עם דוח ביקושים.</p></div>
-</div></section>
+</div><p class="cta" style="text-align:center"><a class="btn big" href="#stores">הצטרפות חנות והעלאת מבצע</a></p></section>
 
 <section id="community"><h2>סרטונים, הדגמות ומה בניתם?</h2>
 <p>סרטוני הדגמה של מוכרים ועבודות של לקוחות, כולם מקושרים לכלי ולמחיר. תוכן מביא צפיות, צפיות מביאות לקוחות.</p>
 <h3>🎬 סרטוני הדגמה וסקירות</h3><div class="cols">
-<div class="mini"><iframe width="100%" height="220" src="https://www.youtube.com/embed/nEoyXDbqiaw" title="סקירת DeWalt DCF850" allowfullscreen loading="lazy"></iframe><h3>DeWalt DCF850 במבחן מומנט</h3><p>סקירה ציבורית של מברגת האימפקט הקומפקטית.</p><button onclick="add(2)">לכלי הזה · ₪595</button></div>
-<div class="mini"><iframe width="100%" height="220" src="https://www.youtube.com/embed/fAD6hB_n0Lg" title="סקירת Bosch 12V" allowfullscreen loading="lazy"></iframe><h3>כלי Bosch 12V אחרי שנים של עבודה</h3><p>סקירה ציבורית מהשטח על סדרת 12V.</p><button onclick="add(1)">לכלי הזה · ₪469</button></div>
-<div class="mini"><div class="icon">🎥</div><h3>הסרטון שלכם כאן</h3><p>יבואנים וחנויות: הדגמה קצרה של הכלי בעבודה אמיתית מוכרת יותר ממפרט יבש, ומקושרת ישירות למחיר ולבקשת ההזמנה.</p></div>
+<div class="mini"><iframe width="100%" height="220" src="https://www.youtube.com/embed/nEoyXDbqiaw" title="סקירת DeWalt DCF850" allowfullscreen loading="lazy"></iframe><h3>DeWalt DCF850 במבחן מומנט</h3><p>סקירה ציבורית של מברגת האימפקט הקומפקטית.</p><button type="button" onclick="openCategory('מברגות')">למברגות במבצע</button></div>
+<div class="mini"><iframe width="100%" height="220" src="https://www.youtube.com/embed/fAD6hB_n0Lg" title="סקירת Bosch 12V" allowfullscreen loading="lazy"></iframe><h3>כלי Bosch 12V אחרי שנים של עבודה</h3><p>סקירה ציבורית מהשטח על סדרת 12V.</p><button type="button" onclick="add(0)">הוספה לבקשה · Bosch GDR 120-LI · ₪640</button></div>
+<div class="mini"><div class="icon">🎥</div><h3>הסרטון שלכם כאן</h3><p>יבואנים וחנויות: הדגמה קצרה של הכלי בעבודה אמיתית מוכרת יותר ממפרט יבש, ומקושרת ישירות למחיר ולבקשת ההזמנה.</p><a class="btn" href="#videoForm">העלאת סרטון הדגמה</a></div>
 </div>
 <h3>🛠️ מה בניתם? עבודות מהקהילה</h3><div class="cols">
-<div class="mini"><div class="icon">🪑</div><h3>ספסל עץ לגינה</h3><p>דוגמה להמחשה: נבנה עם מברגת אימפקט ומסור עגול, סוף שבוע אחד.</p><button onclick="add(0)">לכלי הזה · ₪385</button></div>
-<div class="mini"><div class="icon">🏠</div><h3>פרגולה במרפסת</h3><p>דוגמה להמחשה: קורות, ברגים ארוכים וגימור נקי.</p><button onclick="add(2)">לכלי הזה · ₪595</button></div>
-<div class="mini"><div class="icon">📚</div><h3>ספרייה מקיר לקיר</h3><p>דוגמה להמחשה: מדפים מדויקים עם מברגה קומפקטית.</p><button onclick="add(1)">לכלי הזה · ₪469</button></div>
+<div class="mini"><div class="icon">🪑</div><h3>ספסל עץ לגינה</h3><p>דוגמה להמחשה: נבנה עם מברגת אימפקט ומסור עגול, סוף שבוע אחד.</p><button type="button" onclick="add(4)">הוספה לבקשה · מסור עגול Evolution R185CCS · ₪515</button></div>
+<div class="mini"><div class="icon">🏠</div><h3>פרגולה במרפסת</h3><p>דוגמה להמחשה: קורות, ברגים ארוכים וגימור נקי.</p><button type="button" onclick="add(1)">הוספה לבקשה · Makita XPH14 · ₪675</button></div>
+<div class="mini"><div class="icon">📚</div><h3>ספרייה מקיר לקיר</h3><p>דוגמה להמחשה: מדפים מדויקים עם מברגה קומפקטית.</p><button type="button" onclick="add(0)">הוספה לבקשה · Bosch GDR 120-LI · ₪640</button></div>
 </div>
 <div class="cols" style="margin-top:22px">
-<form id="videoForm"><h3>מוכרים: העלאת סרטון הדגמה</h3>
-<input id="vName" placeholder="שם החנות או היבואן"><input id="vTitle" placeholder="כותרת הסרטון">
-<input id="vLink" placeholder="קישור YouTube או קישור סרטון"><input id="vTool" placeholder="הכלי בסרטון, דגם מדויק">
-<div class="icons"><a class="round wa" id="videoWa" href="#" target="_blank" aria-label="שליחת סרטון בוואטסאפ">✆</a><a class="round mail" id="videoMail" href="#" aria-label="שליחת סרטון במייל">✉</a><span>שולחים קישור ופרטים בהודעה מוכנה</span></div></form>
-<form id="workForm"><h3>לקוחות: שיתוף עבודה שבניתם</h3>
-<input id="wName" placeholder="השם שלכם"><input id="wTitle" placeholder="מה בניתם?">
-<input id="wLink" placeholder="קישור לתמונה או סרטון"><input id="wTool" placeholder="באיזה כלי השתמשתם?">
-<textarea id="wDesc" placeholder="ספרו בקצרה על העבודה"></textarea>
-<div class="icons"><a class="round wa" id="workWa" href="#" target="_blank" aria-label="שיתוף עבודה בוואטסאפ">✆</a><a class="round mail" id="workMail" href="#" aria-label="שיתוף עבודה במייל">✉</a><span>העבודה שלכם מקבלת חשיפה בקהילה</span></div></form>
+<form id="videoForm" onsubmit="return false"><h3>מוכרים: העלאת סרטון הדגמה</h3>
+<input id="vName" aria-label="שם החנות או היבואן" placeholder="שם החנות או היבואן"><input id="vTitle" aria-label="כותרת הסרטון" placeholder="כותרת הסרטון">
+<input id="vLink" aria-label="קישור YouTube או קישור סרטון" placeholder="קישור YouTube או קישור סרטון"><input id="vTool" aria-label="הכלי בסרטון, דגם מדויק" placeholder="הכלי בסרטון, דגם מדויק">
+<div class="icons"><a class="round wa" id="videoWa" href="https://wa.me/?text=%D7%A9%D7%9C%D7%95%D7%9D%2C%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A4%D7%A8%D7%98%D7%99%D7%9D%20%D7%9E%D7%9B%D7%9C%20%D7%9E%D7%97%D7%99%D7%A8%20%D7%9B%D7%9C%D7%99" target="_blank" rel="noopener" onclick="return validateForm('video')" aria-label="שליחת סרטון בוואטסאפ">✆</a><a class="round mail" id="videoMail" href="mailto:?subject=%D7%9B%D7%9C%20%D7%9E%D7%97%D7%99%D7%A8%20%D7%9B%D7%9C%D7%99" onclick="return validateForm('video')" aria-label="שליחת סרטון במייל">✉</a><span>שולחים קישור ופרטים בהודעה מוכנה</span></div></form>
+<form id="workForm" onsubmit="return false"><h3>לקוחות: שיתוף עבודה שבניתם</h3>
+<input id="wName" aria-label="השם שלכם" placeholder="השם שלכם"><input id="wTitle" aria-label="מה בניתם?" placeholder="מה בניתם?">
+<input id="wLink" aria-label="קישור לתמונה או סרטון" placeholder="קישור לתמונה או סרטון"><input id="wTool" aria-label="באיזה כלי השתמשתם?" placeholder="באיזה כלי השתמשתם?">
+<textarea id="wDesc" aria-label="ספרו בקצרה על העבודה" placeholder="ספרו בקצרה על העבודה"></textarea>
+<div class="icons"><a class="round wa" id="workWa" href="https://wa.me/?text=%D7%A9%D7%9C%D7%95%D7%9D%2C%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A4%D7%A8%D7%98%D7%99%D7%9D%20%D7%9E%D7%9B%D7%9C%20%D7%9E%D7%97%D7%99%D7%A8%20%D7%9B%D7%9C%D7%99" target="_blank" rel="noopener" onclick="return validateForm('work')" aria-label="שיתוף עבודה בוואטסאפ">✆</a><a class="round mail" id="workMail" href="mailto:?subject=%D7%9B%D7%9C%20%D7%9E%D7%97%D7%99%D7%A8%20%D7%9B%D7%9C%D7%99" onclick="return validateForm('work')" aria-label="שיתוף עבודה במייל">✉</a><span>העבודה שלכם מקבלת חשיפה בקהילה</span></div></form>
 </div></section>
 
 <section id="stores"><h2>יבואנים וחנויות: לקוחות מוכנים לקנות מגיעים אליכם</h2>
 <p>מעלים מבצע, מופיעים בהשוואה, ומקבלים בקשות מלקוחות שכבר בחרו מוצר וראו מחיר. התשלום קורה על מכירה שנסגרה, וקידום נוסף זמין למבצעים חזקים.</p>
-<form id="storeForm">
-<input id="sName" placeholder="שם החנות או היבואן" required>
-<input id="sCity" placeholder="עיר / אזור פעילות">
-<input id="sProduct" placeholder="מוצר ודגם למבצע" required>
-<input id="sPrice" placeholder="מחיר מבצע בשקלים" inputmode="numeric">
-<input id="sStock" placeholder="מלאי זמין">
-<textarea id="sNote" placeholder="פרטים נוספים: אחריות, משלוח, תוקף מבצע"></textarea>
-<div class="icons"><a class="round wa" id="storeWa" href="#" target="_blank" aria-label="שליחה בוואטסאפ">✆</a><a class="round mail" id="storeMail" href="#" aria-label="שליחה במייל">✉</a><span>שולחים את פרטי המבצע בהודעה מוכנה, ובוחרים נמען</span></div>
+<form id="storeForm" onsubmit="return false">
+<input id="sName" aria-label="שם החנות או היבואן" placeholder="שם החנות או היבואן" required>
+<input id="sCity" aria-label="עיר / אזור פעילות" placeholder="עיר / אזור פעילות">
+<input id="sProduct" aria-label="מוצר ודגם למבצע" placeholder="מוצר ודגם למבצע" required>
+<input id="sPrice" aria-label="מחיר מבצע בשקלים" placeholder="מחיר מבצע בשקלים" inputmode="numeric">
+<input id="sStock" aria-label="מלאי זמין" placeholder="מלאי זמין">
+<textarea id="sNote" aria-label="פרטים נוספים: אחריות, משלוח, תוקף מבצע" placeholder="פרטים נוספים: אחריות, משלוח, תוקף מבצע"></textarea>
+<div class="icons"><a class="round wa" id="storeWa" href="https://wa.me/?text=%D7%A9%D7%9C%D7%95%D7%9D%2C%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A4%D7%A8%D7%98%D7%99%D7%9D%20%D7%9E%D7%9B%D7%9C%20%D7%9E%D7%97%D7%99%D7%A8%20%D7%9B%D7%9C%D7%99" target="_blank" rel="noopener" onclick="return validateForm('store')" aria-label="שליחה בוואטסאפ">✆</a><a class="round mail" id="storeMail" href="mailto:?subject=%D7%9B%D7%9C%20%D7%9E%D7%97%D7%99%D7%A8%20%D7%9B%D7%9C%D7%99" onclick="return validateForm('store')" aria-label="שליחה במייל">✉</a><span>שולחים את פרטי המבצע בהודעה מוכנה, ובוחרים נמען</span></div>
 </form></section>
 
 <section id="cart"><h2>הבקשה שלי והתראת מחיר</h2><div class="cartbox">
 <div id="cartList">הבקשה שלכם תופיע כאן אחרי הוספת מוצר.</div>
 <p><b>סכום משוער:</b> <span id="total">₪0</span></p>
-<form id="orderForm"><input id="oName" placeholder="שם מלא"><input id="oCity" placeholder="עיר למשלוח או איסוף">
-<input id="oTarget" placeholder="מחיר יעד להתראה, בשקלים">
-<div class="icons"><a class="round wa" id="orderWa" href="#" target="_blank" aria-label="שליחת בקשה בוואטסאפ">✆</a><a class="round mail" id="orderMail" href="#" aria-label="שליחת בקשה במייל">✉</a><span>ההודעה נבנית מהמוצרים ומהפרטים שמילאתם</span></div></form>
+<form id="orderForm" onsubmit="return false"><input id="oName" aria-label="שם מלא" placeholder="שם מלא"><input id="oCity" aria-label="עיר למשלוח או איסוף" placeholder="עיר למשלוח או איסוף">
+<input id="oTarget" aria-label="מחיר יעד להתראה, בשקלים" placeholder="מחיר יעד להתראה, בשקלים">
+<div class="icons"><a class="round wa" id="orderWa" href="https://wa.me/?text=%D7%A9%D7%9C%D7%95%D7%9D%2C%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A4%D7%A8%D7%98%D7%99%D7%9D%20%D7%9E%D7%9B%D7%9C%20%D7%9E%D7%97%D7%99%D7%A8%20%D7%9B%D7%9C%D7%99" target="_blank" rel="noopener" onclick="return validateForm('order')" aria-label="שליחת בקשה בוואטסאפ">✆</a><a class="round mail" id="orderMail" href="mailto:?subject=%D7%9B%D7%9C%20%D7%9E%D7%97%D7%99%D7%A8%20%D7%9B%D7%9C%D7%99" onclick="return validateForm('order')" aria-label="שליחת בקשה במייל">✉</a><span>ההודעה נבנית מהמוצרים ומהפרטים שמילאתם</span></div></form>
 </div></section>
 <footer>כל מחיר כלי · המחירים נבדקו ממקורות ציבוריים בתאריך המופיע בכל כרטיס, והחנות מאשרת מחיר סופי ומלאי לפני תשלום. התשלום נסגר מול החנות או באמצעי תשלום מאושר, עם חשבונית.</footer>
 <div class="toast" id="toast"></div>
@@ -243,7 +259,7 @@ const P=[
 {n:"סט CAT: פטישון, מברגה ומשחזת, סוללה ומטען ותיק",b:"קטרפילר",c:"סטים",i:"🧰",p:1600,r:1600,s:"שיווק שלו, קרית ביאליק",d:"שלושה כלי 18V לעבודה בשטח",u:"https://www.shivukshalev.co.il/product/%D7%A1%D7%98-%D7%A4%D7%98%D7%99%D7%A9%D7%95%D7%9F-%D7%9E%D7%98%D7%A2%D7%9F-%D7%95%D7%A1%D7%95%D7%9C%D7%9C%D7%AA-2-0ah-%D7%9E%D7%91%D7%A8%D7%92%D7%94-%D7%9E%D7%A9%D7%97%D7%96%D7%AA-%D7%96%D7%95/",img:"https://www.shivukshalev.co.il/wp-content/uploads/2026/11/188dfcbd4ac7bcbc349163b6d312b721.webp"},
 {n:"פטישון DeWalt DCH273 18V, גוף",b:"דיוולט",c:"פטישונים",i:"🔨",p:980,r:980,s:"שיווק שלו, קרית ביאליק",d:"SDS-Plus, אחריות 3 שנים",u:"https://www.shivukshalev.co.il/product/%d7%93%d7%99%d7%95%d7%95%d7%9c%d7%98-%d7%a4%d7%98%d7%99%d7%a9%d7%95%d7%9f-18v-%d7%92%d7%95%d7%a3-%d7%91%d7%9c%d7%91%d7%93-%d7%a2%d7%9d-3-%d7%a9%d7%a0%d7%95%d7%aa-%d7%90%d7%97%d7%a8%d7%99%d7%95%d7%aa/",img:"https://www.shivukshalev.co.il/wp-content/uploads/2026/11/d455ab428ca29033903402b6280c5b55.webp"},
 {n:"מסור עגול Bosch GKS 190",b:"בוש",c:"מסורים",i:"🪚",p:620,r:620,s:"שיווק שלו, קרית ביאליק",d:"להב 190 מ״מ לחיתוך עץ מהיר",u:"https://www.shivukshalev.co.il/product/%d7%9e%d7%a1%d7%95%d7%a8-%d7%a2%d7%92%d7%95%d7%9c-190-bosch-%d7%97%d7%a9%d7%9e%d7%9c%d7%99/",img:"https://www.shivukshalev.co.il/wp-content/uploads/2026/11/09403d57a6a3b00e0055468094ea40de.webp"},
-{n:"מסור חרב נטען Bosch GSA 18V-280 בראשלס, גוף",b:"בוש",c:"מסורים",i:"🪚",p:669,r:759,s:"הלביץ ברוך, חדרה",d:"מנוע ללא פחמים, מהלך להב 28 מ״מ, חדש בסריקה",u:"https://helbitz.co.il/product/%d7%9e%d7%a1%d7%95%d7%a8-%d7%97%d7%a8%d7%91-%d7%a0%d7%98%d7%a2%d7%9f-%d7%91%d7%95%d7%a9-gsa-18v-280-%d7%9c%d7%9c%d7%90-%d7%a4%d7%97%d7%9e%d7%99%d7%9d-%d7%92%d7%95%d7%a3-%d7%91%d7%9c%d7%91/",img:"https://helbitz.co.il/wp-content/uploads/2026/12/o613066v54_o583712v12GSA18V-280_SOS_06016D1000.webp"},
+{n:"מסור חרב נטען Bosch GSA 18V-280 בראשלס, גוף",b:"בוש",c:"מסורים",i:"🪚",p:669,r:759,s:"הלביץ ברוך, חדרה",d:"מנוע בראשלס, מהלך להב 28 מ״מ, חדש בסריקה",u:"https://helbitz.co.il/product/%d7%9e%d7%a1%d7%95%d7%a8-%d7%97%d7%a8%d7%91-%d7%a0%d7%98%d7%a2%d7%9f-%d7%91%d7%95%d7%a9-gsa-18v-280-%d7%9c%d7%9c%d7%90-%d7%a4%d7%97%d7%9e%d7%99%d7%9d-%d7%92%d7%95%d7%a3-%d7%91%d7%9c%d7%91/",img:"https://helbitz.co.il/wp-content/uploads/2026/12/o613066v54_o583712v12GSA18V-280_SOS_06016D1000.webp"},
 {n:"מקדחה מברגה רוטטת Skil בראשלס 20V, סוללה ומטען",b:"סקיל",c:"מקדחות",i:"🔩",p:549,r:549,s:"שיווק שלו, קרית ביאליק",d:"13 מ״מ, 60Nm, סוללת 2.0Ah, חדש בסריקה",u:"https://www.shivukshalev.co.il/product/%d7%9e%d7%a7%d7%93%d7%97%d7%94-%d7%9e%d7%91%d7%a8%d7%92%d7%94-brushless-20v-%d7%a8%d7%95%d7%98%d7%98%d7%aa-%d7%a0%d7%98%d7%a2%d7%a0%d7%aa-13-%d7%9e%d7%9e-60nm-%d7%9e%d7%98%d7%a2%d7%9f-%d7%95%d7%a1/",img:"https://www.shivukshalev.co.il/wp-content/uploads/2026/11/skil.webp"},
 {n:"סט Kress: מברגה ואימפקט 20V, שתי סוללות וארגז",b:"קרס",c:"סטים",i:"🧰",p:1010,r:1010,s:"שיווק שלו, קרית ביאליק",d:"שני כלים, שתי סוללות 2A וארגז כלים, חדש בסריקה",u:"https://www.shivukshalev.co.il/product/%d7%91%d7%a0%d7%93%d7%9c-%d7%a1%d7%aa%d7%95%d7%95%d7%99-%d7%9e%d7%91%d7%99%d7%aa-kress-%d7%9e%d7%91%d7%a8%d7%92%d7%94-%d7%9e%d7%91%d7%a8%d7%92%d7%94-%d7%90%d7%99%d7%9e%d7%a4%d7%a7%d7%98-2-%d7%a1/",img:"https://www.shivukshalev.co.il/wp-content/uploads/2026/11/3cca00634fcaf6fe177cf7ba80667247-1024x727.webp"},
 {n:"משחזת זווית DeWalt DCG405P2 18V, שתי סוללות 5Ah",b:"דיוולט",c:"משחזות",i:"⚙️",p:1679,r:1679,s:"שזר",d:"דיסק 5 אינץ׳, בראשלס, מטען ומזוודה, חדש בסריקה",u:"https://www.shazartech.co.il/product/%d7%9e%d7%a9%d7%97%d7%96%d7%aa-%d7%96%d7%95%d7%99%d7%aa-5-%d7%a0%d7%98%d7%a2%d7%a0%d7%aa-18v-%d7%a1%d7%95%d7%9c%d7%9c%d7%95%d7%aa-dewalt-18v-brushless-dcg405p2-5ah/",img:"https://shazar.b-cdn.net/wp-content/uploads/2026/11/DCG405P2_2.webp"},
@@ -256,21 +272,23 @@ const grid=document.getElementById('grid');
 [...new Set(P.map(x=>x.b))].forEach(b=>brand.innerHTML+=`<option>${b}</option>`);
 function money(v){return "₪"+v.toLocaleString('he-IL')}
 function render(){
- let list=P.filter(x=>(x.n+x.b+x.c).includes(q.value)&&(!cat.value||x.c===cat.value)&&(!brand.value||x.b===brand.value));
+ let needle=q.value.trim().toLowerCase();
+ let list=P.filter(x=>(x.n+" "+x.b+" "+x.c+" "+x.d+" "+x.s).toLowerCase().includes(needle)&&(!cat.value||x.c===cat.value)&&(!brand.value||x.b===brand.value));
  list.sort((a,b)=>sort.value==="low"?a.p-b.p:sort.value==="high"?b.p-a.p:(b.r-b.p)-(a.r-a.p));
- grid.innerHTML=list.map(x=>{let i=P.indexOf(x),sv=x.r-x.p,pc=x.r?Math.round(sv/x.r*100):0;return `<article class="card"><a href="${x.u}" target="_blank" rel="noopener"><img class="pimg" src="${x.img}" alt="${x.n}" loading="lazy"></a><div class="cat">${x.c} · ${x.b}</div><h3>${x.n}</h3><p>${x.d}</p>
+ grid.innerHTML=list.map(x=>{let i=P.indexOf(x),sv=x.r-x.p,pc=x.r?Math.round(sv/x.r*100):0;return `<article class="card"><a href="${x.u}" target="_blank" rel="noopener"><img class="pimg" src="${x.img}" alt="${x.n}" loading="lazy" onerror="imgFallback(this)"></a><div class="cat">${x.c} · ${x.b}</div><h3>${x.n}</h3><p>${x.d}</p>
  <div><span class="price">${money(x.p)}</span> ${sv?`<span class="reg">${money(x.r)}</span>`:""}</div>
  ${sv?`<div class="save">חיסכון ${money(sv)} · ${pc}%</div>`:`<div class="save">המחיר הטוב ביותר שמצאנו</div>`}
- <div class="compare"><b>השוואת הצעות</b><br>🏆 ${x.s}: <b>${money(x.p)}</b>${sv?`<br>מחיר רגיל באותה חנות: ${money(x.r)}`:""}<br>החנות מאשרת מלאי ומשלוח לפני תשלום</div>
+ <div class="compare"><b>ההצעה המובילה</b><br>🏆 ${x.s}: <b>${money(x.p)}</b>${sv?`<br>מחיר רגיל באותה חנות: ${money(x.r)}`:""}<br>החנות מאשרת מלאי ומשלוח לפני תשלום</div>
  <div class="src">מקור: אתר החנות (${x.s}) · נבדק ${DATE}</div>
  <a class="storeBtn" href="${x.u}" target="_blank" rel="noopener">לפרטי הכלי בחנות ↗</a>
- <div class="row"><button onclick="add(${i})">הוספה לבקשה</button><button class="ghost" onclick="watchIt(${i})">מעקב מחיר</button></div></article>`}).join("")||"<p>החיפוש הבא יביא תוצאות נוספות. נסו מותג או קטגוריה אחרת.</p>";
+ <div class="row"><button type="button" onclick="add(${i})">הוספה לבקשה</button><button type="button" class="ghost" onclick="watchIt(${i})">מעקב מחיר</button></div></article>`}).join("")||`<p>החיפוש הבא יביא תוצאות נוספות. נסו מותג או קטגוריה אחרת. <button type="button" onclick="clearFilters()">הצגת כל הכלים בקטגוריה</button></p>`;
 }
+function imgFallback(el){el.onerror=null;el.src="data:image/svg+xml;utf8,"+encodeURIComponent("<svg xmlns='http://www.w3.org/2000/svg' width='400' height='300'><rect width='100%' height='100%' fill='#e6f2f3'/><text x='50%' y='58%' font-size='90' text-anchor='middle'>🛠️</text></svg>")}
 function toast(t){let e=document.getElementById('toast');e.textContent=t;e.style.display='block';setTimeout(()=>e.style.display='none',2600)}
-function add(i){cart.push(P[i]);drawCart();toast("המוצר נוסף לבקשה שלכם")}
-function watchIt(i){watch.push(P[i]);drawCart();toast("המוצר נוסף למעקב מחיר")}
+function add(i){if(cart.includes(P[i])){toast("המוצר כבר בבקשה שלכם");return}cart.push(P[i]);drawCart();toast("המוצר נוסף לבקשה שלכם")}
+function watchIt(i){if(watch.includes(P[i])){toast("המוצר כבר במעקב מחיר");return}watch.push(P[i]);drawCart();toast("המוצר נוסף למעקב מחיר")}
 function drawCart(){
- cartList.innerHTML=(cart.length?cart.map((x,i)=>`<div>${x.n} · <b>${money(x.p)}</b> · ${x.s} <button class="ghost" onclick="cart.splice(${i},1);drawCart()">הסרה</button></div>`).join(""):"הבקשה שלכם תופיע כאן אחרי הוספת מוצר.")+(watch.length?`<p><b>מעקב מחיר:</b> ${watch.map(x=>x.n).join(", ")}</p>`:"");
+ cartList.innerHTML=(cart.length?cart.map((x,i)=>`<div>${x.n} · <b>${money(x.p)}</b> · ${x.s} <button type="button" class="ghost" onclick="cart.splice(${i},1);drawCart()">הסרה</button></div>`).join(""):`הבקשה שלכם תופיע כאן אחרי הוספת מוצר. <button type="button" onclick="openCategory('')">לכל המבצעים</button>`)+(watch.length?`<p><b>מעקב מחיר:</b></p>`+watch.map((x,i)=>`<div>${x.n} · <b>${money(x.p)}</b> <button type="button" class="ghost" onclick="watch.splice(${i},1);drawCart()">הסרה ממעקב</button></div>`).join(""):"");
  total.textContent=money(cart.reduce((a,x)=>a+x.p,0));links();
 }
 function links(){
@@ -288,30 +306,48 @@ function links(){
  workWa.href="https://wa.me/?text="+encodeURIComponent(wm);
  workMail.href="mailto:?subject="+encodeURIComponent("שיתוף עבודה במחיר הכלי")+"&body="+encodeURIComponent(wm);
 }
-[q,brand,sort].forEach(e=>e.oninput=render); cat.oninput=()=>openCategory(cat.value);
-document.querySelectorAll('input,textarea').forEach(e=>e.oninput=()=>{render();links()});
+q.oninput=render; brand.onchange=render; sort.onchange=render; cat.onchange=()=>openCategory(cat.value);
+document.querySelectorAll('#videoForm input,#workForm input,#workForm textarea,#storeForm input,#storeForm textarea,#orderForm input').forEach(e=>{e.oninput=links;e.onchange=links});
+function clearFilters(){q.value="";brand.value="";render();q.focus()}
+function validateForm(kind){
+ links();
+ const need={store:[[sName,"ממלאים שם חנות ומוצר, וההודעה מוכנה לשליחה"],[sProduct,"ממלאים שם חנות ומוצר, וההודעה מוכנה לשליחה"]],
+  video:[[vTitle,"ממלאים כותרת וקישור לסרטון, וההודעה מוכנה לשליחה"],[vLink,"ממלאים כותרת וקישור לסרטון, וההודעה מוכנה לשליחה"]],
+  work:[[wTitle,"ממלאים מה בניתם וקישור לתמונה או סרטון, וההודעה מוכנה לשליחה"],[wLink,"ממלאים מה בניתם וקישור לתמונה או סרטון, וההודעה מוכנה לשליחה"]]}[kind];
+ if(kind==="order"&&!cart.length&&!watch.length){toast("בוחרים כלי מהמבצעים ומוסיפים לבקשה");openCategory("");return false}
+ if(need)for(const [el,msg] of need)if(!el.value.trim()){toast(msg);el.focus();return false}
+ return true;
+}
 render();drawCart();
 const CATCOLORS={"מברגות":"#00838a","מקדחות":"#005691","מסורים":"#e20015","פטישונים":"#101418","משחזות":"#d84315","סטים":"#2e7d32"};
 function cats(){return [...new Set(P.map(x=>x.c))]}
 function renderCategories(){
  document.getElementById('categories').innerHTML=cats().map(c=>{let x=P.find(y=>y.c===c);let n=P.filter(y=>y.c===c).length;
-  return `<button type="button" class="catBtn" style="background:${CATCOLORS[c]||'#005691'}" onclick="openCategory('${c}')"><img src="${x.img}" alt="${c}" loading="lazy">${c}<small>${n} כלים במבצע</small></button>`}).join("")
-  +`<button type="button" class="catBtn" style="background:linear-gradient(135deg,#101418,#005691)" onclick="openCategory('')">כל הקטגוריות<small>${P.length} כלים במבצע</small></button>`;
+  return `<button type="button" class="catBtn" style="background:${CATCOLORS[c]||'#005691'}" onclick="openCategory('${c}')"><img src="${x.img}" alt="${c}" loading="lazy" onerror="imgFallback(this)">${c}<small>${n===1?"כלי אחד במבצע":n+" כלים במבצע"}</small></button>`}).join("")
+  +`<button type="button" class="catBtn" style="background:linear-gradient(135deg,#101418,#005691)" onclick="openCategory('')"><img src="${P[P.length-1].img}" alt="כל הקטגוריות" loading="lazy" onerror="imgFallback(this)">כל הקטגוריות<small>${P.length} כלים במבצע</small></button>`;
  document.getElementById('chips').innerHTML=[["","כל הקטגוריות"],...cats().map(c=>[c,c])].map(([v,n])=>
   `<button type="button" class="chip ${cat.value===v?'on':''}" style="background:${CATCOLORS[v]||'#101418'}" onclick="openCategory('${v}')">${n}</button>`).join("");
 }
 function renderGallery(){
- document.getElementById('gallery').innerHTML=P.map(x=>`<article class="gcard" onclick="openCategory('${x.c}')" role="button" tabindex="0" aria-label="${x.c}"><img src="${x.img}" alt="${x.n}" loading="lazy"><h3>${x.n}</h3><span style="color:${CATCOLORS[x.c]||'#005691'}">${x.c}</span></article>`).join("");
+ document.getElementById('gallery').innerHTML=P.map((x,i)=>`<article class="gcard" onclick="openProduct(${i})" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openProduct(${i})}" role="button" tabindex="0" aria-label="למבצע: ${x.n}"><img src="${x.img}" alt="${x.n}" loading="lazy" onerror="imgFallback(this)"><h3>${x.n}</h3><span style="color:${CATCOLORS[x.c]||'#005691'}">${x.c}</span><small>לפרטי המבצע ←</small></article>`).join("");
 }
 function openCategory(c){
- cat.value=c;
+ cat.value=c; q.value=""; brand.value="";
+ let n=c?P.filter(x=>x.c===c).length:P.length;
+ document.getElementById('dealIntro').textContent=n+" "+(n===1?"כלי":"כלים")+" עם המחיר הטוב ביותר שמצאנו, החיסכון והחנות. נבדק "+DATE+". חפשו, סננו לפי מותג, והוסיפו לבקשה.";
  document.getElementById('home').style.display='none';
  document.getElementById('deals').style.display='block';
  document.getElementById('dealTitle').textContent=c?("מבצעי "+c):"כל המבצעים";
  renderCategories(); render();
  document.getElementById('deals').scrollIntoView({behavior:'smooth'});
 }
+function openProduct(i){
+ openCategory(P[i].c);
+ q.value=P[i].n; render();
+ document.getElementById('dealIntro').textContent="מציגים את הכלי שבחרתם מתוך מבצעי "+P[i].c+". נבדק "+DATE+". ניקוי החיפוש מציג את כל מבצעי "+P[i].c+".";
+}
 function backHome(){
+ q.value=""; brand.value=""; cat.value=""; renderCategories(); render();
  document.getElementById('deals').style.display='none';
  document.getElementById('home').style.display='block';
  document.getElementById('categories').scrollIntoView({behavior:'smooth'});
