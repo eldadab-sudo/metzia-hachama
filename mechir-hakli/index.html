@@ -84,14 +84,35 @@ html,body{overflow-x:hidden}iframe{max-width:100%}
 }
 @media(max-width:560px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.card{padding:14px;gap:9px;border-radius:18px}.icon{font-size:36px;padding:10px}.card h3{font-size:16px;min-height:66px}.card p{font-size:14px}.price{font-size:26px}.reg{font-size:15px}.save{font-size:13px;padding:6px 9px}.compare{font-size:12px;padding:10px;line-height:1.7}.src{font-size:12px}.row{grid-template-columns:1fr;gap:8px}button{padding:11px 8px;font-size:14px}}
 @media(max-width:380px){.hero h1{font-size:50px}.lead{font-size:15px}.grid{gap:10px}.card{padding:12px}.card h3{font-size:15px;min-height:60px}.price{font-size:23px}nav a{font-size:13px;padding:6px 10px}}
-</style></head><body>
-<header><div class="logo">כל <span>מחיר</span> כלי 🔧</div><nav><a href="#deals">מבצעים</a><a href="#how">איך זה עובד</a><a href="#community">קהילה וסרטונים</a><a href="#stores">חנויות ויבואנים</a><a href="#cart">הבקשה שלי</a></nav></header>
-<div class="hero"><div class="eyebrow">סריקת מחירים לכלי עבודה</div><h1><span class="w1">כל</span> <span class="w2">מחיר</span> <span class="w3">כלי</span></h1>
-<p class="lead">כל כלי העבודה, המחיר הטוב ביותר שמצאנו, עם חיסכון ברור בשקלים.</p>
-<div class="cta"><a class="btn big" href="#deals">למבצעים החמים ↓</a></div>
-<div class="pills"><span class="pill">מחירים ממקורות ציבוריים</span><span class="pill">מקור ותאריך בכל כרטיס</span><span class="pill">חיסכון ברור לפני הזמנה</span></div></div>
 
-<section id="deals"><h2>המבצעים החמים עכשיו</h2><p>23 כלים במקום אחד, עם המחיר הטוב ביותר שמצאנו, החיסכון והחנות. הסריקה האחרונה: 24.12.2026, כולל 7 מוצרים חדשים ומבצעים מעודכנים. חפשו, סננו לפי קטגוריה ומותג, והוסיפו לבקשה.</p>
+.catGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;max-width:1080px;margin:30px auto 0}
+.catBtn{border:3px solid #fff;border-radius:22px;padding:20px 14px;color:#fff;font-size:24px;font-weight:900;cursor:pointer;box-shadow:0 12px 30px #0006;display:flex;flex-direction:column;align-items:center;gap:10px}
+.catBtn img{width:100%;height:130px;object-fit:contain;background:#fff;border-radius:16px;padding:8px}
+.catBtn small{font-size:15px;font-weight:700;opacity:.95}
+.gallery{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px}
+.gcard{background:#fff;border:1px solid #e2e8f2;border-radius:22px;padding:18px;cursor:pointer;text-align:center;box-shadow:0 8px 28px #10141812}
+.gcard img{width:100%;height:200px;object-fit:contain;background:#fff;border-radius:16px}
+.gcard h3{font-size:18px;margin:12px 0 4px;line-height:1.35}
+.gcard span{font-weight:800}
+#deals{display:none}
+.dealHead{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0}
+.chip{border-radius:99px;padding:10px 18px;color:#fff;font-weight:900;cursor:pointer;border:3px solid transparent}
+.chip.on{border-color:#101418}
+@media(max-width:860px){.gallery{grid-template-columns:repeat(2,minmax(0,1fr))}.catGrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.gallery{gap:12px}.gcard{padding:12px}.gcard img{height:140px}.gcard h3{font-size:15px}.catBtn{font-size:19px;padding:14px 10px}.catBtn img{height:90px}}
+</style></head><body>
+<header><div class="logo">כל <span>מחיר</span> כלי 🔧</div><nav><a href="#categories">קטגוריות</a><a href="#how">איך זה עובד</a><a href="#community">קהילה וסרטונים</a><a href="#stores">חנויות ויבואנים</a><a href="#cart">הבקשה שלי</a></nav></header>
+<div class="hero"><div class="eyebrow">סריקת מחירים לכלי עבודה</div><h1><span class="w1">כל</span> <span class="w2">מחיר</span> <span class="w3">כלי</span></h1>
+<p class="lead">בוחרים קטגוריה, ורואים את כל המבצעים והפרטים.</p>
+<div class="catGrid" id="categories" role="group" aria-label="בחירת קטגוריה"></div></div>
+
+<section id="home"><h2>כלי עבודה מהמובילים</h2><p>תמונות הכלים לפניכם. בוחרים קטגוריה למעלה, ונכנסים לדף המכירה עם כל המבצעים והפרטים.</p>
+<div class="gallery" id="gallery"></div></section>
+
+<section id="deals"><div class="dealHead"><h2 id="dealTitle">המבצעים</h2><button class="alt" type="button" onclick="backHome()">← חזרה לקטגוריות</button></div>
+<p>19 כלים עם המחיר הטוב ביותר שמצאנו, החיסכון והחנות. נבדק 25.12.2026. חפשו, סננו לפי מותג, והוסיפו לבקשה.</p>
+<div class="chips" id="chips"></div>
 <div class="toolbar"><input id="q" placeholder="חיפוש: מקיטה, מסור, אימפקט...">
 <select id="cat"><option value="">כל הקטגוריות</option></select>
 <select id="brand"><option value="">כל המותגים</option></select>
@@ -218,7 +239,34 @@ function links(){
  workWa.href="https://wa.me/?text="+encodeURIComponent(wm);
  workMail.href="mailto:?subject="+encodeURIComponent("שיתוף עבודה במחיר הכלי")+"&body="+encodeURIComponent(wm);
 }
-[q,cat,brand,sort].forEach(e=>e.oninput=render);
+[q,brand,sort].forEach(e=>e.oninput=render); cat.oninput=()=>openCategory(cat.value);
 document.querySelectorAll('input,textarea').forEach(e=>e.oninput=()=>{render();links()});
 render();drawCart();
+const CATCOLORS={"מברגות":"#00838a","מקדחות":"#005691","מסורים":"#e20015","פטישונים":"#101418","משחזות":"#d84315","סטים":"#2e7d32"};
+function cats(){return [...new Set(P.map(x=>x.c))]}
+function renderCategories(){
+ document.getElementById('categories').innerHTML=cats().map(c=>{let x=P.find(y=>y.c===c);let n=P.filter(y=>y.c===c).length;
+  return `<button type="button" class="catBtn" style="background:${CATCOLORS[c]||'#005691'}" onclick="openCategory('${c}')"><img src="${x.img}" alt="${c}" loading="lazy">${c}<small>${n} כלים במבצע</small></button>`}).join("")
+  +`<button type="button" class="catBtn" style="background:linear-gradient(135deg,#101418,#005691)" onclick="openCategory('')"><img src="${P[18].img}" alt="כל הקטגוריות" loading="lazy">כל הקטגוריות<small>${P.length} כלים במבצע</small></button>`;
+ document.getElementById('chips').innerHTML=[["","כל הקטגוריות"],...cats().map(c=>[c,c])].map(([v,n])=>
+  `<button type="button" class="chip ${cat.value===v?'on':''}" style="background:${CATCOLORS[v]||'#101418'}" onclick="openCategory('${v}')">${n}</button>`).join("");
+}
+function renderGallery(){
+ document.getElementById('gallery').innerHTML=P.map(x=>`<article class="gcard" onclick="openCategory('${x.c}')" role="button" tabindex="0" aria-label="${x.c}"><img src="${x.img}" alt="${x.n}" loading="lazy"><h3>${x.n}</h3><span style="color:${CATCOLORS[x.c]||'#005691'}">${x.c}</span></article>`).join("");
+}
+function openCategory(c){
+ cat.value=c;
+ document.getElementById('home').style.display='none';
+ document.getElementById('deals').style.display='block';
+ document.getElementById('dealTitle').textContent=c?("מבצעי "+c):"כל המבצעים";
+ renderCategories(); render();
+ document.getElementById('deals').scrollIntoView({behavior:'smooth'});
+}
+function backHome(){
+ document.getElementById('deals').style.display='none';
+ document.getElementById('home').style.display='block';
+ document.getElementById('categories').scrollIntoView({behavior:'smooth'});
+}
+renderCategories(); renderGallery();
+
 </script></body></html>
