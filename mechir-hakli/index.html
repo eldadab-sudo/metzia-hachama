@@ -112,11 +112,39 @@ nav a{border:0;border-radius:99px;padding:9px 6px;font-size:15px}
 .catGrid{margin-top:34px}
 .catBtn{min-height:104px;justify-content:center}
 @media(max-width:700px){nav{grid-template-columns:repeat(3,minmax(0,1fr))}nav a:nth-child(4){grid-column:auto}nav a:nth-child(5){grid-column:auto}.hero{padding:36px 16px 32px}.catBtn{min-height:88px}}
+
+/* ראש עמוד: כותרת ענקית, קטגוריות מיד מתחתיה */
+header{position:static;flex-direction:row;justify-content:space-between;align-items:center;padding:8px 4%;gap:12px}
+.logo{font-size:20px}
+nav{max-width:640px}
+nav a{font-size:14px;padding:7px 8px}
+.hero{padding:44px 4% 40px}
+.brandBig{font-size:clamp(34px,6vw,64px);font-weight:900;line-height:1;color:#fff;letter-spacing:-.01em}
+.brandBig span{color:#ffcc00}
+.hero h1{font-size:clamp(58px,10.5vw,132px);line-height:1.02;margin:10px auto 12px}
+.lead{font-size:clamp(18px,2.4vw,24px);margin:0 auto}
+.catGrid{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;max-width:1080px;margin:28px auto 0}
+.catBtn{min-height:96px;font-size:26px;border-radius:20px}
+@media(max-width:700px){
+ header{flex-direction:column;gap:2px;padding:10px 10px 8px}
+ .logo{font-size:19px}
+ nav{grid-template-columns:repeat(5,minmax(0,1fr));width:100%}
+ nav a{font-size:12.5px;padding:6px 2px}
+ .hero{padding:30px 14px 28px}
+ .brandBig{font-size:38px}
+ .hero h1{font-size:clamp(54px,15.5vw,72px)}
+ .catGrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:22px}
+ .catBtn{min-height:84px;font-size:21px;padding:14px 8px}
+ .catBtn small{font-size:13px}
+}
 </style></head><body>
 <header><div class="logo">כל <span>מחיר</span> כלי</div><nav aria-label="ניווט ראשי"><a href="#categories">קטגוריות</a><a href="#how">איך זה עובד</a><a href="#community">קהילה וסרטונים</a><a href="#stores">חנויות ויבואנים</a><a href="#cart">הבקשה שלי</a></nav></header>
-<div class="hero"><div class="eyebrow">כל מחיר כלי · סריקת מחירים חכמה</div><h1>הכלים <span class="w2">המובילים</span> <span class="w3">בעולם</span></h1>
-<p class="lead">בוחרים קטגוריה ונכנסים למבצעים.</p>
-<div class="catGrid" id="categories" role="group" aria-label="בחירת קטגוריה"></div></div>
+<div class="hero">
+<div class="brandBig">כל <span>מחיר</span> כלי</div>
+<h1>הכלים <span class="w2">המובילים</span> <span class="w3">בעולם</span></h1>
+<p class="lead">בוחרים קטגוריה, נכנסים למבצעים.</p>
+<div class="catGrid" id="categories" role="group" aria-label="בחירת קטגוריה"></div>
+</div>
 
 <section id="home"><h2>הצצה לכלים</h2>
 <div class="gallery" id="gallery"></div></section>
