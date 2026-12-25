@@ -410,6 +410,13 @@ h1,h2,h3,h4,p,li,label{overflow-wrap:break-word}
 /* כפתור וואטסאפ צף הוסר, שירות בצור קשר */
 #waFloat{display:none!important}
 body{padding-bottom:0}
+
+/* נושא נבחר בולט עם אנימציה */
+#topicBox{border:3px solid var(--subj,#1565c0);border-radius:20px;padding:20px;margin:18px 0;background:#f7fbff;scroll-margin-top:20px}
+.topicTitle{font-size:clamp(26px,6vw,38px);font-weight:900;text-align:center;color:var(--subj,#1565c0);margin:6px 0 14px}
+.chip[aria-pressed="true"]{background:var(--subj,#1565c0)!important;color:#fff!important;transform:scale(1.06);box-shadow:0 8px 20px rgba(20,33,61,.25)}
+@keyframes topicFlash{0%{box-shadow:0 0 0 0 rgba(255,213,79,.95)}100%{box-shadow:0 0 0 22px rgba(255,213,79,0)}}
+.topicFlash{animation:topicFlash 1.1s ease-out 2}
 </style>
 </head>
 <body>
@@ -756,7 +763,7 @@ function renderLearn(){
   html+='<h4>תרגול עם פתרונות</h4>';
   t.q.forEach(function(q,qi){ html+=questionHtml(q,"learn",qi); });
   p.innerHTML=html;
-  p.querySelectorAll("[data-topic]").forEach(function(b){ b.onclick=function(){ state.topic=+b.getAttribute("data-topic"); renderLearn(); }; });
+  p.querySelectorAll("[data-topic]").forEach(function(b){ b.onclick=function(){ state.topic=+b.getAttribute("data-topic"); sel.topic=state.topic; renderLearn(); p.scrollIntoView({behavior:"smooth"}); p.classList.remove("topicFlash"); void p.offsetWidth; p.classList.add("topicFlash"); }; });
   bindQuestions(p);
 }
 function questionHtml(q,prefix,qi){
@@ -1103,13 +1110,28 @@ function clearLesson(){
 }
 function lessonQuestions(s,band){
   if(s.name.indexOf("מתמטיקה")===0) return mathQuestions(sel.grade,sel.level);
-  if(band==="high"){ var qs=[]; DATA.subjects[s.high].topics.forEach(function(t){ t.q.forEach(function(q){qs.push(q);}); });
-    var slice=qs.slice(sel.level===1?0:(sel.level===2?2:4), sel.level===1?4:(sel.level===2?6:8));
-    return slice.length?slice:qs.slice(0,4); }
-  var pool=(s.q||[]).slice().sort(function(a,b){return sel.level===3?b[4]-a[4]:a[4]-b[4];});
-  var out=pool.filter(function(q){return sel.level===1?q[4]<=2:true;}).map(function(q){return {q:q[0],opts:q[1],a:q[2],why:q[3]};});
-  if(!out.length&&pool.length) out=[{q:pool[0][0],opts:pool[0][1],a:pool[0][2],why:pool[0][3]}];
-  return out;
+  if(band==="high"){ return DATA.subjects[s.high].topics[sel.topic].q.slice(); }
+  var topic=s.topics[sel.topic];
+  var others=s.topics.filter(function(x,i){return i!==sel.topic;});
+  var opts=[topic,others[0]||"נושא אחר",others[1]||"חזרה כללית",others[2]||"מבחן מסכם"];
+  var order=opts.map(function(v,i){return {v:v,ok:i===0,k:(sel.topic*7+i*13)%17};}).sort(function(a,b){return a.k-b.k;});
+  var tq={q:"בשיעור "+s.name+" לכיתה "+GRADE_NAMES[sel.grade-1]+", איזה נושא לומדים עכשיו?",opts:order.map(function(o){return o.v;}),a:order.findIndex(function(o){return o.ok;}),why:"הנושא הנבחר הוא "+topic+". מתמקדים בו, קוראים את ההסבר ומתרגלים בדיוק עליו."};
+  var pool=(s.q||[]).slice();
+  if(pool.length){ var rot=sel.topic%pool.length; pool=pool.slice(rot).concat(pool.slice(0,rot)); }
+  var out=pool.map(function(q){return {q:q[0],opts:q[1],a:q[2],why:q[3]};});
+  return [tq].concat(out.slice(0,3));
+}
+function topicExplanation(s,band){
+  var topic=s.topics[sel.topic];
+  if(band==="high") return DATA.subjects[s.high].topics[sel.topic].exp;
+  var intro=SUBJECT_INTRO[s.name]||("לומדים "+s.name+" בצורה ברורה ומסודרת.");
+  var angles=[
+    "בנושא "+topic+" בונים הבנה מהבסיס: מזהים את המושגים המרכזיים, רואים דוגמה אחת ברורה, ואז מיישמים בעצמנו בתרגול.",
+    "הנושא "+topic+" מחבר ידע קודם ב"+s.name+" לרעיון חדש. קוראים לאט, מסמנים מילות מפתח, ומסבירים במילים שלנו לפני שעונים.",
+    "ב"+topic+" לומדים לזהות, להשוות ולהסביר. כל שאלה בתרגול בודקת חלק אחר של הנושא, והפתרון המנומק מראה את הדרך.",
+    "המוקד ב"+topic+" הוא יישום: מבינים את הכלל או הרעיון, בוחנים דוגמה מהחיים או מהטקסט, ומתרגלים עד שהתשובה נעשית טבעית."
+  ];
+  return intro+" "+angles[sel.topic%angles.length]+" לכיתה "+GRADE_NAMES[sel.grade-1]+" הדגש הוא: "+GRADE_FOCUS[sel.grade]+".";
 }
 var SUBJECT_INTRO={
  "עברית ושפה":"קוראים, מבינים וכותבים בביטחון: הבנת הנקרא, אוצר מילים, דקדוק והבעה בכתב ובעל פה.",
@@ -1158,22 +1180,22 @@ function renderLesson(scroll){
  var lvlNote={1:"ברמה הבסיסית מתחילים לאט: הסבר פשוט, דוגמה אחת ברורה, ושאלות חימום שנותנות ביטחון.",
   2:"ברמה הבינונית לומדים בקצב הכיתה: הסבר מלא, תרגול מגוון ופתרון מנומק לכל שאלה.",
   3:"ברמה המתקדמת מעמיקים: שאלות חשיבה, חיבורים בין נושאים ואתגר שמקדם למצוינות."}[sel.level];
- html+="<h4>הסבר: "+esc(s.topics[sel.topic])+"</h4>";
+ html+="<div id='topicBox'><div class='topicTitle'>📌 "+esc(s.topics[sel.topic])+"</div>";
+ html+="<p>"+esc(topicExplanation(s,band))+"</p>";
  if(band==="high"){
    var t=DATA.subjects[s.high].topics[sel.topic];
-   html+="<p>"+esc(t.exp)+"</p><h4>צעד אחר צעד</h4><ol class='steps'>"+t.steps.map(function(x){return "<li>"+esc(x)+"</li>";}).join("")+"</ol>";
+   html+="<h4>צעד אחר צעד בנושא "+esc(s.topics[sel.topic])+"</h4><ol class='steps'>"+t.steps.map(function(x){return "<li>"+esc(x)+"</li>";}).join("")+"</ol>";
  } else {
-   html+="<p>"+esc(SUBJECT_INTRO[s.name]||("לומדים "+s.name+" בצורה ברורה ומסודרת, נושא אחר נושא."))+"</p>";
-   html+="<p>בנושא <b>"+esc(s.topics[sel.topic])+"</b> לכיתה "+GRADE_NAMES[sel.grade-1]+" מתמקדים ב"+esc(GRADE_FOCUS[sel.grade])+". קוראים את ההסבר, עוברים על הדוגמה בתרגול, עונים על השאלות ורואים פתרון מלא ומנומק לכל תשובה.</p>";
-   html+="<ol class='steps'><li>קוראים את ההסבר ומסמנים מילות מפתח בנושא "+esc(s.topics[sel.topic])+"</li><li>עונים על שאלות התרגול כאן למטה, אחת אחרי השנייה</li><li>קוראים את הפתרון המנומק ומתקנים בביטחון לקראת השאלה הבאה</li></ol>";
+   html+="<ol class='steps'><li>קוראים את ההסבר על "+esc(s.topics[sel.topic])+" ומסמנים מילות מפתח</li><li>עונים על תרגול "+esc(s.topics[sel.topic])+" כאן למטה, שאלה אחרי שאלה</li><li>קוראים את הפתרון המנומק ומתקנים בביטחון לקראת השאלה הבאה</li></ol>";
  }
- html+="<p>"+lvlNote+(s.note?" · "+esc(s.note):"")+"</p><h4>תרגול עם פתרונות — רמה "+LEVELS[sel.level]+"</h4>";
+ html+="<p>"+lvlNote+(s.note?" · "+esc(s.note):"")+"</p><h4>תרגול "+esc(s.topics[sel.topic])+" עם פתרונות — רמה "+LEVELS[sel.level]+"</h4>";
  var qs=lessonQuestions(s,band);
  qs.forEach(function(q,i){ html+=questionHtml(q,"school",i); });
+ html+="</div>";
  if(band==="high") html+="<p><button class='btn' type='button' id='goDeep'>ממשיכים לעומק המלא של "+esc(s.name)+"</button></p>";
  html+="<p class='src'>המבנה מלא לכל הכיתות והמקצועות, והתוכן מתרחב בהמשך: עומק גדול בתיכון ובמקצועות הליבה, ותרגול נוסף מצטרף לכל שכבה.</p>";
  panel.innerHTML=html; bindQuestions(panel);
- panel.querySelectorAll("[data-stopic]").forEach(function(b){ b.onclick=function(){ sel.topic=+b.getAttribute("data-stopic"); renderLesson(false); panel.scrollIntoView({behavior:"smooth"}); }; });
+ panel.querySelectorAll("[data-stopic]").forEach(function(b){ b.onclick=function(){ sel.topic=+b.getAttribute("data-stopic"); renderLesson(false); var box=document.getElementById("topicBox"); if(box){ box.scrollIntoView({behavior:"smooth",block:"start"}); box.classList.remove("topicFlash"); void box.offsetWidth; box.classList.add("topicFlash"); } }; });
  var deep=document.getElementById("goDeep");
  if(deep) deep.onclick=function(){ selectSubject(s.high); document.getElementById("learn").scrollIntoView({behavior:"smooth"}); };
  if(band==="high"){ selectSubject(s.high); state.topic=sel.topic; renderLearn(); }
