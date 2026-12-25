@@ -168,11 +168,11 @@ button.opt,.chip,.pickGrid button,.level{min-height:52px}
 </style>
 </head>
 <body>
-<a class="skip" href="#subjects">דילוג למקצועות</a>
+<a class="skip" href="#start">דילוג לבחירת חטיבה וכיתה</a>
 <header><div class="nav">
 <a class="logo" href="#top"><svg class="logoMark" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#1565c0"/><path d="M32 14c-5-4-12-5-20-3v36c8-2 15-1 20 3 5-4 12-5 20-3V11c-8-2-15-1-20 3z" fill="#fff"/><path d="M32 14v36" stroke="#2e7d32" stroke-width="4"/><circle cx="32" cy="26" r="6" fill="#ffb300"/></svg><span>מפ״ל<small>מורה פרטי לתלמיד · מכיתה א׳ ועד י״ב</small></span></a>
 <nav aria-label="ניווט ראשי">
-<a href="#start">בחירת כיתה ורמה</a><a href="#subjects">מקצועות</a><a href="#learn">לומדים עכשיו</a><a href="#exam">מבחן לדוגמה</a><a href="#plan">תוכנית אישית</a><a href="#pricing">מחירים</a><a href="#contact">צור קשר</a>
+<a href="#start">בחירת כיתה ורמה</a><a href="#learn">לומדים עכשיו</a><a href="#exam">מבחן לדוגמה</a><a href="#plan">תוכנית אישית</a><a href="#pricing">מחירים</a><a href="#contact">צור קשר</a>
 </nav></div></header>
 <main id="top">
 <div class="hero">
@@ -209,12 +209,6 @@ button.opt,.chip,.pickGrid button,.level{min-height:52px}
 <div class="panel" id="schoolPanel" aria-live="polite"><p>ההסבר והתרגול יופיעו כאן אחרי הבחירה.</p></div>
 </section>
 
-<section id="subjects" aria-labelledby="subjects-h">
-<h2 id="subjects-h">בוחרים מקצוע</h2>
-<p class="sub">בוחרים חטיבה, ורואים את המקצועות שלה לפי תוכנית הלימודים של משרד החינוך.</p>
-<div class="pickGrid" id="subjectDivisionGrid" role="group" aria-label="בחירת חטיבה למקצועות" style="grid-template-columns:repeat(3,1fr);margin-bottom:18px"></div>
-<div class="grid" id="subjectGrid" role="list"></div>
-</section>
 
 <section id="learn" aria-labelledby="learn-h">
 <h2 id="learn-h">לומדים עכשיו</h2>
@@ -333,7 +327,7 @@ var COLORS=["#1d4ed8","#2e7d32","#d84315","#ef6c00","#8d6e00","#b8860b","#c2185b
 var DIVISIONS=[{name:"יסודי",icon:"🎒",from:1,to:6},{name:"חטיבת ביניים",icon:"📘",from:7,to:9},{name:"תיכון",icon:"🎓",from:10,to:12}];
 var subjectDivision=0;
 function renderSubjects(){
-  var dg=document.getElementById("subjectDivisionGrid"); dg.innerHTML="";
+  var dg=document.getElementById("subjectDivisionGrid"); if(!dg){ ["planSubject","joinSubject"].forEach(function(id){ var selEl=document.getElementById(id); if(!selEl) return; selEl.innerHTML=""; DATA.subjects.forEach(function(s){ var o=document.createElement("option"); o.textContent=s.name; selEl.appendChild(o); }); }); return; } dg.innerHTML="";
   DIVISIONS.forEach(function(d,i){
     var b=document.createElement("button"); b.type="button"; b.textContent=d.icon+" "+d.name;
     b.setAttribute("aria-pressed", subjectDivision===i?"true":"false");
@@ -370,8 +364,7 @@ function renderLearn(){
     document.getElementById("examSubject").textContent="בוחרים מקצוע למעלה";
     document.getElementById("learnSub").textContent="בוחרים מקצוע, ואז נושא. ההסבר והתרגול של המקצוע הנבחר מופיעים כאן.";
     var pp=document.getElementById("learnPanel");
-    pp.innerHTML='<h3>איזה מקצוע לומדים עכשיו?</h3><div class="picker" role="group" aria-label="בחירת מקצוע">'+DATA.subjects.map(function(x,i){return '<button type="button" data-pick="'+i+'" style="--c:'+COLORS[i%COLORS.length]+'"><span aria-hidden="true">'+esc(x.icon||"📚")+'</span>'+esc(x.name)+'</button>';}).join("")+'</div>';
-    pp.querySelectorAll("[data-pick]").forEach(function(b){ b.onclick=function(){ selectSubject(+b.getAttribute("data-pick")); }; });
+    pp.innerHTML='<h3>מתחילים בבחירת חטיבה, כיתה ומקצוע</h3><p><a class="cta" href="#start">לבחירת חטיבה וכיתה</a></p>';
     return;
   }
   var s=DATA.subjects[state.subject];
