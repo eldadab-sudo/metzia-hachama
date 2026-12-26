@@ -182,6 +182,67 @@ button:active,.btn:active,.chip:active,.catBtn:active,.gcard:active{transform:sc
 #summaryBar button{background:#ffcc00;color:#101418;padding:11px 22px;border-radius:99px}
 @keyframes flashBox{0%,100%{box-shadow:0 0 0 0 rgba(255,204,0,0)}25%,60%{box-shadow:0 0 0 6px #ffcc00}}
 .flash{animation:flashBox 1.6s ease 2}
+
+/* אסתטיקה מקצועית אחידה: מסגרת אחת, גריד סימטרי, שווים וממורכזים בכל מסך */
+body{background:#dfe6ea;padding:14px 12px 0}
+.hero,section,footer{max-width:1320px;margin-inline:auto;border-radius:28px}
+.hero{padding:40px 28px 34px;box-shadow:0 14px 40px #10141833}
+section{margin-top:18px;margin-bottom:0;padding:36px 28px}
+footer{margin-top:18px;margin-bottom:14px;text-align:center}
+section>h2,section>h3{text-align:center}
+section>p{margin-inline:auto;text-align:center}
+.dealHead{flex-direction:column;justify-content:center;text-align:center;gap:12px}
+.dealHead h2{font-size:clamp(34px,6vw,52px);line-height:1.1;margin:0;padding-bottom:14px;border-bottom:5px solid;border-image:linear-gradient(90deg,#ffcc00,#00838a,#005691,#e20015) 1;width:100%}
+.dealHead button{width:min(320px,100%);height:54px;font-size:17px;border-radius:99px}
+#dealIntro{text-align:center;margin:16px auto 4px;max-width:780px}
+.chips{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:20px auto 4px;max-width:980px}
+.chip{flex:0 1 calc((100% - 60px)/7);height:54px;padding:0 6px;display:flex;align-items:center;justify-content:center;text-align:center;font-size:16px;line-height:1.15}
+.toolbar{grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:20px 0 22px;padding:16px}
+.toolbar input,.toolbar select{height:56px;padding:0 14px;text-align:center;font-weight:700}
+.grid{display:flex;flex-wrap:wrap;justify-content:center;align-items:stretch;gap:22px}
+.grid>.card{flex:0 1 calc((100% - 66px)/4);text-align:center;align-items:center}
+.card .pimg{height:190px}
+.card h3{width:100%}
+.save{margin-inline:auto}
+.compare,.src{width:100%}
+.storeBtn{width:100%;height:54px;display:flex;align-items:center;justify-content:center}
+.row{width:100%}
+.row button{height:56px;display:flex;align-items:center;justify-content:center;line-height:1.2}
+.catBtn{height:214px}
+.subNav{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;max-width:1080px}
+.subNav a{height:54px;padding:0 8px;display:flex;align-items:center;justify-content:center;text-align:center;line-height:1.2}
+.gcard{display:flex;flex-direction:column;align-items:center}
+.gcard h3{flex:1}
+.mini{text-align:center;display:flex;flex-direction:column;align-items:center}
+.mini button,.mini .btn{width:100%;min-height:54px;display:flex;align-items:center;justify-content:center;margin-top:auto}
+.mini p{width:100%}
+form{text-align:center}
+form h3{margin:0 0 6px;text-align:center}
+.icons{justify-content:center}
+.cartbox{text-align:center}
+#cartList>div{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px;margin:10px 0}
+@media(max-width:1150px){.grid>.card{flex-basis:calc((100% - 44px)/3)}.chip{flex-basis:calc((100% - 30px)/4)}}
+@media(max-width:860px){.grid>.card{flex-basis:calc((100% - 18px)/2)}}
+@media(max-width:700px){
+ body{padding:10px 8px 0}
+ .hero{padding:28px 14px 24px;border-radius:24px}
+ section{margin-top:14px;padding:26px 14px;border-radius:24px}
+ footer{border-radius:24px;padding:24px 16px}
+ .catBtn{height:176px}
+ .subNav{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .subNav a:last-child{grid-column:1/-1}
+ .chips{gap:10px}
+ .chip{flex-basis:calc((100% - 20px)/3);height:52px;font-size:15px}
+ .toolbar{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;padding:12px}
+ .toolbar input{grid-column:1/-1}
+ .toolbar #sort{grid-column:1/-1}
+ .grid{gap:12px}
+ .grid>.card{flex-basis:calc((100% - 12px)/2);padding:14px 10px}
+ .card .pimg{height:140px}
+ .row{grid-template-columns:1fr}
+ .dealHead h2{font-size:36px}
+}
+@media(max-width:380px){.chip{font-size:13.5px}.grid>.card{padding:12px 8px}}
 </style></head><body>
 <div class="hero">
 <div class="brandBig">כל <span>מחיר</span> כלי</div>
