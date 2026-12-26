@@ -170,6 +170,18 @@ img,video,iframe{max-width:100%;height:auto}
 button,a.btn,.btn{min-height:44px}
 *{box-sizing:border-box}
 @media(max-width:430px){body{font-size:16px}}
+
+/* משוב נראה לכל כפתור: מצב נוסף/במעקב, סרגל סיכום, הבלטה */
+button.added{background:#2e7d32!important;color:#fff!important}
+button.watching{background:#005691!important;color:#fff!important}
+button:active,.btn:active,.chip:active,.catBtn:active,.gcard:active{transform:scale(.97)}
+.toast{left:50%;right:auto;transform:translateX(-50%);bottom:86px;max-width:min(92vw,520px);text-align:center;font-size:17px;font-weight:900;padding:16px 22px;border:3px solid #ffcc00;box-shadow:0 14px 38px #0007}
+#summaryBar{position:fixed;bottom:0;left:0;right:0;z-index:25;background:#101418;color:#fff;display:none;align-items:center;justify-content:center;gap:14px;padding:12px 16px;border-top:4px solid #ffcc00;box-shadow:0 -8px 28px #0006;flex-wrap:wrap;text-align:center}
+#summaryBar.show{display:flex}
+#summaryBar b{font-size:17px}
+#summaryBar button{background:#ffcc00;color:#101418;padding:11px 22px;border-radius:99px}
+@keyframes flashBox{0%,100%{box-shadow:0 0 0 0 rgba(255,204,0,0)}25%,60%{box-shadow:0 0 0 6px #ffcc00}}
+.flash{animation:flashBox 1.6s ease 2}
 </style></head><body>
 <div class="hero">
 <div class="brandBig">כל <span>מחיר</span> כלי</div>
@@ -209,13 +221,13 @@ button,a.btn,.btn{min-height:44px}
 <p>סרטוני הדגמה של מוכרים ועבודות של לקוחות, כולם מקושרים לכלי ולמחיר. תוכן מביא צפיות, צפיות מביאות לקוחות.</p>
 <h3>🎬 סרטוני הדגמה וסקירות</h3><div class="cols">
 <div class="mini"><iframe width="100%" height="220" src="https://www.youtube.com/embed/nEoyXDbqiaw" title="סקירת DeWalt DCF850" allowfullscreen loading="lazy"></iframe><h3>DeWalt DCF850 במבחן מומנט</h3><p>סקירה ציבורית של מברגת האימפקט הקומפקטית.</p><button type="button" onclick="openCategory('מברגות')">למברגות במבצע</button></div>
-<div class="mini"><iframe width="100%" height="220" src="https://www.youtube.com/embed/fAD6hB_n0Lg" title="סקירת Bosch 12V" allowfullscreen loading="lazy"></iframe><h3>כלי Bosch 12V אחרי שנים של עבודה</h3><p>סקירה ציבורית מהשטח על סדרת 12V.</p><button type="button" onclick="add(0)">הוספה לבקשה · Bosch GDR 120-LI · ₪640</button></div>
+<div class="mini"><iframe width="100%" height="220" src="https://www.youtube.com/embed/fAD6hB_n0Lg" title="סקירת Bosch 12V" allowfullscreen loading="lazy"></iframe><h3>כלי Bosch 12V אחרי שנים של עבודה</h3><p>סקירה ציבורית מהשטח על סדרת 12V.</p><button type="button" data-add="0" onclick="add(0)">הוספה לבקשה · Bosch GDR 120-LI · ₪640</button></div>
 <div class="mini"><div class="icon">🎥</div><h3>הסרטון שלכם כאן</h3><p>יבואנים וחנויות: הדגמה קצרה של הכלי בעבודה אמיתית מוכרת יותר ממפרט יבש, ומקושרת ישירות למחיר ולבקשת ההזמנה.</p><a class="btn" href="#videoForm">העלאת סרטון הדגמה</a></div>
 </div>
 <h3>🛠️ מה בניתם? עבודות מהקהילה</h3><div class="cols">
-<div class="mini"><div class="icon">🪑</div><h3>ספסל עץ לגינה</h3><p>דוגמה להמחשה: נבנה עם מברגת אימפקט ומסור עגול, סוף שבוע אחד.</p><button type="button" onclick="add(4)">הוספה לבקשה · מסור עגול Evolution R185CCS · ₪515</button></div>
-<div class="mini"><div class="icon">🏠</div><h3>פרגולה במרפסת</h3><p>דוגמה להמחשה: קורות, ברגים ארוכים וגימור נקי.</p><button type="button" onclick="add(1)">הוספה לבקשה · Makita XPH14 · ₪675</button></div>
-<div class="mini"><div class="icon">📚</div><h3>ספרייה מקיר לקיר</h3><p>דוגמה להמחשה: מדפים מדויקים עם מברגה קומפקטית.</p><button type="button" onclick="add(0)">הוספה לבקשה · Bosch GDR 120-LI · ₪640</button></div>
+<div class="mini"><div class="icon">🪑</div><h3>ספסל עץ לגינה</h3><p>דוגמה להמחשה: נבנה עם מברגת אימפקט ומסור עגול, סוף שבוע אחד.</p><button type="button" data-add="4" onclick="add(4)">הוספה לבקשה · מסור עגול Evolution R185CCS · ₪515</button></div>
+<div class="mini"><div class="icon">🏠</div><h3>פרגולה במרפסת</h3><p>דוגמה להמחשה: קורות, ברגים ארוכים וגימור נקי.</p><button type="button" data-add="1" onclick="add(1)">הוספה לבקשה · Makita XPH14 · ₪675</button></div>
+<div class="mini"><div class="icon">📚</div><h3>ספרייה מקיר לקיר</h3><p>דוגמה להמחשה: מדפים מדויקים עם מברגה קומפקטית.</p><button type="button" data-add="0" onclick="add(0)">הוספה לבקשה · Bosch GDR 120-LI · ₪640</button></div>
 </div>
 <div class="cols" style="margin-top:22px">
 <form id="videoForm" onsubmit="return false"><h3>מוכרים: העלאת סרטון הדגמה</h3>
@@ -249,7 +261,8 @@ button,a.btn,.btn{min-height:44px}
 <div class="icons"><a class="round wa" id="orderWa" href="https://wa.me/?text=%D7%A9%D7%9C%D7%95%D7%9D%2C%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A4%D7%A8%D7%98%D7%99%D7%9D%20%D7%9E%D7%9B%D7%9C%20%D7%9E%D7%97%D7%99%D7%A8%20%D7%9B%D7%9C%D7%99" target="_blank" rel="noopener" onclick="return validateForm('order')" aria-label="שליחת בקשה בוואטסאפ">✆</a><a class="round mail" id="orderMail" href="mailto:?subject=%D7%9B%D7%9C%20%D7%9E%D7%97%D7%99%D7%A8%20%D7%9B%D7%9C%D7%99" onclick="return validateForm('order')" aria-label="שליחת בקשה במייל">✉</a><span>ההודעה נבנית מהמוצרים ומהפרטים שמילאתם</span></div></form>
 </div></section>
 <footer>כל מחיר כלי · המחירים נבדקו ממקורות ציבוריים בתאריך המופיע בכל כרטיס, והחנות מאשרת מחיר סופי ומלאי לפני תשלום. התשלום נסגר מול החנות או באמצעי תשלום מאושר, עם חשבונית.</footer>
-<div class="toast" id="toast"></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<div id="summaryBar"><b id="summaryText"></b><button type="button" onclick="goCart()">לצפייה בבקשה ובמעקב ←</button></div>
 <script>
 const DATE="25.12.2026";
 const P=[
@@ -274,6 +287,8 @@ const P=[
 {n:"סט 4 כלי Milwaukee M18 דור 4, שתי סוללות 5Ah ומטען מהיר",b:"מילווקי",c:"סטים",i:"🧰",p:4199,r:4199,s:"שיווק שלו, קרית ביאליק",d:"משחזת, פטישון, אימפקט ומקדחה בתיק, חדש בסריקה",u:"https://www.shivukshalev.co.il/product/%d7%a1%d7%98-4-%d7%9b%d7%9c%d7%99%d7%9d-%d7%93%d7%91%d7%9c%d7%99%d7%9f-%d7%91%d7%aa%d7%99%d7%a7-%d7%93%d7%95%d7%a8-4-2-%d7%a1%d7%95%d7%9c%d7%9c%d7%95%d7%aa-5ah-%d7%9e%d7%98%d7%a2%d7%9f-%d7%9e/",img:"https://www.shivukshalev.co.il/wp-content/uploads/2026/11/milwaukee.webp"},
 ];
 let cart=[],watch=[];
+try{cart=(JSON.parse(localStorage.getItem('mechirCart')||'[]')).filter(i=>P[i]).map(i=>P[i]);watch=(JSON.parse(localStorage.getItem('mechirWatch')||'[]')).filter(i=>P[i]).map(i=>P[i])}catch(e){}
+function saveState(){try{localStorage.setItem('mechirCart',JSON.stringify(cart.map(x=>P.indexOf(x))));localStorage.setItem('mechirWatch',JSON.stringify(watch.map(x=>P.indexOf(x))))}catch(e){}}
 const grid=document.getElementById('grid');
 [...new Set(P.map(x=>x.c))].forEach(c=>cat.innerHTML+=`<option>${c}</option>`);
 [...new Set(P.map(x=>x.b))].forEach(b=>brand.innerHTML+=`<option>${b}</option>`);
@@ -288,15 +303,37 @@ function render(){
  <div class="compare"><b>ההצעה המובילה</b><br>🏆 ${x.s}: <b>${money(x.p)}</b>${sv?`<br>מחיר רגיל באותה חנות: ${money(x.r)}`:""}<br>החנות מאשרת מלאי ומשלוח לפני תשלום</div>
  <div class="src">מקור: אתר החנות (${x.s}) · נבדק ${DATE}</div>
  <a class="storeBtn" href="${x.u}" target="_blank" rel="noopener">לפרטי הכלי בחנות ↗</a>
- <div class="row"><button type="button" onclick="add(${i})">הוספה לבקשה</button><button type="button" class="ghost" onclick="watchIt(${i})">מעקב מחיר</button></div></article>`}).join("")||`<p>החיפוש הבא יביא תוצאות נוספות. נסו מותג או קטגוריה אחרת. <button type="button" onclick="clearFilters()">הצגת כל הכלים בקטגוריה</button></p>`;
+ <div class="row"><button type="button" data-add="${i}" aria-pressed="${cart.includes(x)}" class="${cart.includes(x)?'added':''}" onclick="add(${i})">${cart.includes(x)?'נוסף לבקשה ✓':'הוספה לבקשה'}</button><button type="button" data-watch="${i}" aria-pressed="${watch.includes(x)}" class="${watch.includes(x)?'watching':'ghost'}" onclick="watchIt(${i})">${watch.includes(x)?'במעקב מחיר ✓':'מעקב מחיר'}</button></div></article>`}).join("")||`<p>החיפוש הבא יביא תוצאות נוספות. נסו מותג או קטגוריה אחרת. <button type="button" onclick="clearFilters()">הצגת כל הכלים בקטגוריה</button></p>`;
 }
 function imgFallback(el){el.onerror=null;el.src="data:image/svg+xml;utf8,"+encodeURIComponent("<svg xmlns='http://www.w3.org/2000/svg' width='400' height='300'><rect width='100%' height='100%' fill='#e6f2f3'/><text x='50%' y='58%' font-size='90' text-anchor='middle'>🛠️</text></svg>")}
-function toast(t){let e=document.getElementById('toast');e.textContent=t;e.style.display='block';setTimeout(()=>e.style.display='none',2600)}
-function add(i){if(cart.includes(P[i])){toast("המוצר כבר בבקשה שלכם");return}cart.push(P[i]);drawCart();toast("המוצר נוסף לבקשה שלכם")}
-function watchIt(i){if(watch.includes(P[i])){toast("המוצר כבר במעקב מחיר");return}watch.push(P[i]);drawCart();toast("המוצר נוסף למעקב מחיר")}
+function toast(t){let e=document.getElementById('toast');e.textContent=t;e.style.display='block';clearTimeout(e._t);e._t=setTimeout(()=>e.style.display='none',3400)}
+function syncButtons(){
+ document.querySelectorAll('[data-add]').forEach(b=>{let i=+b.dataset.add,on=cart.includes(P[i]);
+  if(!b.dataset.label)b.dataset.label=b.textContent;
+  b.classList.toggle('added',on);b.setAttribute('aria-pressed',on);
+  b.textContent=on?(b.dataset.label.includes('·')?'נוסף לבקשה ✓ · '+b.dataset.label.split('·').slice(1).join('·').trim():'נוסף לבקשה ✓'):b.dataset.label});
+ document.querySelectorAll('[data-watch]').forEach(b=>{let i=+b.dataset.watch,on=watch.includes(P[i]);
+  b.classList.toggle('watching',on);b.classList.toggle('ghost',!on);b.setAttribute('aria-pressed',on);
+  b.textContent=on?'במעקב מחיר ✓':'מעקב מחיר'});
+ let bar=document.getElementById('summaryBar');
+ bar.classList.toggle('show',cart.length+watch.length>0);
+ document.getElementById('summaryText').textContent='הבקשה שלי: '+cart.length+' כלים · '+money(cart.reduce((a,x)=>a+x.p,0))+(watch.length?' · מעקב מחיר: '+watch.length:'');
+ document.body.style.paddingBottom=(cart.length+watch.length>0)?'76px':'';
+}
+function goCart(){let c=document.getElementById('cart');c.scrollIntoView({behavior:'smooth'});let box=c.querySelector('.cartbox');box.classList.remove('flash');void box.offsetWidth;box.classList.add('flash')}
+function add(i){
+ if(cart.includes(P[i])){cart=cart.filter(x=>x!==P[i]);saveState();drawCart();toast('הוסר מהבקשה: '+P[i].n);return}
+ cart.push(P[i]);saveState();drawCart();toast('נוסף לבקשה ✓ '+P[i].n+' · '+money(P[i].p));goCart();
+}
+function watchIt(i){
+ if(watch.includes(P[i])){watch=watch.filter(x=>x!==P[i]);saveState();drawCart();toast('המעקב בוטל: '+P[i].n);return}
+ watch.push(P[i]);saveState();drawCart();toast('במעקב מחיר ✓ '+P[i].n+' · '+money(P[i].p)+' — נעדכן כשהמחיר ירד');goCart();
+}
+function removeCart(i){let x=cart[i];cart.splice(i,1);saveState();drawCart();toast('הוסר מהבקשה: '+x.n)}
+function removeWatch(i){let x=watch[i];watch.splice(i,1);saveState();drawCart();toast('המעקב בוטל: '+x.n)}
 function drawCart(){
- cartList.innerHTML=(cart.length?cart.map((x,i)=>`<div>${x.n} · <b>${money(x.p)}</b> · ${x.s} <button type="button" class="ghost" onclick="cart.splice(${i},1);drawCart()">הסרה</button></div>`).join(""):`הבקשה שלכם תופיע כאן אחרי הוספת מוצר. <button type="button" onclick="openCategory('')">לכל המבצעים</button>`)+(watch.length?`<p><b>מעקב מחיר:</b></p>`+watch.map((x,i)=>`<div>${x.n} · <b>${money(x.p)}</b> <button type="button" class="ghost" onclick="watch.splice(${i},1);drawCart()">הסרה ממעקב</button></div>`).join(""):"");
- total.textContent=money(cart.reduce((a,x)=>a+x.p,0));links();
+ cartList.innerHTML=(cart.length?cart.map((x,i)=>`<div>${x.n} · <b>${money(x.p)}</b> · ${x.s} <button type="button" class="ghost" onclick="removeCart(${i})">הסרה</button></div>`).join(""):`הבקשה שלכם תופיע כאן אחרי הוספת מוצר. <button type="button" onclick="openCategory('')">לכל המבצעים</button>`)+(watch.length?`<p><b>מעקב מחיר:</b></p>`+watch.map((x,i)=>`<div>${x.n} · <b>${money(x.p)}</b> <button type="button" class="ghost" onclick="removeWatch(${i})">הסרה ממעקב</button></div>`).join(""):"");
+ total.textContent=money(cart.reduce((a,x)=>a+x.p,0));links();syncButtons();
 }
 function links(){
  let lines=cart.map(x=>`• ${x.n} — ${money(x.p)} (${x.s})`).join("\n");
@@ -315,7 +352,7 @@ function links(){
 }
 q.oninput=render; brand.onchange=render; sort.onchange=render; cat.onchange=()=>openCategory(cat.value);
 document.querySelectorAll('#videoForm input,#workForm input,#workForm textarea,#storeForm input,#storeForm textarea,#orderForm input').forEach(e=>{e.oninput=links;e.onchange=links});
-function clearFilters(){q.value="";brand.value="";render();q.focus()}
+function clearFilters(){q.value="";brand.value="";render();toast("מציגים את כל הכלים בקטגוריה");document.getElementById('grid').scrollIntoView({behavior:'smooth'})}
 function validateForm(kind){
  links();
  const need={store:[[sName,"ממלאים שם חנות ומוצר, וההודעה מוכנה לשליחה"],[sProduct,"ממלאים שם חנות ומוצר, וההודעה מוכנה לשליחה"]],
@@ -346,7 +383,7 @@ function openCategory(c){
  document.getElementById('deals').style.display='block';
  document.getElementById('dealTitle').textContent=c?("מבצעי "+c):"כל המבצעים";
  renderCategories(); render();
- document.getElementById('deals').scrollIntoView({behavior:'smooth'});
+ let d=document.getElementById('deals');d.scrollIntoView({behavior:'smooth'});d.classList.remove('flash');void d.offsetWidth;d.classList.add('flash');
 }
 function openProduct(i){
  openCategory(P[i].c);
